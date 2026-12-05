@@ -1,0 +1,365 @@
+{
+  "cost_increase": {
+    "scenario": "cost_increase",
+    "source_node": "stage:lithium",
+    "shock_pct": 20.0,
+    "cases": {
+      "low": {
+        "scale": 0.7,
+        "weights": {
+          "e_cost_1": 0.42,
+          "e_cost_2": 0.28,
+          "e_cost_3": 0.14,
+          "e_cost_4": 0.315
+        },
+        "node_exposures": {
+          "stage:lithium": 20.0,
+          "stage:battery_material": 8.4,
+          "stage:battery": 5.152,
+          "stage:vehicle": 1.6229
+        },
+        "ranking": [
+          {
+            "rank": 1,
+            "node_id": "stage:battery_material",
+            "label": "电池材料",
+            "exposure": 8.4,
+            "abs_exposure": 8.4
+          },
+          {
+            "rank": 2,
+            "node_id": "stage:battery",
+            "label": "动力电池",
+            "exposure": 5.152,
+            "abs_exposure": 5.152
+          },
+          {
+            "rank": 3,
+            "node_id": "stage:vehicle",
+            "label": "整车制造",
+            "exposure": 1.6229,
+            "abs_exposure": 1.6229
+          }
+        ]
+      },
+      "medium": {
+        "scale": 1.0,
+        "weights": {
+          "e_cost_1": 0.6,
+          "e_cost_2": 0.4,
+          "e_cost_3": 0.2,
+          "e_cost_4": 0.45
+        },
+        "node_exposures": {
+          "stage:lithium": 20.0,
+          "stage:battery_material": 12.0,
+          "stage:battery": 8.8,
+          "stage:vehicle": 3.96
+        },
+        "ranking": [
+          {
+            "rank": 1,
+            "node_id": "stage:battery_material",
+            "label": "电池材料",
+            "exposure": 12.0,
+            "abs_exposure": 12.0
+          },
+          {
+            "rank": 2,
+            "node_id": "stage:battery",
+            "label": "动力电池",
+            "exposure": 8.8,
+            "abs_exposure": 8.8
+          },
+          {
+            "rank": 3,
+            "node_id": "stage:vehicle",
+            "label": "整车制造",
+            "exposure": 3.96,
+            "abs_exposure": 3.96
+          }
+        ]
+      },
+      "high": {
+        "scale": 1.2,
+        "weights": {
+          "e_cost_1": 0.72,
+          "e_cost_2": 0.48,
+          "e_cost_3": 0.24,
+          "e_cost_4": 0.54
+        },
+        "node_exposures": {
+          "stage:lithium": 20.0,
+          "stage:battery_material": 14.4,
+          "stage:battery": 11.712,
+          "stage:vehicle": 6.3245
+        },
+        "ranking": [
+          {
+            "rank": 1,
+            "node_id": "stage:battery_material",
+            "label": "电池材料",
+            "exposure": 14.4,
+            "abs_exposure": 14.4
+          },
+          {
+            "rank": 2,
+            "node_id": "stage:battery",
+            "label": "动力电池",
+            "exposure": 11.712,
+            "abs_exposure": 11.712
+          },
+          {
+            "rank": 3,
+            "node_id": "stage:vehicle",
+            "label": "整车制造",
+            "exposure": 6.3245,
+            "abs_exposure": 6.3245
+          }
+        ]
+      }
+    }
+  },
+  "supply_shortage": {
+    "scenario": "supply_shortage",
+    "source_node": "stage:lithium",
+    "shock_pct": 20.0,
+    "cases": {
+      "low": {
+        "scale": 0.7,
+        "weights": {
+          "e_sup_1": 0.385,
+          "e_sup_2": 0.35,
+          "e_sup_3": 0.105,
+          "e_sup_4": 0.42
+        },
+        "node_exposures": {
+          "stage:lithium": 20.0,
+          "stage:battery_material": 7.7,
+          "stage:battery": 4.795,
+          "stage:vehicle": 2.0139
+        },
+        "ranking": [
+          {
+            "rank": 1,
+            "node_id": "stage:battery_material",
+            "label": "电池材料",
+            "exposure": 7.7,
+            "abs_exposure": 7.7
+          },
+          {
+            "rank": 2,
+            "node_id": "stage:battery",
+            "label": "动力电池",
+            "exposure": 4.795,
+            "abs_exposure": 4.795
+          },
+          {
+            "rank": 3,
+            "node_id": "stage:vehicle",
+            "label": "整车制造",
+            "exposure": 2.0139,
+            "abs_exposure": 2.0139
+          }
+        ]
+      },
+      "medium": {
+        "scale": 1.0,
+        "weights": {
+          "e_sup_1": 0.55,
+          "e_sup_2": 0.5,
+          "e_sup_3": 0.15,
+          "e_sup_4": 0.6
+        },
+        "node_exposures": {
+          "stage:lithium": 20.0,
+          "stage:battery_material": 11.0,
+          "stage:battery": 8.5,
+          "stage:vehicle": 5.1
+        },
+        "ranking": [
+          {
+            "rank": 1,
+            "node_id": "stage:battery_material",
+            "label": "电池材料",
+            "exposure": 11.0,
+            "abs_exposure": 11.0
+          },
+          {
+            "rank": 2,
+            "node_id": "stage:battery",
+            "label": "动力电池",
+            "exposure": 8.5,
+            "abs_exposure": 8.5
+          },
+          {
+            "rank": 3,
+            "node_id": "stage:vehicle",
+            "label": "整车制造",
+            "exposure": 5.1,
+            "abs_exposure": 5.1
+          }
+        ]
+      },
+      "high": {
+        "scale": 1.2,
+        "weights": {
+          "e_sup_1": 0.66,
+          "e_sup_2": 0.6,
+          "e_sup_3": 0.18,
+          "e_sup_4": 0.72
+        },
+        "node_exposures": {
+          "stage:lithium": 20.0,
+          "stage:battery_material": 13.2,
+          "stage:battery": 11.52,
+          "stage:vehicle": 8.2944
+        },
+        "ranking": [
+          {
+            "rank": 1,
+            "node_id": "stage:battery_material",
+            "label": "电池材料",
+            "exposure": 13.2,
+            "abs_exposure": 13.2
+          },
+          {
+            "rank": 2,
+            "node_id": "stage:battery",
+            "label": "动力电池",
+            "exposure": 11.52,
+            "abs_exposure": 11.52
+          },
+          {
+            "rank": 3,
+            "node_id": "stage:vehicle",
+            "label": "整车制造",
+            "exposure": 8.2944,
+            "abs_exposure": 8.2944
+          }
+        ]
+      }
+    }
+  },
+  "demand_drop": {
+    "scenario": "demand_drop",
+    "source_node": "stage:vehicle",
+    "shock_pct": -20.0,
+    "cases": {
+      "low": {
+        "scale": 0.7,
+        "weights": {
+          "e_dem_3": 0.35,
+          "e_dem_4": 0.14,
+          "e_dem_2": 0.385,
+          "e_dem_1": 0.455
+        },
+        "node_exposures": {
+          "stage:lithium": -2.5002,
+          "stage:battery_material": -3.5035,
+          "stage:battery": -9.1,
+          "stage:vehicle": -20.0
+        },
+        "ranking": [
+          {
+            "rank": 1,
+            "node_id": "stage:battery",
+            "label": "动力电池",
+            "exposure": -9.1,
+            "abs_exposure": 9.1
+          },
+          {
+            "rank": 2,
+            "node_id": "stage:battery_material",
+            "label": "电池材料",
+            "exposure": -3.5035,
+            "abs_exposure": 3.5035
+          },
+          {
+            "rank": 3,
+            "node_id": "stage:lithium",
+            "label": "锂矿/锂盐",
+            "exposure": -2.5002,
+            "abs_exposure": 2.5002
+          }
+        ]
+      },
+      "medium": {
+        "scale": 1.0,
+        "weights": {
+          "e_dem_3": 0.5,
+          "e_dem_4": 0.2,
+          "e_dem_2": 0.55,
+          "e_dem_1": 0.65
+        },
+        "node_exposures": {
+          "stage:lithium": -6.175,
+          "stage:battery_material": -7.15,
+          "stage:battery": -13.0,
+          "stage:vehicle": -20.0
+        },
+        "ranking": [
+          {
+            "rank": 1,
+            "node_id": "stage:battery",
+            "label": "动力电池",
+            "exposure": -13.0,
+            "abs_exposure": 13.0
+          },
+          {
+            "rank": 2,
+            "node_id": "stage:battery_material",
+            "label": "电池材料",
+            "exposure": -7.15,
+            "abs_exposure": 7.15
+          },
+          {
+            "rank": 3,
+            "node_id": "stage:lithium",
+            "label": "锂矿/锂盐",
+            "exposure": -6.175,
+            "abs_exposure": 6.175
+          }
+        ]
+      },
+      "high": {
+        "scale": 1.2,
+        "weights": {
+          "e_dem_3": 0.6,
+          "e_dem_4": 0.24,
+          "e_dem_2": 0.66,
+          "e_dem_1": 0.78
+        },
+        "node_exposures": {
+          "stage:lithium": -9.9216,
+          "stage:battery_material": -10.296,
+          "stage:battery": -15.6,
+          "stage:vehicle": -20.0
+        },
+        "ranking": [
+          {
+            "rank": 1,
+            "node_id": "stage:battery",
+            "label": "动力电池",
+            "exposure": -15.6,
+            "abs_exposure": 15.6
+          },
+          {
+            "rank": 2,
+            "node_id": "stage:battery_material",
+            "label": "电池材料",
+            "exposure": -10.296,
+            "abs_exposure": 10.296
+          },
+          {
+            "rank": 3,
+            "node_id": "stage:lithium",
+            "label": "锂矿/锂盐",
+            "exposure": -9.9216,
+            "abs_exposure": 9.9216
+          }
+        ]
+      }
+    }
+  }
+}

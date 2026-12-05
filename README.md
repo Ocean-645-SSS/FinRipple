@@ -1,41 +1,53 @@
-# FinRipple 成员 B 数据服务
+# FinRipple——产业链金融风险传导分析及预测系统
 
-本目录提供新能源汽车产业链数据采集、文件查询、MySQL 存储和 Flask 数据接口。开发规范与团队接口见 FinRipple_DEV_SPEC.md。当前是成员 B 独立模块，完整系统入口及其他成员业务需团队集成。
+本项目服务于《Python 与金融数据挖掘》实验一（V1.0）与实验二（V2.0），聚焦新能源汽车产业链（锂矿/锂盐 → 电池材料 → 动力电池 → 整车制造）的 10 家 A 股上市企业。开发规范与公共数据/API 契约见 [FinRipple_DEV_SPEC.md](FinRipple_DEV_SPEC.md)。
 
-## 环境准备
+当前仓库已完成 **成员 A（Flask 应用架构、知识图谱、风险传导引擎、事件抽取与系统集成）** 与 **成员 B（数据采集、清洗、文件与 MySQL 数据服务）** 的全部核心功能及联调验证，并已在 `app.py` 中预留成员 C（`analysis.routes.bp`）与成员 D（`web.routes.bp`）的自动注册入口。
 
-建议使用 Python 3.11 或 3.12，安装 MySQL 8。当前快照实际测试使用 Python 3.10。请在项目根目录执行。
+## 1. 环境准备
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements-b.txt
-python -m pytest -q
+建议使用 Python 3.11+（支持 3.10–3.13），在项目根目录执行：
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate          # Windows PowerShell: .\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m pytest -v
 ```
 
-复制项目时保留 data/sample 下的 CSV、JSON 和 PDF，.venv 需要在各自电脑重新创建。data/sample 为真实数据快照，数据来源和时点限制见 docs/data_source_report.md 和 docs/data_dictionary.md。
+可选：复制 `.env.example` 为 `.env` 配置 `DATA_MODE`、MySQL 或大模型 API 参数（禁止将 `.env` 或真实密钥提交到仓库）。
 
-## 文件模式
+## 2. 统一启动方式（成员 A 应用工厂）
 
-```powershell
-$env:DATA_DIR = 'data/sample'
-python -m scripts.run_data_service
+### V1 文件模式（默认，无需数据库与 API Key）
+
+```bash
+python app.py
 ```
 
-浏览器访问 http://127.0.0.1:5000/api/companies，或访问 /api/stocks?stock_code=300750&start_date=2025-01-02&end_date=2025-01-10。默认使用不复权行情，前复权快照为 data/sample/stock_prices_qfq.csv。
+默认监听 `http://127.0.0.1:5000`，可直接访问：
+- `GET /api/health`：查看运行模式、已注册模块与 LLM 配置状态
+- `GET /api/graph`：获取新能源汽车产业链知识图谱（14 节点、22 边、3 种情景）
+- `POST /api/simulate`：执行风险传导情景模拟（`cost_increase` / `supply_shortage` / `demand_drop`）
+- `GET /api/events`、`POST /api/events/analyze`、`GET /api/events/features`：历史事件查询、在线 LLM / 离线规则事件抽取与历史事件特征汇总
+- `GET /api/companies`、`GET /api/stocks`、`GET /api/financials`、`GET /api/news`、`GET /api/documents`、`POST /api/documents/upload`、`POST /api/crawl`、`GET /api/data/query`、`GET /api/data/quality`（成员 B 数据服务接口）
 
-## MySQL 模式
+接口请求/响应 JSON 样例位于 `docs/contracts/`，供成员 C、D 直接联调。
 
-启动 MySQL 后，在项目根目录运行以下命令。账号必须具有目标数据库的建库、建表和写入权限；按提示输入本机账号及密码，密码不会写入项目配置文件。
+### V2 MySQL 模式
 
-```powershell
+启动本地 MySQL 8 并按成员 B 的脚本完成初始化与导入后（`scripts/import_data.py` 已自动导入 `graph_nodes`、`relations`、`events`）：
+
+```bash
 python -m scripts.accept_mysql
-$env:DATA_MODE = 'mysql'
-python -m scripts.run_data_service --prompt-mysql-password
+DATA_MODE=mysql python app.py
 ```
 
-默认数据库名为 finripple。可通过 MYSQL_HOST、MYSQL_PORT、MYSQL_USER、MYSQL_PASSWORD 和 MYSQL_DATABASE 环境变量配置。初始化使用 CREATE IF NOT EXISTS，批量导入按唯一键更新，因此已有同键记录可能被快照更新。验收结果写在 data/runtime/。
+## 3. 成员 B 数据服务独立说明
 
-## 数据与接口
-
-股票 CSV、财务 CSV、新闻 JSON、文献 JSON 和 PDF 位于 data/sample。docs/data_handoff.md 提供各成员的字段、来源与限制，docs/data_api.md 提供查询、采集和上传接口，docs/report/B/final_acceptance.md 记录验收与待填写的姓名学号。新闻和公告历史覆盖有限，财务来源未提供完整逐时点修订历史。
+复制项目时请保留 `data/sample` 下的真实 CSV、JSON 与 PDF 快照，`.venv` 需在各自环境重新创建。数据来源、字段字典及独立调试方式见：
+- `docs/data_handoff.md`：各成员数据字段、来源与使用限制
+- `docs/data_api.md`：成员 B 查询、爬虫、上传及 MySQL 验证命令
+- `docs/data_source_report.md`、`docs/data_dictionary.md`：数据源报告与数据字典
+- `docs/report/A/report_materials.md`：成员 A 架构、图谱、算法、敏感性分析与测试报告素材
+- `docs/report/B/final_acceptance.md`：成员 B 验收记录

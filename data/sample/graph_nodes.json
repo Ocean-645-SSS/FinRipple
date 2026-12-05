@@ -1,0 +1,114 @@
+[
+  {
+    "node_id": "stage:lithium",
+    "label": "锂矿/锂盐",
+    "node_type": "stage",
+    "stage_id": "lithium",
+    "tier": 1,
+    "description": "新能源汽车产业链上游，涵盖锂资源开采与碳酸锂/氢氧化锂冶炼加工。"
+  },
+  {
+    "node_id": "stage:battery_material",
+    "label": "电池材料",
+    "node_type": "stage",
+    "stage_id": "battery_material",
+    "tier": 2,
+    "description": "产业链中上游，涵盖正极材料、前驱体等动力电池核心原材料制造。"
+  },
+  {
+    "node_id": "stage:battery",
+    "label": "动力电池",
+    "node_type": "stage",
+    "stage_id": "battery",
+    "tier": 3,
+    "description": "产业链中游核心环节，负责动力电芯与电池系统集成制造。"
+  },
+  {
+    "node_id": "stage:vehicle",
+    "label": "整车制造",
+    "node_type": "stage",
+    "stage_id": "vehicle",
+    "tier": 4,
+    "description": "产业链下游终端环节，负责新能源汽车整车研发、生产与销售。"
+  },
+  {
+    "node_id": "company:002460.SZ",
+    "label": "赣锋锂业",
+    "node_type": "company",
+    "stage_id": "lithium",
+    "stock_code": "002460.SZ",
+    "source_url": "https://www.cninfo.com.cn/new/snapshot/companyDetailCn?code=002460"
+  },
+  {
+    "node_id": "company:002466.SZ",
+    "label": "天齐锂业",
+    "node_type": "company",
+    "stage_id": "lithium",
+    "stock_code": "002466.SZ",
+    "source_url": "https://static.cninfo.com.cn/finalpage/2026-11-19/1225678708.PDF"
+  },
+  {
+    "node_id": "company:688005.SH",
+    "label": "容百科技",
+    "node_type": "company",
+    "stage_id": "battery_material",
+    "stock_code": "688005.SH",
+    "source_url": "https://static.cninfo.com.cn/finalpage/2026-06-08/1225356525.PDF"
+  },
+  {
+    "node_id": "company:300073.SZ",
+    "label": "当升科技",
+    "node_type": "company",
+    "stage_id": "battery_material",
+    "stock_code": "300073.SZ",
+    "source_url": "https://static.cninfo.com.cn/finalpage/2026-06-08/1225356525.PDF"
+  },
+  {
+    "node_id": "company:300750.SZ",
+    "label": "宁德时代",
+    "node_type": "company",
+    "stage_id": "battery",
+    "stock_code": "300750.SZ",
+    "source_url": "https://www.cninfo.com.cn/new/snapshot/companyDetailCn?code=300750"
+  },
+  {
+    "node_id": "company:300014.SZ",
+    "label": "亿纬锂能",
+    "node_type": "company",
+    "stage_id": "battery",
+    "stock_code": "300014.SZ",
+    "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-18/1223125756.PDF"
+  },
+  {
+    "node_id": "company:002594.SZ",
+    "label": "比亚迪",
+    "node_type": "company",
+    "stage_id": "vehicle",
+    "stock_code": "002594.SZ",
+    "source_url": "https://www.cninfo.com.cn/new/snapshot/companyDetailCn?code=002594"
+  },
+  {
+    "node_id": "company:000625.SZ",
+    "label": "长安汽车",
+    "node_type": "company",
+    "stage_id": "vehicle",
+    "stock_code": "000625.SZ",
+    "source_url": "https://www.cninfo.com.cn/new/snapshot/companyDetailCn?code=000625"
+  },
+  {
+    "node_id": "company:600104.SH",
+    "label": "上汽集团",
+    "node_type": "company",
+    "stage_id": "vehicle",
+    "stock_code": "600104.SH",
+    "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-30/1223418973.PDF"
+  },
+  {
+    "node_id": "company:601238.SH",
+    "label": "广汽集团",
+    "node_type": "company",
+    "stage_id": "vehicle",
+    "stock_code": "601238.SH",
+    "source_url": "https://dataclouds.cninfo.com.cn/sjother2/documents/2026/2026-06-05/52d53d64e673c837f035b0ab7b0dd9a0.pdf"
+  }
+]

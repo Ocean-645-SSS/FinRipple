@@ -1,0 +1,351 @@
+{
+  "code": 200,
+  "message": "success",
+  "data": {
+    "scenario": "cost_increase",
+    "scenario_name": "原材料成本上升",
+    "source_node": "stage:lithium",
+    "shock_pct": 20.0,
+    "nodes": [
+      {
+        "node_id": "stage:lithium",
+        "label": "锂矿/锂盐",
+        "node_type": "stage",
+        "stage_id": "lithium",
+        "is_source": true,
+        "reachable": true,
+        "exposure": 20.0
+      },
+      {
+        "node_id": "stage:battery_material",
+        "label": "电池材料",
+        "node_type": "stage",
+        "stage_id": "battery_material",
+        "is_source": false,
+        "reachable": true,
+        "exposure": 12.0
+      },
+      {
+        "node_id": "stage:battery",
+        "label": "动力电池",
+        "node_type": "stage",
+        "stage_id": "battery",
+        "is_source": false,
+        "reachable": true,
+        "exposure": 8.8
+      },
+      {
+        "node_id": "stage:vehicle",
+        "label": "整车制造",
+        "node_type": "stage",
+        "stage_id": "vehicle",
+        "is_source": false,
+        "reachable": true,
+        "exposure": 3.96
+      }
+    ],
+    "edges": [
+      {
+        "edge_id": "e_cost_1",
+        "from": "stage:lithium",
+        "to": "stage:battery_material",
+        "from_label": "锂矿/锂盐",
+        "to_label": "电池材料",
+        "relation_type": "cost_dependency",
+        "weight": 0.6,
+        "weight_type": "assumed",
+        "weight_overridden": false,
+        "direction": 1,
+        "contribution": 12.0,
+        "abs_contribution": 12.0,
+        "sign": 1
+      },
+      {
+        "edge_id": "e_cost_2",
+        "from": "stage:battery_material",
+        "to": "stage:battery",
+        "from_label": "电池材料",
+        "to_label": "动力电池",
+        "relation_type": "cost_dependency",
+        "weight": 0.4,
+        "weight_type": "assumed",
+        "weight_overridden": false,
+        "direction": 1,
+        "contribution": 4.8,
+        "abs_contribution": 4.8,
+        "sign": 1
+      },
+      {
+        "edge_id": "e_cost_3",
+        "from": "stage:lithium",
+        "to": "stage:battery",
+        "from_label": "锂矿/锂盐",
+        "to_label": "动力电池",
+        "relation_type": "cost_dependency",
+        "weight": 0.2,
+        "weight_type": "assumed",
+        "weight_overridden": false,
+        "direction": 1,
+        "contribution": 4.0,
+        "abs_contribution": 4.0,
+        "sign": 1
+      },
+      {
+        "edge_id": "e_cost_4",
+        "from": "stage:battery",
+        "to": "stage:vehicle",
+        "from_label": "动力电池",
+        "to_label": "整车制造",
+        "relation_type": "cost_dependency",
+        "weight": 0.45,
+        "weight_type": "assumed",
+        "weight_overridden": false,
+        "direction": 1,
+        "contribution": 3.96,
+        "abs_contribution": 3.96,
+        "sign": 1
+      }
+    ],
+    "ranking": [
+      {
+        "rank": 1,
+        "node_id": "stage:battery_material",
+        "label": "电池材料",
+        "exposure": 12.0,
+        "abs_exposure": 12.0
+      },
+      {
+        "rank": 2,
+        "node_id": "stage:battery",
+        "label": "动力电池",
+        "exposure": 8.8,
+        "abs_exposure": 8.8
+      },
+      {
+        "rank": 3,
+        "node_id": "stage:vehicle",
+        "label": "整车制造",
+        "exposure": 3.96,
+        "abs_exposure": 3.96
+      }
+    ],
+    "paths": [
+      {
+        "target_node": "stage:battery_material",
+        "target_label": "电池材料",
+        "node_path": [
+          "stage:lithium",
+          "stage:battery_material"
+        ],
+        "label_path": [
+          "锂矿/锂盐",
+          "电池材料"
+        ],
+        "edge_ids": [
+          "e_cost_1"
+        ],
+        "effective_factor": 0.6,
+        "path_contribution": 12.0
+      },
+      {
+        "target_node": "stage:battery",
+        "target_label": "动力电池",
+        "node_path": [
+          "stage:lithium",
+          "stage:battery_material",
+          "stage:battery"
+        ],
+        "label_path": [
+          "锂矿/锂盐",
+          "电池材料",
+          "动力电池"
+        ],
+        "edge_ids": [
+          "e_cost_1",
+          "e_cost_2"
+        ],
+        "effective_factor": 0.24,
+        "path_contribution": 4.8
+      },
+      {
+        "target_node": "stage:battery",
+        "target_label": "动力电池",
+        "node_path": [
+          "stage:lithium",
+          "stage:battery"
+        ],
+        "label_path": [
+          "锂矿/锂盐",
+          "动力电池"
+        ],
+        "edge_ids": [
+          "e_cost_3"
+        ],
+        "effective_factor": 0.2,
+        "path_contribution": 4.0
+      },
+      {
+        "target_node": "stage:vehicle",
+        "target_label": "整车制造",
+        "node_path": [
+          "stage:lithium",
+          "stage:battery_material",
+          "stage:battery",
+          "stage:vehicle"
+        ],
+        "label_path": [
+          "锂矿/锂盐",
+          "电池材料",
+          "动力电池",
+          "整车制造"
+        ],
+        "edge_ids": [
+          "e_cost_1",
+          "e_cost_2",
+          "e_cost_4"
+        ],
+        "effective_factor": 0.108,
+        "path_contribution": 2.16
+      },
+      {
+        "target_node": "stage:vehicle",
+        "target_label": "整车制造",
+        "node_path": [
+          "stage:lithium",
+          "stage:battery",
+          "stage:vehicle"
+        ],
+        "label_path": [
+          "锂矿/锂盐",
+          "动力电池",
+          "整车制造"
+        ],
+        "edge_ids": [
+          "e_cost_3",
+          "e_cost_4"
+        ],
+        "effective_factor": 0.09,
+        "path_contribution": 1.8
+      }
+    ],
+    "company_exposures": [
+      {
+        "node_id": "company:002460.SZ",
+        "stock_code": "002460.SZ",
+        "company_name": "赣锋锂业",
+        "stage_id": "lithium",
+        "stage_node_id": "stage:lithium",
+        "stage_label": "锂矿/锂盐",
+        "exposure": 20.0,
+        "mapping_type": "stage_mapped",
+        "disclaimer": "按所属产业环节映射的行业情景敞口，非企业独立实测风险，不代表直接供应合同。"
+      },
+      {
+        "node_id": "company:002466.SZ",
+        "stock_code": "002466.SZ",
+        "company_name": "天齐锂业",
+        "stage_id": "lithium",
+        "stage_node_id": "stage:lithium",
+        "stage_label": "锂矿/锂盐",
+        "exposure": 20.0,
+        "mapping_type": "stage_mapped",
+        "disclaimer": "按所属产业环节映射的行业情景敞口，非企业独立实测风险，不代表直接供应合同。"
+      },
+      {
+        "node_id": "company:300073.SZ",
+        "stock_code": "300073.SZ",
+        "company_name": "当升科技",
+        "stage_id": "battery_material",
+        "stage_node_id": "stage:battery_material",
+        "stage_label": "电池材料",
+        "exposure": 12.0,
+        "mapping_type": "stage_mapped",
+        "disclaimer": "按所属产业环节映射的行业情景敞口，非企业独立实测风险，不代表直接供应合同。"
+      },
+      {
+        "node_id": "company:688005.SH",
+        "stock_code": "688005.SH",
+        "company_name": "容百科技",
+        "stage_id": "battery_material",
+        "stage_node_id": "stage:battery_material",
+        "stage_label": "电池材料",
+        "exposure": 12.0,
+        "mapping_type": "stage_mapped",
+        "disclaimer": "按所属产业环节映射的行业情景敞口，非企业独立实测风险，不代表直接供应合同。"
+      },
+      {
+        "node_id": "company:300014.SZ",
+        "stock_code": "300014.SZ",
+        "company_name": "亿纬锂能",
+        "stage_id": "battery",
+        "stage_node_id": "stage:battery",
+        "stage_label": "动力电池",
+        "exposure": 8.8,
+        "mapping_type": "stage_mapped",
+        "disclaimer": "按所属产业环节映射的行业情景敞口，非企业独立实测风险，不代表直接供应合同。"
+      },
+      {
+        "node_id": "company:300750.SZ",
+        "stock_code": "300750.SZ",
+        "company_name": "宁德时代",
+        "stage_id": "battery",
+        "stage_node_id": "stage:battery",
+        "stage_label": "动力电池",
+        "exposure": 8.8,
+        "mapping_type": "stage_mapped",
+        "disclaimer": "按所属产业环节映射的行业情景敞口，非企业独立实测风险，不代表直接供应合同。"
+      },
+      {
+        "node_id": "company:000625.SZ",
+        "stock_code": "000625.SZ",
+        "company_name": "长安汽车",
+        "stage_id": "vehicle",
+        "stage_node_id": "stage:vehicle",
+        "stage_label": "整车制造",
+        "exposure": 3.96,
+        "mapping_type": "stage_mapped",
+        "disclaimer": "按所属产业环节映射的行业情景敞口，非企业独立实测风险，不代表直接供应合同。"
+      },
+      {
+        "node_id": "company:002594.SZ",
+        "stock_code": "002594.SZ",
+        "company_name": "比亚迪",
+        "stage_id": "vehicle",
+        "stage_node_id": "stage:vehicle",
+        "stage_label": "整车制造",
+        "exposure": 3.96,
+        "mapping_type": "stage_mapped",
+        "disclaimer": "按所属产业环节映射的行业情景敞口，非企业独立实测风险，不代表直接供应合同。"
+      },
+      {
+        "node_id": "company:600104.SH",
+        "stock_code": "600104.SH",
+        "company_name": "上汽集团",
+        "stage_id": "vehicle",
+        "stage_node_id": "stage:vehicle",
+        "stage_label": "整车制造",
+        "exposure": 3.96,
+        "mapping_type": "stage_mapped",
+        "disclaimer": "按所属产业环节映射的行业情景敞口，非企业独立实测风险，不代表直接供应合同。"
+      },
+      {
+        "node_id": "company:601238.SH",
+        "stock_code": "601238.SH",
+        "company_name": "广汽集团",
+        "stage_id": "vehicle",
+        "stage_node_id": "stage:vehicle",
+        "stage_label": "整车制造",
+        "exposure": 3.96,
+        "mapping_type": "stage_mapped",
+        "disclaimer": "按所属产业环节映射的行业情景敞口，非企业独立实测风险，不代表直接供应合同。"
+      }
+    ],
+    "assumptions": {
+      "weight_type": "assumed",
+      "unit": "scenario_index",
+      "shock_unit": "percent",
+      "custom_weights_applied": false,
+      "disclaimer": "本结果为基于假设传导系数的情景敞口指数，用于分析潜在传导路径与相对影响排序，不代表实际成本变动幅度、真实股票收益率或违约概率。"
+    }
+  }
+}
