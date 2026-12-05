@@ -1,0 +1,16 @@
+{
+  "financial_records": 30,
+  "companies_requested": 10,
+  "failures": [],
+  "missing": {
+    "disclosure_date": 0,
+    "available_from": 0,
+    "revenue": 0,
+    "net_profit": 0,
+    "assets": 0,
+    "liabilities": 0,
+    "operating_cash_flow": 0,
+    "gross_margin": 0,
+    "net_profit_growth": 0
+  }
+}
