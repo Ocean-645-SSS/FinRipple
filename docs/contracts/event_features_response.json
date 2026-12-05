@@ -1,0 +1,756 @@
+{
+  "code": 200,
+  "message": "success",
+  "data": {
+    "items": [
+      {
+        "event_date": "2023-01-10",
+        "source_node": "stage:lithium",
+        "event_count": 1,
+        "direction_sum": -1,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "cost_decrease"
+        ],
+        "event_ids": [
+          "evt_44ed7553a76396b6"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2023-01-16",
+        "source_node": "stage:lithium",
+        "event_count": 1,
+        "direction_sum": -1,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "cost_decrease"
+        ],
+        "event_ids": [
+          "evt_9704c7a63f1af21d"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2023-02-22",
+        "source_node": "stage:battery",
+        "event_count": 1,
+        "direction_sum": -1,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "cost_decrease"
+        ],
+        "event_ids": [
+          "evt_6dbca925e907552f"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2023-03-01",
+        "source_node": "stage:vehicle",
+        "event_count": 3,
+        "direction_sum": -1,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "cost_decrease",
+          "policy_change"
+        ],
+        "event_ids": [
+          "evt_92f58b1a77c756b2",
+          "evt_97ddbc3f5de01cc5",
+          "evt_e596ff891bf4039e"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2023-03-06",
+        "source_node": "stage:battery",
+        "event_count": 1,
+        "direction_sum": -1,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "supply_expansion"
+        ],
+        "event_ids": [
+          "evt_58bd30a4236e76d9"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2023-03-15",
+        "source_node": "stage:vehicle",
+        "event_count": 1,
+        "direction_sum": 1,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "demand_increase"
+        ],
+        "event_ids": [
+          "evt_5058ca6af9ddab09"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2023-03-17",
+        "source_node": "stage:lithium",
+        "event_count": 1,
+        "direction_sum": -1,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "supply_expansion"
+        ],
+        "event_ids": [
+          "evt_b20ad2c42a3aba74"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2023-04-06",
+        "source_node": "stage:battery",
+        "event_count": 1,
+        "direction_sum": 1,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "cost_increase"
+        ],
+        "event_ids": [
+          "evt_ded25552f83290ab"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2023-04-26",
+        "source_node": "stage:vehicle",
+        "event_count": 1,
+        "direction_sum": 0,
+        "reported_magnitude_count": 1,
+        "reported_magnitude_sum": 17.5,
+        "event_types": [
+          "policy_change"
+        ],
+        "event_ids": [
+          "evt_848acb0fd33433c1"
+        ],
+        "avg_reported_magnitude": 17.5
+      },
+      {
+        "event_date": "2023-05-11",
+        "source_node": "stage:battery",
+        "event_count": 1,
+        "direction_sum": -1,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "demand_drop"
+        ],
+        "event_ids": [
+          "evt_0194d3450346854b"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2023-06-21",
+        "source_node": "stage:vehicle",
+        "event_count": 1,
+        "direction_sum": 0,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "policy_change"
+        ],
+        "event_ids": [
+          "evt_13f8d8e995489b04"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2023-06-28",
+        "source_node": "stage:vehicle",
+        "event_count": 1,
+        "direction_sum": 0,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "policy_change"
+        ],
+        "event_ids": [
+          "evt_4e58e0c88515e507"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2023-07-07",
+        "source_node": "stage:vehicle",
+        "event_count": 1,
+        "direction_sum": -1,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "market_competition"
+        ],
+        "event_ids": [
+          "evt_97537320016f25d2"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2023-08-30",
+        "source_node": "stage:vehicle",
+        "event_count": 1,
+        "direction_sum": 0,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "policy_change"
+        ],
+        "event_ids": [
+          "evt_1b561eca56242854"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2023-09-26",
+        "source_node": "stage:vehicle",
+        "event_count": 1,
+        "direction_sum": 0,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "policy_change"
+        ],
+        "event_ids": [
+          "evt_67fa513d819b96ad"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2023-11-02",
+        "source_node": "stage:battery",
+        "event_count": 1,
+        "direction_sum": -1,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "supply_expansion"
+        ],
+        "event_ids": [
+          "evt_3ea24516a1d447bf"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2024-01-03",
+        "source_node": "stage:vehicle",
+        "event_count": 1,
+        "direction_sum": 0,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "policy_change"
+        ],
+        "event_ids": [
+          "evt_ea1d80a21dcd10e8"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2024-01-12",
+        "source_node": "stage:vehicle",
+        "event_count": 1,
+        "direction_sum": 0,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "policy_change"
+        ],
+        "event_ids": [
+          "evt_2b85f04d903aa937"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2024-01-16",
+        "source_node": "stage:battery",
+        "event_count": 1,
+        "direction_sum": 0,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "policy_change"
+        ],
+        "event_ids": [
+          "evt_20d947afbcd8fbf4"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2024-01-17",
+        "source_node": "stage:vehicle",
+        "event_count": 1,
+        "direction_sum": -1,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "cost_decrease"
+        ],
+        "event_ids": [
+          "evt_7b628a8e440eedd2"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2024-01-22",
+        "source_node": "stage:vehicle",
+        "event_count": 1,
+        "direction_sum": 0,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "policy_change"
+        ],
+        "event_ids": [
+          "evt_c07b06198ea2d8a7"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2024-01-31",
+        "source_node": "stage:vehicle",
+        "event_count": 1,
+        "direction_sum": -1,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "market_competition"
+        ],
+        "event_ids": [
+          "evt_5fc102630ad6e867"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2024-02-28",
+        "source_node": "stage:vehicle",
+        "event_count": 1,
+        "direction_sum": -1,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "market_competition"
+        ],
+        "event_ids": [
+          "evt_f7f8c0a333a48962"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2024-03-01",
+        "source_node": "stage:battery",
+        "event_count": 1,
+        "direction_sum": 0,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "policy_change"
+        ],
+        "event_ids": [
+          "evt_4b597f0c7fa9c77e"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2024-03-15",
+        "source_node": "stage:vehicle",
+        "event_count": 1,
+        "direction_sum": -1,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "market_competition"
+        ],
+        "event_ids": [
+          "evt_58f40124562c2d5f"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2024-03-20",
+        "source_node": "stage:vehicle",
+        "event_count": 1,
+        "direction_sum": -1,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "market_competition"
+        ],
+        "event_ids": [
+          "evt_2c6db5a61950cfc5"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2024-04-02",
+        "source_node": "stage:vehicle",
+        "event_count": 1,
+        "direction_sum": 0,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "policy_change"
+        ],
+        "event_ids": [
+          "evt_9e86d4345d94744d"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2024-04-26",
+        "source_node": "stage:battery",
+        "event_count": 1,
+        "direction_sum": -1,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "cost_decrease"
+        ],
+        "event_ids": [
+          "evt_7a42fba0d30a5cfc"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2024-05-08",
+        "source_node": "stage:battery",
+        "event_count": 1,
+        "direction_sum": 0,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "policy_change"
+        ],
+        "event_ids": [
+          "evt_1ee476312c2c6125"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2024-05-09",
+        "source_node": "stage:lithium",
+        "event_count": 1,
+        "direction_sum": -1,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "cost_decrease"
+        ],
+        "event_ids": [
+          "evt_385df7ef3cad3b21"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2024-05-09",
+        "source_node": "stage:vehicle",
+        "event_count": 1,
+        "direction_sum": -1,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "market_competition"
+        ],
+        "event_ids": [
+          "evt_feb8ad0a34d48168"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2024-06-07",
+        "source_node": "stage:battery",
+        "event_count": 1,
+        "direction_sum": 0,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "policy_change"
+        ],
+        "event_ids": [
+          "evt_865d0e8ca8d82b70"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2024-07-18",
+        "source_node": "stage:vehicle",
+        "event_count": 1,
+        "direction_sum": -1,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "cost_decrease"
+        ],
+        "event_ids": [
+          "evt_ec8b8e3a1de93412"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2024-10-24",
+        "source_node": "stage:vehicle",
+        "event_count": 1,
+        "direction_sum": 0,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "policy_change"
+        ],
+        "event_ids": [
+          "evt_21fe561000375982"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2024-12-02",
+        "source_node": "stage:battery",
+        "event_count": 1,
+        "direction_sum": 0,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "policy_change"
+        ],
+        "event_ids": [
+          "evt_3e976899e1555001"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2025-01-16",
+        "source_node": "stage:vehicle",
+        "event_count": 1,
+        "direction_sum": 0,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "policy_change"
+        ],
+        "event_ids": [
+          "evt_e1506ca6b115acf0"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2025-02-27",
+        "source_node": "stage:battery",
+        "event_count": 1,
+        "direction_sum": -1,
+        "reported_magnitude_count": 1,
+        "reported_magnitude_sum": -5.0,
+        "event_types": [
+          "cost_decrease"
+        ],
+        "event_ids": [
+          "evt_802d6115ee79307d"
+        ],
+        "avg_reported_magnitude": -5.0
+      },
+      {
+        "event_date": "2025-03-14",
+        "source_node": "stage:battery",
+        "event_count": 1,
+        "direction_sum": 1,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "demand_increase"
+        ],
+        "event_ids": [
+          "evt_aa0f1d3881e4a6e5"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2025-05-31",
+        "source_node": "stage:vehicle",
+        "event_count": 1,
+        "direction_sum": -1,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "market_competition"
+        ],
+        "event_ids": [
+          "evt_458e11d3b235d6b1"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2025-06-03",
+        "source_node": "stage:vehicle",
+        "event_count": 2,
+        "direction_sum": -2,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "market_competition"
+        ],
+        "event_ids": [
+          "evt_fa8190ea4e012d52",
+          "evt_a0e3d77a506ede9b"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2025-06-11",
+        "source_node": "stage:vehicle",
+        "event_count": 1,
+        "direction_sum": -1,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "market_competition"
+        ],
+        "event_ids": [
+          "evt_d61ef44904bd6aa5"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2025-09-11",
+        "source_node": "stage:vehicle",
+        "event_count": 1,
+        "direction_sum": 0,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "policy_change"
+        ],
+        "event_ids": [
+          "evt_86deed3b76152cd4"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2025-11-20",
+        "source_node": "stage:vehicle",
+        "event_count": 1,
+        "direction_sum": 0,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "policy_change"
+        ],
+        "event_ids": [
+          "evt_875bd9a17898c071"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2025-11-25",
+        "source_node": "stage:lithium",
+        "event_count": 1,
+        "direction_sum": 1,
+        "reported_magnitude_count": 1,
+        "reported_magnitude_sum": 4.47,
+        "event_types": [
+          "cost_increase"
+        ],
+        "event_ids": [
+          "evt_f2872f47f7f2ade4"
+        ],
+        "avg_reported_magnitude": 4.47
+      },
+      {
+        "event_date": "2025-12-15",
+        "source_node": "stage:vehicle",
+        "event_count": 1,
+        "direction_sum": -1,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "market_competition"
+        ],
+        "event_ids": [
+          "evt_057d0c43bd69dd40"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2025-12-18",
+        "source_node": "stage:vehicle",
+        "event_count": 1,
+        "direction_sum": -1,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "market_competition"
+        ],
+        "event_ids": [
+          "evt_cc60759155e19fe0"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2025-12-25",
+        "source_node": "stage:vehicle",
+        "event_count": 1,
+        "direction_sum": -1,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "market_competition"
+        ],
+        "event_ids": [
+          "evt_a1aa06ade910d0ef"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2025-12-28",
+        "source_node": "stage:battery",
+        "event_count": 1,
+        "direction_sum": 0,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "policy_change"
+        ],
+        "event_ids": [
+          "evt_8961ef6ba0327bde"
+        ],
+        "avg_reported_magnitude": null
+      },
+      {
+        "event_date": "2025-12-29",
+        "source_node": "stage:vehicle",
+        "event_count": 1,
+        "direction_sum": -1,
+        "reported_magnitude_count": 0,
+        "reported_magnitude_sum": 0.0,
+        "event_types": [
+          "market_competition"
+        ],
+        "event_ids": [
+          "evt_78e8a4fb8682ebdb"
+        ],
+        "avg_reported_magnitude": null
+      }
+    ],
+    "coverage": {
+      "total_input_events": 58,
+      "usable_verified_events": 52,
+      "excluded_unverified_events": 6,
+      "missing_published_at": 0,
+      "events_with_reported_magnitude": 3,
+      "unique_dates": 48,
+      "note": "仅汇总具备真实 published_at 且通过核验的历史事件；未覆盖日期代表无已采集新闻记录，不代表已确认无事件。若有效样本或数值幅度覆盖不足，建议成员 C 仅做基线对照并在报告中说明。"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+# -*- coding: utf-8 -*-
+# FinRipple 汇总依赖（成员 A + 成员 B）
+Flask>=3.0,<4
+networkx>=3.2,<4
+python-dotenv>=1.0,<2
+requests>=2.31,<3
+beautifulsoup4>=4.12,<5
+pdfplumber>=0.11,<1
+PyMySQL>=1.1,<2
+pandas>=2.0,<3
+numpy>=1.24,<3
+akshare>=1.14,<2
+openpyxl>=3.1,<4
+pytest>=8,<10

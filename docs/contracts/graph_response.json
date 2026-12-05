@@ -1,0 +1,412 @@
+{
+  "code": 200,
+  "message": "success",
+  "data": {
+    "nodes": [
+      {
+        "node_id": "stage:lithium",
+        "label": "锂矿/锂盐",
+        "node_type": "stage",
+        "stage_id": "lithium",
+        "tier": 1,
+        "description": "新能源汽车产业链上游，涵盖锂资源开采与碳酸锂/氢氧化锂冶炼加工。"
+      },
+      {
+        "node_id": "stage:battery_material",
+        "label": "电池材料",
+        "node_type": "stage",
+        "stage_id": "battery_material",
+        "tier": 2,
+        "description": "产业链中上游，涵盖正极材料、前驱体等动力电池核心原材料制造。"
+      },
+      {
+        "node_id": "stage:battery",
+        "label": "动力电池",
+        "node_type": "stage",
+        "stage_id": "battery",
+        "tier": 3,
+        "description": "产业链中游核心环节，负责动力电芯与电池系统集成制造。"
+      },
+      {
+        "node_id": "stage:vehicle",
+        "label": "整车制造",
+        "node_type": "stage",
+        "stage_id": "vehicle",
+        "tier": 4,
+        "description": "产业链下游终端环节，负责新能源汽车整车研发、生产与销售。"
+      },
+      {
+        "node_id": "company:002460.SZ",
+        "label": "赣锋锂业",
+        "node_type": "company",
+        "stage_id": "lithium",
+        "stock_code": "002460.SZ",
+        "source_url": "https://www.cninfo.com.cn/new/snapshot/companyDetailCn?code=002460"
+      },
+      {
+        "node_id": "company:002466.SZ",
+        "label": "天齐锂业",
+        "node_type": "company",
+        "stage_id": "lithium",
+        "stock_code": "002466.SZ",
+        "source_url": "https://static.cninfo.com.cn/finalpage/2026-11-19/1225678708.PDF"
+      },
+      {
+        "node_id": "company:688005.SH",
+        "label": "容百科技",
+        "node_type": "company",
+        "stage_id": "battery_material",
+        "stock_code": "688005.SH",
+        "source_url": "https://static.cninfo.com.cn/finalpage/2026-06-08/1225356525.PDF"
+      },
+      {
+        "node_id": "company:300073.SZ",
+        "label": "当升科技",
+        "node_type": "company",
+        "stage_id": "battery_material",
+        "stock_code": "300073.SZ",
+        "source_url": "https://static.cninfo.com.cn/finalpage/2026-06-08/1225356525.PDF"
+      },
+      {
+        "node_id": "company:300750.SZ",
+        "label": "宁德时代",
+        "node_type": "company",
+        "stage_id": "battery",
+        "stock_code": "300750.SZ",
+        "source_url": "https://www.cninfo.com.cn/new/snapshot/companyDetailCn?code=300750"
+      },
+      {
+        "node_id": "company:300014.SZ",
+        "label": "亿纬锂能",
+        "node_type": "company",
+        "stage_id": "battery",
+        "stock_code": "300014.SZ",
+        "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-18/1223125756.PDF"
+      },
+      {
+        "node_id": "company:002594.SZ",
+        "label": "比亚迪",
+        "node_type": "company",
+        "stage_id": "vehicle",
+        "stock_code": "002594.SZ",
+        "source_url": "https://www.cninfo.com.cn/new/snapshot/companyDetailCn?code=002594"
+      },
+      {
+        "node_id": "company:000625.SZ",
+        "label": "长安汽车",
+        "node_type": "company",
+        "stage_id": "vehicle",
+        "stock_code": "000625.SZ",
+        "source_url": "https://www.cninfo.com.cn/new/snapshot/companyDetailCn?code=000625"
+      },
+      {
+        "node_id": "company:600104.SH",
+        "label": "上汽集团",
+        "node_type": "company",
+        "stage_id": "vehicle",
+        "stock_code": "600104.SH",
+        "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-30/1223418973.PDF"
+      },
+      {
+        "node_id": "company:601238.SH",
+        "label": "广汽集团",
+        "node_type": "company",
+        "stage_id": "vehicle",
+        "stock_code": "601238.SH",
+        "source_url": "https://dataclouds.cninfo.com.cn/sjother2/documents/2026/2026-06-05/52d53d64e673c837f035b0ab7b0dd9a0.pdf"
+      }
+    ],
+    "edges": [
+      {
+        "edge_id": "e_cost_1",
+        "source": "stage:lithium",
+        "target": "stage:battery_material",
+        "relation_type": "cost_dependency",
+        "weight": 0.6,
+        "weight_type": "assumed",
+        "direction": 1,
+        "evidence_url": "https://www.chinanews.com.cn/cj/2023/01-16/9936577.shtml",
+        "evidence_text": "碳酸锂是正极材料等电池材料核心原料，锂盐价格波动直接沿成本端传导至电池材料环节（权重为情景假设参数）。",
+        "effective_from": null
+      },
+      {
+        "edge_id": "e_cost_2",
+        "source": "stage:battery_material",
+        "target": "stage:battery",
+        "relation_type": "cost_dependency",
+        "weight": 0.4,
+        "weight_type": "assumed",
+        "direction": 1,
+        "evidence_url": "https://www.chinanews.com.cn/cj/2023/02-22/9958434.shtml",
+        "evidence_text": "正极等电池材料在动力电池物料成本中占比较高，材料价格变化影响动力电池制造成本（权重为情景假设参数）。",
+        "effective_from": null
+      },
+      {
+        "edge_id": "e_cost_3",
+        "source": "stage:lithium",
+        "target": "stage:battery",
+        "relation_type": "cost_dependency",
+        "weight": 0.2,
+        "weight_type": "assumed",
+        "direction": 1,
+        "evidence_url": "https://www.chinanews.com.cn/cj/2023/02-22/9958434.shtml",
+        "evidence_text": "头部动力电池厂商通过长协或返利机制与上游锂盐价格联动，存在直接成本敞口通道（权重为情景假设参数）。",
+        "effective_from": null
+      },
+      {
+        "edge_id": "e_cost_4",
+        "source": "stage:battery",
+        "target": "stage:vehicle",
+        "relation_type": "cost_dependency",
+        "weight": 0.45,
+        "weight_type": "assumed",
+        "direction": 1,
+        "evidence_url": "https://www.chinanews.com.cn/cj/2023/01-16/9936577.shtml",
+        "evidence_text": "动力电池占新能源汽车整车成本比重显著，电池成本变动向下游整车制造环节传导（权重为情景假设参数）。",
+        "effective_from": null
+      },
+      {
+        "edge_id": "e_sup_1",
+        "source": "stage:lithium",
+        "target": "stage:battery_material",
+        "relation_type": "supply_dependency",
+        "weight": 0.55,
+        "weight_type": "assumed",
+        "direction": 1,
+        "evidence_url": "https://www.chinanews.com.cn/cj/2023/01-16/9936577.shtml",
+        "evidence_text": "上游锂矿与锂盐产能收缩或交付受阻将制约电池材料生产排期（权重为情景假设参数）。",
+        "effective_from": null
+      },
+      {
+        "edge_id": "e_sup_2",
+        "source": "stage:battery_material",
+        "target": "stage:battery",
+        "relation_type": "supply_dependency",
+        "weight": 0.5,
+        "weight_type": "assumed",
+        "direction": 1,
+        "evidence_url": "https://www.chinanews.com.cn/cj/2023/03-06/9966294.shtml",
+        "evidence_text": "电池材料供应紧张将直接限制动力电池厂商有效产出与交付能力（权重为情景假设参数）。",
+        "effective_from": null
+      },
+      {
+        "edge_id": "e_sup_3",
+        "source": "stage:lithium",
+        "target": "stage:battery",
+        "relation_type": "supply_dependency",
+        "weight": 0.15,
+        "weight_type": "assumed",
+        "direction": 1,
+        "evidence_url": "https://www.chinanews.com.cn/cj/2023/02-22/9958434.shtml",
+        "evidence_text": "锂资源直供紧张对动力电池整体排产产生补充性供应约束（权重为情景假设参数）。",
+        "effective_from": null
+      },
+      {
+        "edge_id": "e_sup_4",
+        "source": "stage:battery",
+        "target": "stage:vehicle",
+        "relation_type": "supply_dependency",
+        "weight": 0.6,
+        "weight_type": "assumed",
+        "direction": 1,
+        "evidence_url": "https://www.chinanews.com.cn/cj/2023/03-06/9966294.shtml",
+        "evidence_text": "动力电池作为新能源汽车核心总成，其供应收缩会直接影响整车装车与交付节奏（权重为情景假设参数）。",
+        "effective_from": null
+      },
+      {
+        "edge_id": "e_dem_1",
+        "source": "stage:vehicle",
+        "target": "stage:battery",
+        "relation_type": "demand_dependency",
+        "weight": 0.65,
+        "weight_type": "assumed",
+        "direction": 1,
+        "evidence_url": "https://www.chinanews.com.cn/cj/2023/03-06/9966294.shtml",
+        "evidence_text": "下游整车销量放缓或价格战传导至装车订单，引发动力电池需求收缩（独立反向传播子图，权重为假设参数）。",
+        "effective_from": null
+      },
+      {
+        "edge_id": "e_dem_2",
+        "source": "stage:battery",
+        "target": "stage:battery_material",
+        "relation_type": "demand_dependency",
+        "weight": 0.55,
+        "weight_type": "assumed",
+        "direction": 1,
+        "evidence_url": "https://www.chinanews.com.cn/cj/2023/03-06/9966294.shtml",
+        "evidence_text": "动力电池去库存与排产下调沿产业链逆向减少对正极等电池材料的采购需求（权重为情景假设参数）。",
+        "effective_from": null
+      },
+      {
+        "edge_id": "e_dem_3",
+        "source": "stage:battery_material",
+        "target": "stage:lithium",
+        "relation_type": "demand_dependency",
+        "weight": 0.5,
+        "weight_type": "assumed",
+        "direction": 1,
+        "evidence_url": "https://www.chinanews.com.cn/cj/2023/01-16/9936577.shtml",
+        "evidence_text": "电池材料厂商采购放缓向碳酸锂及锂矿环节逆向传导需求压力（权重为情景假设参数）。",
+        "effective_from": null
+      },
+      {
+        "edge_id": "e_dem_4",
+        "source": "stage:battery",
+        "target": "stage:lithium",
+        "relation_type": "demand_dependency",
+        "weight": 0.2,
+        "weight_type": "assumed",
+        "direction": 1,
+        "evidence_url": "https://www.chinanews.com.cn/cj/2023/02-22/9958434.shtml",
+        "evidence_text": "动力电池厂商长协提货节奏变化对上游锂盐需求形成直接逆向影响（权重为情景假设参数）。",
+        "effective_from": null
+      },
+      {
+        "edge_id": "e_mem_002460",
+        "source": "company:002460.SZ",
+        "target": "stage:lithium",
+        "relation_type": "belongs_to",
+        "weight": 1.0,
+        "weight_type": "assumed",
+        "direction": 1,
+        "evidence_url": "https://www.cninfo.com.cn/new/snapshot/companyDetailCn?code=002460",
+        "evidence_text": "公开披露信息确认赣锋锂业属于锂矿/锂盐环节；仅用于环节归属映射，不推导企业间供应合同。",
+        "effective_from": null
+      },
+      {
+        "edge_id": "e_mem_002466",
+        "source": "company:002466.SZ",
+        "target": "stage:lithium",
+        "relation_type": "belongs_to",
+        "weight": 1.0,
+        "weight_type": "assumed",
+        "direction": 1,
+        "evidence_url": "https://static.cninfo.com.cn/finalpage/2026-11-19/1225678708.PDF",
+        "evidence_text": "公开披露信息确认天齐锂业属于锂矿/锂盐环节；仅用于环节归属映射，不推导企业间供应合同。",
+        "effective_from": null
+      },
+      {
+        "edge_id": "e_mem_688005",
+        "source": "company:688005.SH",
+        "target": "stage:battery_material",
+        "relation_type": "belongs_to",
+        "weight": 1.0,
+        "weight_type": "assumed",
+        "direction": 1,
+        "evidence_url": "https://static.cninfo.com.cn/finalpage/2026-06-08/1225356525.PDF",
+        "evidence_text": "公开披露信息确认容百科技属于电池材料环节；仅用于环节归属映射，不推导企业间供应合同。",
+        "effective_from": null
+      },
+      {
+        "edge_id": "e_mem_300073",
+        "source": "company:300073.SZ",
+        "target": "stage:battery_material",
+        "relation_type": "belongs_to",
+        "weight": 1.0,
+        "weight_type": "assumed",
+        "direction": 1,
+        "evidence_url": "https://static.cninfo.com.cn/finalpage/2026-06-08/1225356525.PDF",
+        "evidence_text": "公开披露信息确认当升科技属于电池材料环节；仅用于环节归属映射，不推导企业间供应合同。",
+        "effective_from": null
+      },
+      {
+        "edge_id": "e_mem_300750",
+        "source": "company:300750.SZ",
+        "target": "stage:battery",
+        "relation_type": "belongs_to",
+        "weight": 1.0,
+        "weight_type": "assumed",
+        "direction": 1,
+        "evidence_url": "https://www.cninfo.com.cn/new/snapshot/companyDetailCn?code=300750",
+        "evidence_text": "公开披露信息确认宁德时代属于动力电池环节；仅用于环节归属映射，不推导企业间供应合同。",
+        "effective_from": null
+      },
+      {
+        "edge_id": "e_mem_300014",
+        "source": "company:300014.SZ",
+        "target": "stage:battery",
+        "relation_type": "belongs_to",
+        "weight": 1.0,
+        "weight_type": "assumed",
+        "direction": 1,
+        "evidence_url": "https://static.cninfo.com.cn/finalpage/2025-04-18/1223125756.PDF",
+        "evidence_text": "公开披露信息确认亿纬锂能属于动力电池环节；仅用于环节归属映射，不推导企业间供应合同。",
+        "effective_from": null
+      },
+      {
+        "edge_id": "e_mem_002594",
+        "source": "company:002594.SZ",
+        "target": "stage:vehicle",
+        "relation_type": "belongs_to",
+        "weight": 1.0,
+        "weight_type": "assumed",
+        "direction": 1,
+        "evidence_url": "https://www.cninfo.com.cn/new/snapshot/companyDetailCn?code=002594",
+        "evidence_text": "公开披露信息确认比亚迪属于整车制造环节；仅用于环节归属映射，不推导企业间供应合同。",
+        "effective_from": null
+      },
+      {
+        "edge_id": "e_mem_000625",
+        "source": "company:000625.SZ",
+        "target": "stage:vehicle",
+        "relation_type": "belongs_to",
+        "weight": 1.0,
+        "weight_type": "assumed",
+        "direction": 1,
+        "evidence_url": "https://www.cninfo.com.cn/new/snapshot/companyDetailCn?code=000625",
+        "evidence_text": "公开披露信息确认长安汽车属于整车制造环节；仅用于环节归属映射，不推导企业间供应合同。",
+        "effective_from": null
+      },
+      {
+        "edge_id": "e_mem_600104",
+        "source": "company:600104.SH",
+        "target": "stage:vehicle",
+        "relation_type": "belongs_to",
+        "weight": 1.0,
+        "weight_type": "assumed",
+        "direction": 1,
+        "evidence_url": "https://static.cninfo.com.cn/finalpage/2025-04-30/1223418973.PDF",
+        "evidence_text": "公开披露信息确认上汽集团属于整车制造环节；仅用于环节归属映射，不推导企业间供应合同。",
+        "effective_from": null
+      },
+      {
+        "edge_id": "e_mem_601238",
+        "source": "company:601238.SH",
+        "target": "stage:vehicle",
+        "relation_type": "belongs_to",
+        "weight": 1.0,
+        "weight_type": "assumed",
+        "direction": 1,
+        "evidence_url": "https://dataclouds.cninfo.com.cn/sjother2/documents/2026/2026-06-05/52d53d64e673c837f035b0ab7b0dd9a0.pdf",
+        "evidence_text": "公开披露信息确认广汽集团属于整车制造环节；仅用于环节归属映射，不推导企业间供应合同。",
+        "effective_from": null
+      }
+    ],
+    "scenarios": [
+      {
+        "scenario": "cost_increase",
+        "name": "原材料成本上升",
+        "relation_type": "cost_dependency",
+        "direction_desc": "上游 -> 中游 -> 下游（正向成本传导）",
+        "default_source": "stage:lithium",
+        "description": "模拟上游锂矿/锂盐或中游材料价格上涨沿成本链向下游传导的假设敞口。"
+      },
+      {
+        "scenario": "supply_shortage",
+        "name": "供应收缩",
+        "relation_type": "supply_dependency",
+        "direction_desc": "上游 -> 中游 -> 下游（正向供应约束传导）",
+        "default_source": "stage:lithium",
+        "description": "模拟上游或中游产能收缩、交付受阻对下游制造环节产生的假设供应敞口。"
+      },
+      {
+        "scenario": "demand_drop",
+        "name": "下游需求下降",
+        "relation_type": "demand_dependency",
+        "direction_desc": "下游 -> 中游 -> 上游（独立逆向需求传导）",
+        "default_source": "stage:vehicle",
+        "description": "在独立逆向传播子图上模拟整车终端需求收缩向电池、材料与锂盐环节传导的假设敞口。"
+      }
+    ]
+  }
+}

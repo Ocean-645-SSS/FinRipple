@@ -6,15 +6,15 @@ FinRipple 是一个面向新能源汽车产业链的金融风险传导分析项�
 
 ## 当前可运行内容
 
-当前版本提供金融数据快照、数据采集与查询服务，以及 Flask API，支持本地文件和 MySQL 两种数据源。图谱、风险模拟、分析模型和前端页面以项目开发规范中的集成计划为准。
+当前版本提供金融数据快照、数据采集与查询服务，以及统一的 Flask API、产业链图谱、风险情景模拟和事件分析，支持本地文件和 MySQL 两种数据源。模型预测和前端页面按开发规范继续集成。
 
 在项目根目录执行以下命令可启动数据服务。该方式默认读取 `data/sample`，无需配置 MySQL。
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements-b.txt
-python -m scripts.run_data_service
+python -m pip install -r requirements.txt
+python app.py
 ```
 
 启动后可访问 [企业列表接口](http://127.0.0.1:5000/api/companies)。MySQL 模式的初始化步骤和配置项见 [数据服务接口文档](docs/data_api.md)。运行 `python -m pytest -q` 可执行现有测试。
