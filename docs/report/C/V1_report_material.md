@@ -44,15 +44,17 @@
 
 - 相关系数：Pearson，按交易日对齐后计算，最小重叠样本 2；样本不足输出 null。
 - 收益率分布：仅统计请求区间内的交易日（内部向前预热 45 个自然日计算，但输出已裁剪）。
-- 财务画像：z 值基准固定为**全量企业**最新一期横截面，因此同一公司在任意筛选条件下数值一致；横截面不足 2 家时输出 null 并返回 `profile_warning=insufficient_cross_section`，不输出 0.0。
+- 财务画像：z 值基准固定为**全量企业**最新一期横截面，因此同一公司在任意筛选条件下数值一致；横截面不足 2 家时 z 值为 null 并返回 `profile_warning=insufficient_cross_section`，不输出 0.0。
+- 画像质量提示共三种：`no_financials_available_at_as_of`（该时点无可用财报）、`insufficient_cross_section`（横截面不足）、`partial_metrics`（个别公司缺个别指标）。
+- **口径差异**：不传 `end_date` 取最新快照，画像报告期可能晚于行情区间；传 `end_date` 则严格按该时点可用财报。同一页面是否传日期会得到不同画像，前端须标明当前口径。
 
 ## 6. 测试与验证（实际执行）
 
 ```
-python -m pytest tests -q   →  38 passed in 10.60s
+python -m pytest tests -q   →  40 passed in 4.82s
 ```
 
-其中 `tests/test_analysis.py` 17 项，覆盖：公式正确性、窗口不足、零价、空输入、缺列、多股票排序、qfq 优先、qfq 缺失 502、MySQL 502、参数校验、预热裁剪、统计区间裁剪、画像全量基准、时点可用性、空统计。
+其中 `tests/test_analysis.py` 19 项，覆盖：公式正确性、窗口不足、零价、空输入、缺列、多股票排序、qfq 优先、qfq 缺失 502、MySQL 502、参数校验、预热裁剪、统计区间裁剪、响应形状一致性、画像全量基准、时点可用性、空统计、缺财务/部分缺指标两类 warning。
 
 真实快照自检（`data/sample`，10 家企业 7270 条前复权日线）：
 

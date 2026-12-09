@@ -17,8 +17,7 @@ from datetime import date, timedelta
 from flask import Blueprint, current_app, jsonify, request
 
 from analysis.errors import RepositoryDataError
-from analysis.features import (financial_profiles, has_insufficient_cross_section,
-                               load_prices)
+from analysis.features import financial_profiles, load_prices
 from analysis.indicators import (compute_indicators, correlation_matrix,
                                  return_distribution, scatter_points)
 from data_service.cleaner import stock_code as _normalize_code
@@ -41,14 +40,14 @@ UNIT = {
     'ma20': '元(前复权)',
 }
 
-# 统计接口使用的补充单位说明，与指标单位合并返回。
-STATISTICS_UNIT = dict(UNIT, **{
+# 统计接口自身的单位说明；指标类字段不属于本接口的返回，需要时由前端复用 UNIT。
+STATISTICS_UNIT = {
     'correlation': '皮尔逊相关系数(-1~1)',
     'distributions': '小数(0.01=1%)',
     'scatter': '收益为小数，波动为日收益率样本标准差',
     'profiles': 'z值(基准为全量企业最新一期横截面)',
     'values': '小数(原始财务比率)',
-})
+}
 
 
 def _resp(data=None, message='success', status=200):
@@ -190,13 +189,8 @@ def api_statistics():
     except RepositoryDataError as error:
         return _resp(None, str(error), 502)
 
-    if not rows:
-        # 区间内确实没有记录时返回空数组而不是 null，前端据此展示空态。
-        return _resp({'correlation': {'labels': [], 'matrix': []}, 'profiles': [],
-                      'distributions': [], 'scatter': [], 'adjust_type': 'qfq',
-                      'unit': STATISTICS_UNIT})
-
-    profiles = financial_profiles(repository, codes, as_of_date=end_date)
+    # 区间内无行情时各统计函数自行返回空结构，此处不单独分支，保证响应形状始终一致。
+    profiles, profile_warning = financial_profiles(repository, codes, as_of_date=end_date)
     return _resp({
         'correlation': correlation_matrix(rows, start_date=start_date, end_date=end_date),
         'profiles': profiles,
@@ -204,6 +198,6 @@ def api_statistics():
         'scatter': scatter_points(rows, start_date, end_date),
         'adjust_type': 'qfq',
         'window': {'start': start_date, 'end': end_date},
-        'profile_warning': 'insufficient_cross_section' if has_insufficient_cross_section(profiles) else None,
+        'profile_warning': profile_warning,
         'unit': STATISTICS_UNIT,
     })

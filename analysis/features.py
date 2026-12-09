@@ -19,6 +19,8 @@ import numpy as np
 import pandas as pd
 
 from analysis.errors import RepositoryDataError
+# 精度与取整规则统一由指标模块提供，避免两处各写一份后失配。
+from analysis.indicators import OUTPUT_DIGITS, _round
 
 # 前复权数据集文件名，与 data/sample 中的快照保持一致。
 QFQ_FILENAME = 'stock_prices_qfq.csv'
@@ -28,9 +30,6 @@ QFQ_REQUIRED_COLUMNS = ('stock_code', 'trade_date', 'close', 'volume')
 
 # 画像与财务原始指标使用的字段，均已由成员B的数据清洗为小数。
 PROFILE_METRICS = ('debt_ratio', 'gross_margin', 'net_profit_growth')
-
-# 输出精度，与指标模块保持一致。
-OUTPUT_DIGITS = 6
 
 # MySQL 模式缺少前复权数据源时的提示，路由层直接透传给前端。
 MYSQL_QFQ_MESSAGE = ('MySQL 模式暂无前复权数据源：请先由成员 B 导入 adjust_type=qfq 的行情，'
@@ -119,28 +118,22 @@ def _latest_financials(rows):
     参数：
         rows (list[dict]): get_financials 返回的记录。
     返回值：
-        pandas.DataFrame: 每家公司一行的最新财务记录。
+        pandas.DataFrame: 每家公司一行的最新财务记录；报告期缺失的记录被剔除。
     """
     if not rows:
         return pd.DataFrame()
     frame = pd.DataFrame(rows)
     if 'period_end' not in frame.columns or 'stock_code' not in frame.columns:
         return pd.DataFrame()
+    # 报告期缺失时 astype(str) 会得到 'None' 并排到最后，会被误当成最新一期。
+    frame = frame.dropna(subset=['period_end'])
+    if frame.empty:
+        return pd.DataFrame()
+    frame = frame.copy()
     frame['period_end'] = frame['period_end'].astype(str)
     frame['stock_code'] = frame['stock_code'].astype(str)
     return (frame.sort_values(['stock_code', 'period_end'])
             .groupby('stock_code', as_index=False).tail(1).reset_index(drop=True))
-
-
-def _round(value):
-    """把数值转为 6 位小数的 float；缺失或非有限值返回 None。"""
-    try:
-        number = float(value)
-    except (TypeError, ValueError):
-        return None
-    if not np.isfinite(number):
-        return None
-    return round(number, OUTPUT_DIGITS)
 
 
 def financial_indicators(repository, stock_codes=None, as_of_date=None):
@@ -153,6 +146,9 @@ def financial_indicators(repository, stock_codes=None, as_of_date=None):
     返回值：
         list[dict]: [{'stock_code', 'period_end', 'values': {指标: 小数}}]。
                     net_profit_growth 为财报披露的同比增速（小数），非环比。
+    说明：
+        当前没有接口直接暴露本函数，它是 V2 特征工程（build_dataset 的财务特征）的复用入口；
+        当期截面展示走 financial_profiles()，两者共用同一份最新一期取值逻辑。
     """
     frame = _latest_financials(repository.get_financials(stock_codes, as_of_date))
     if frame.empty:
@@ -186,26 +182,49 @@ def _standardize(series):
     return ((numeric - numeric.mean()) / std).round(OUTPUT_DIGITS)
 
 
+def _profile_warning(full, standardized):
+    """按横截面的实际情况给出画像质量提示。
+
+    参数：
+        full (pandas.DataFrame): 全量企业最新一期的财务记录。
+        standardized (dict): 各指标的标准化序列；指标列缺失时值为 None。
+    返回值：
+        str | None: 'insufficient_cross_section'（横截面不足）、
+                    'partial_metrics'（个别公司缺个别指标）或 None（完整）。
+    """
+    if len(full) < 2 or not standardized:
+        return 'insufficient_cross_section'
+    # 某指标列整体缺失或标准差为 0 时，标准化序列全为 None。
+    if any(series is None or series.isna().all() for series in standardized.values()):
+        return 'insufficient_cross_section'
+    if any(series.isna().any() for series in standardized.values()):
+        return 'partial_metrics'
+    return None
+
+
 def financial_profiles(repository, stock_codes=None, as_of_date=None):
     """生成公司财务画像：全量企业横截面 z 值 + 原始值。
 
-    标准化基准固定为「全量企业最新一期」，因此同一公司在任意 stock_codes 子集下结果一致；
-    样本不足 2 或某指标标准差为 0 时该指标返回 None，由路由层给出 profile_warning。
+    标准化基准固定为「全量企业最新一期」，因此同一公司在任意 stock_codes 子集下结果一致。
 
     参数：
         repository: 数据访问对象，需实现 get_financials。
         stock_codes (list[str] | None): 需要输出的代码；None 表示全部。
         as_of_date (str | None): 时点，只使用该日可用的财务记录；None 表示取最新快照。
     返回值：
-        list[dict]: [{'stock_code', 'period_end', 'metrics': {z值}, 'values': {原始值}}]。
+        tuple[list[dict], str | None]: (画像列表, 质量提示)。
+            画像元素为 {'stock_code', 'period_end', 'metrics': {z值}, 'values': {原始值}}；
+            该时点没有任何可用财报时返回 ([], 'no_financials_available_at_as_of')。
     """
     # 基准必须用全量企业，否则同一公司在不同筛选条件下画像不可比。
     full = _latest_financials(repository.get_financials(None, as_of_date))
     if full.empty:
-        return []
+        # 典型场景：as_of 早于全部财报的 available_from，必须给出可分辨的原因。
+        return [], 'no_financials_available_at_as_of'
 
     standardized = {metric: _standardize(full[metric]) if metric in full.columns else None
                     for metric in PROFILE_METRICS}
+    warning = _profile_warning(full, standardized)
 
     wanted = {str(code) for code in stock_codes} if stock_codes else None
     result = []
@@ -224,17 +243,4 @@ def financial_profiles(repository, stock_codes=None, as_of_date=None):
             metrics[metric] = None if value is None or pd.isna(value) else round(float(value), OUTPUT_DIGITS)
         result.append({'stock_code': code, 'period_end': str(row['period_end']),
                        'metrics': metrics, 'values': values})
-    return sorted(result, key=lambda item: item['stock_code'])
-
-
-def has_insufficient_cross_section(profiles):
-    """判断画像是否因横截面样本不足而退化。
-
-    参数：
-        profiles (list[dict]): financial_profiles 的输出。
-    返回值：
-        bool: 存在任一公司指标为 None 时返回 True，路由层据此给出 profile_warning。
-    """
-    return any(value is None
-               for profile in profiles
-               for value in profile.get('metrics', {}).values())
+    return sorted(result, key=lambda item: item['stock_code']), warning

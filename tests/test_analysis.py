@@ -124,6 +124,7 @@ def test_qfq_file_preferred_over_unadjusted(tmp_path):
 
     body = _client(tmp_path).get('/api/indicators?stock_code=000001').json
     assert body['code'] == 200
+    assert body['data']['total'] == 3
     assert body['data']['adjust_type'] == 'qfq'
     assert math.isclose(body['data']['items'][1]['daily_return'], 0.1)
 
@@ -140,9 +141,10 @@ def test_missing_qfq_file_returns_502(tmp_path):
     assert '前复权' in response.json['message']
 
 
-def test_mysql_mode_returns_502():
+def test_mysql_mode_returns_502(tmp_path):
     """MySQL 模式没有前复权数据源时必须显式失败，而不是静默返回空数据。"""
-    client = _client('/tmp-not-used', repository=_MySQLStub())
+    # 传入 repository 后 DATA_DIR 不会被使用，但仍给一个真实临时目录避免歧义。
+    client = _client(tmp_path, repository=_MySQLStub())
     for url in ('/api/indicators?stock_code=300750', '/api/statistics'):
         response = client.get(url)
         assert response.status_code == 502
@@ -255,19 +257,52 @@ def test_profile_respects_as_of_date(tmp_path):
     assert latest[0]['period_end'] == '2024-12-31'
     assert latest[0]['values']['debt_ratio'] == pytest.approx(0.55)
     assert financial_profiles(repository, ['000001.SZ'],
-                              as_of_date='2025-01-03')[0]['period_end'] == '2023-12-31'
+                              as_of_date='2025-01-03')[0][0]['period_end'] == '2023-12-31'
 
 
 def test_empty_statistics_returns_empty_arrays(tmp_path):
-    """前复权文件存在但区间内无数据时，返回空数组而不是 500。"""
+    """前复权文件存在但区间内无数据时，返回空数组而不是 500，且响应形状不变。"""
     _write_prices(tmp_path / 'stock_prices_qfq.csv', _rows([10, 11]))
     data = _client(tmp_path).get('/api/statistics?start_date=2024-01-01&end_date=2024-12-31').json['data']
     assert data['distributions'] == [] and data['scatter'] == []
     assert data['correlation'] == {'labels': [], 'matrix': []}
+    # 空结果同样要带 window / profile_warning，否则前端取 data.window.start 会 undefined。
+    assert data['window'] == {'start': '2024-01-01', 'end': '2024-12-31'}
+    assert data['profile_warning'] == 'no_financials_available_at_as_of'
+
+
+def test_statistics_response_shape_is_stable(tmp_path):
+    """有数据与无数据两种情况下，/api/statistics 的 data 必须具有完全相同的 key 集合。"""
+    _write_prices(tmp_path / 'stock_prices_qfq.csv', _rows([10, 11, 12]))
+    client = _client(tmp_path)
+    filled = client.get('/api/statistics').json['data']
+    empty = client.get('/api/statistics?start_date=2024-01-01&end_date=2024-06-30').json['data']
+    assert set(filled) == set(empty) == {'correlation', 'profiles', 'distributions',
+                                         'scatter', 'adjust_type', 'window',
+                                         'profile_warning', 'unit'}
+
+
+def test_profile_partial_metrics_warning(tmp_path):
+    """个别公司缺个别指标时报 partial_metrics，不误报为横截面不足。"""
+    prices = (_rows([10, 11, 12]) + _rows([20, 21, 22], code='300750.SZ')
+              + _rows([30, 31, 32], code='002594.SZ'))
+    _write_prices(tmp_path / 'stock_prices_qfq.csv', prices)
+    # 第三家公司的毛利率缺失，其余两家正常：属于 partial_metrics 而不是 insufficient。
+    _write_financials(tmp_path / 'financials.csv', [
+        ('000001.SZ', '2024-12-31', '2025-04-01', '2025-04-01', 0.55, 0.18, 0.05),
+        ('002594.SZ', '2024-12-31', '2025-04-01', '2025-04-01', 0.70, 0.20, 0.81),
+        ('300750.SZ', '2024-12-31', '2025-04-01', '2025-04-01', 0.65, '', 0.30),
+    ])
+    data = _client(tmp_path).get('/api/statistics').json['data']
+    assert data['profile_warning'] == 'partial_metrics'
+    profiles = {item['stock_code']: item for item in data['profiles']}
+    assert profiles['300750.SZ']['metrics']['gross_margin'] is None
+    assert profiles['300750.SZ']['values']['gross_margin'] is None
+    assert profiles['000001.SZ']['metrics']['gross_margin'] is not None
 
 
 def test_correlation_insufficient_samples(tmp_path):
     """空输入返回空结构而不是编造数值。"""
     repository = FileRepository(tmp_path)
     assert correlation_matrix([]) == {'labels': [], 'matrix': []}
-    assert financial_profiles(repository) == []
+    assert financial_profiles(repository) == ([], 'no_financials_available_at_as_of')

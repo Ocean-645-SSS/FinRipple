@@ -84,13 +84,10 @@ def _to_records(frame, fields):
     return records
 
 
-def _in_window(values, start_date, end_date):
-    """按日期区间筛选记录，两端包含；区间为空时原样返回。"""
-    if not start_date and not end_date:
-        return values
-    return [value for value in values
-            if (not start_date or str(value) >= start_date)
-            and (not end_date or str(value) <= end_date)]
+def _in_range(day, start_date, end_date):
+    """判断某交易日是否落在闭区间内；区间为空表示不限制。"""
+    return ((not start_date or day >= start_date)
+            and (not end_date or day <= end_date))
 
 
 def compute_indicators(rows):
@@ -206,8 +203,7 @@ def return_distribution(rows, start_date=None, end_date=None):
         returns = (close / close.shift(1) - 1).dropna()
         dates = group['trade_date'].astype(str).loc[returns.index]
         values = [_round(value) for value, day in zip(returns, dates)
-                  if (not start_date or day >= start_date)
-                  and (not end_date or day <= end_date)]
+                  if _in_range(day, start_date, end_date)]
         result.append({'stock_code': str(code), 'values': values})
     return result
 
@@ -232,8 +228,7 @@ def scatter_points(rows, start_date=None, end_date=None):
         returns = (close / close.shift(1) - 1).dropna()
         dates = group['trade_date'].astype(str).loc[returns.index]
         in_window = [value for value, day in zip(returns, dates)
-                     if (not start_date or day >= start_date)
-                     and (not end_date or day <= end_date)]
+                     if _in_range(day, start_date, end_date)]
         if len(in_window) < 2:
             # 样本不足不输出虚假统计量。
             continue
