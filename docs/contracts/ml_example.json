@@ -1,0 +1,419 @@
+{
+  "_note": "以下是 data/sample 上的真实响应（2026-12-09 16:49 抓取），可直接给成员D当作自洽样例。",
+  "_structure_note": "train 与 predict 按模型类型分组（三种各一份）；evaluation 是单次完整响应，因为评估只针对一个 run_id。",
+  "_run_id_note": "run_id 每次训练都不同（形如 classification-YYYYmmddHHMMSS-xxxxxx），样例中的 run_id 仅用于说明格式；调用 /api/ml/evaluation 时请使用自己训练返回的 run_id，照抄样例会得到 404。",
+  "_dependency_note": "本样例在安装了 scikit-learn 与 joblib 的环境下生成；未安装时三个 ML 接口返回 503，应用其余接口不受影响。",
+  "_generated_by": "analysis/routes.py",
+  "_captured_at": "2026-12-09 16:49",
+  "_semantics": {
+    "train": "POST /api/ml/train 触发真实训练并落盘到 models/；返回 run_id 供评估接口使用。",
+    "predict": "POST /api/ml/predict 使用该类型最近一次训练的模型；as_of_date 超出数据范围返回 400。",
+    "evaluation": "GET /api/ml/evaluation?run_id=... 返回指标、序列与混淆矩阵/簇信息；series 带 stock_code，前端可按公司筛选。",
+    "baseline": "classification 基线为多数类，regression 基线为 t 日的 20 日历史波动率，使用与模型完全相同的测试样本。",
+    "feature_set": "当前只支持 baseline（行情特征）；enhanced 依赖成员A事件数据，未实现并明确返回 400。",
+    "leakage": "训练集剔除 label_end_date 晚于 train_end 的样本，缺失填充与正则强度选择都只在训练集进行。",
+    "units": "分类输出 label(0/1) 与 probability(未校准)；回归输出 volatility(日波动率小数)；聚类输出 cluster_id(当月份快照)。"
+  },
+  "train": {
+    "classification": {
+      "code": 200,
+      "message": "success",
+      "data": {
+        "run_id": "classification-20261209164954-64855f",
+        "model_version": "classification-1.0.0",
+        "metrics": {
+          "accuracy": 0.643277,
+          "precision": 0.098972,
+          "recall": 0.342222,
+          "f1": 0.153539,
+          "confusion_matrix": [
+            [
+              1454,
+              701
+            ],
+            [
+              148,
+              77
+            ]
+          ],
+          "n_samples": 2380,
+          "positive_rate": 0.094538,
+          "roc_auc": 0.518185,
+          "baseline": {
+            "name": "majority_class",
+            "majority_class": 0,
+            "accuracy": 0.905462,
+            "f1": 0.0
+          },
+          "feature_importance": [
+            {
+              "feature": "volatility_20d",
+              "importance": 0.205946
+            },
+            {
+              "feature": "return_5d",
+              "importance": 0.150841
+            },
+            {
+              "feature": "ma20_ratio",
+              "importance": 0.131565
+            },
+            {
+              "feature": "return_20d",
+              "importance": 0.120348
+            },
+            {
+              "feature": "volatility_5d",
+              "importance": 0.115359
+            },
+            {
+              "feature": "ma5_ratio",
+              "importance": 0.106684
+            },
+            {
+              "feature": "daily_return",
+              "importance": 0.085424
+            },
+            {
+              "feature": "volume_change",
+              "importance": 0.083832
+            }
+          ],
+          "probability_calibrated": false
+        },
+        "params": {
+          "n_estimators": 100,
+          "max_depth": 8,
+          "random_state": 42,
+          "class_weight": "balanced"
+        },
+        "train": {
+          "start": "2023-01-03",
+          "end": "2024-12-24",
+          "n_samples": 4790
+        },
+        "test": {
+          "start": "2025-01-02",
+          "end": "2025-12-24",
+          "n_samples": 2380
+        },
+        "feature_set": "baseline",
+        "elapsed_seconds": 0.811
+      }
+    },
+    "regression": {
+      "code": 200,
+      "message": "success",
+      "data": {
+        "run_id": "regression-20261209164955-66e1af",
+        "model_version": "regression-1.0.0",
+        "metrics": {
+          "mae": 0.009919,
+          "rmse": 0.013679,
+          "r2": 0.150396,
+          "n_samples": 2380,
+          "baseline": {
+            "mae": 0.011198,
+            "rmse": 0.015351,
+            "r2": -0.069968,
+            "n_samples": 2380,
+            "name": "historical_volatility_20d"
+          },
+          "target_unit": "日波动率(小数)"
+        },
+        "params": {
+          "alpha": 0.1,
+          "alphas": [
+            0.1,
+            1.0,
+            10.0,
+            100.0
+          ],
+          "cv": "TimeSeriesSplit(3)"
+        },
+        "train": {
+          "start": "2023-01-03",
+          "end": "2024-12-24",
+          "n_samples": 4790
+        },
+        "test": {
+          "start": "2025-01-02",
+          "end": "2025-12-24",
+          "n_samples": 2380
+        },
+        "feature_set": "baseline",
+        "elapsed_seconds": 0.241
+      }
+    },
+    "clustering": {
+      "code": 200,
+      "message": "success",
+      "data": {
+        "run_id": "clustering-20261209164955-89807b",
+        "model_version": "clustering-1.0.0",
+        "metrics": {
+          "silhouette": 0.393903,
+          "cluster_sizes": {
+            "0": 88,
+            "1": 32
+          },
+          "centers": [
+            [
+              -0.001858,
+              -0.009777,
+              -0.037934,
+              0.018926,
+              0.02092,
+              1.004757,
+              1.023395,
+              0.080214
+            ],
+            [
+              0.007512,
+              0.037477,
+              0.120778,
+              0.03346,
+              0.035433,
+              0.988467,
+              0.952246,
+              0.124236
+            ]
+          ],
+          "n_samples": 120,
+          "k": 2,
+          "k_candidates": [
+            {
+              "k": 2,
+              "silhouette": 0.439690321705721,
+              "inertia": 1206.963016721497
+            },
+            {
+              "k": 3,
+              "silhouette": 0.26108060707322117,
+              "inertia": 932.3122733557875
+            },
+            {
+              "k": 4,
+              "silhouette": 0.2484053467635121,
+              "inertia": 772.8642664573298
+            },
+            {
+              "k": 5,
+              "silhouette": 0.23893971343115356,
+              "inertia": 684.9876141731096
+            }
+          ],
+          "inertia": 1206.963016721497,
+          "n_clusters": 2
+        },
+        "params": {
+          "k": 2,
+          "initial_k": 3,
+          "random_state": 42,
+          "k_selection": [
+            {
+              "k": 2,
+              "silhouette": 0.439690321705721,
+              "inertia": 1206.963016721497
+            },
+            {
+              "k": 3,
+              "silhouette": 0.26108060707322117,
+              "inertia": 932.3122733557875
+            },
+            {
+              "k": 4,
+              "silhouette": 0.2484053467635121,
+              "inertia": 772.8642664573298
+            },
+            {
+              "k": 5,
+              "silhouette": 0.23893971343115356,
+              "inertia": 684.9876141731096
+            }
+          ]
+        },
+        "train": {
+          "start": "2023-01-03",
+          "end": "2024-12-24",
+          "n_samples": 4790
+        },
+        "test": {
+          "start": "2025-01-02",
+          "end": "2025-12-24",
+          "n_samples": 2380
+        },
+        "feature_set": "baseline",
+        "elapsed_seconds": 0.37
+      }
+    }
+  },
+  "predict": {
+    "classification": {
+      "code": 200,
+      "message": "success",
+      "data": {
+        "prediction": {
+          "label": 0,
+          "probability": 0.481913,
+          "probability_calibrated": false
+        },
+        "model_version": "classification-1.0.0",
+        "as_of_date": "2025-12-30",
+        "requested_as_of_date": "2025-12-30",
+        "run_id": "classification-20261209164954-64855f"
+      }
+    },
+    "regression": {
+      "code": 200,
+      "message": "success",
+      "data": {
+        "prediction": {
+          "volatility": 0.016318
+        },
+        "model_version": "regression-1.0.0",
+        "as_of_date": "2025-12-30",
+        "requested_as_of_date": "2025-12-30",
+        "run_id": "regression-20261209164955-66e1af"
+      }
+    },
+    "clustering": {
+      "code": 200,
+      "message": "success",
+      "data": {
+        "prediction": {
+          "cluster_id": 0,
+          "month": "2025-12"
+        },
+        "model_version": "clustering-1.0.0",
+        "as_of_date": "2025-12-30",
+        "requested_as_of_date": "2025-12-30",
+        "run_id": "clustering-20261209164955-89807b"
+      }
+    }
+  },
+  "evaluation": {
+    "code": 200,
+    "message": "success",
+    "data": {
+      "run_id": "classification-20261209164954-64855f",
+      "model_type": "classification",
+      "model_version": "classification-1.0.0",
+      "metrics": {
+        "accuracy": 0.643277,
+        "precision": 0.098972,
+        "recall": 0.342222,
+        "f1": 0.153539,
+        "confusion_matrix": [
+          [
+            1454,
+            701
+          ],
+          [
+            148,
+            77
+          ]
+        ],
+        "n_samples": 2380,
+        "positive_rate": 0.094538,
+        "roc_auc": 0.518185,
+        "baseline": {
+          "name": "majority_class",
+          "majority_class": 0,
+          "accuracy": 0.905462,
+          "f1": 0.0
+        },
+        "feature_importance": [
+          {
+            "feature": "volatility_20d",
+            "importance": 0.205946
+          },
+          {
+            "feature": "return_5d",
+            "importance": 0.150841
+          },
+          {
+            "feature": "ma20_ratio",
+            "importance": 0.131565
+          },
+          {
+            "feature": "return_20d",
+            "importance": 0.120348
+          },
+          {
+            "feature": "volatility_5d",
+            "importance": 0.115359
+          },
+          {
+            "feature": "ma5_ratio",
+            "importance": 0.106684
+          },
+          {
+            "feature": "daily_return",
+            "importance": 0.085424
+          },
+          {
+            "feature": "volume_change",
+            "importance": 0.083832
+          }
+        ],
+        "probability_calibrated": false
+      },
+      "series": {
+        "stock_code": [
+          "000625.SZ",
+          "000625.SZ",
+          "000625.SZ"
+        ],
+        "trade_date": [
+          "2025-01-02",
+          "2025-01-03",
+          "2025-01-06"
+        ],
+        "y_true": [
+          0,
+          0,
+          0
+        ],
+        "y_pred": [
+          0,
+          0,
+          0
+        ],
+        "probability": [
+          0.478421,
+          0.36191,
+          0.353315
+        ]
+      },
+      "confusion_matrix": [
+        [
+          1454,
+          701
+        ],
+        [
+          148,
+          77
+        ]
+      ],
+      "clusters": null,
+      "train": {
+        "start": "2023-01-03",
+        "end": "2024-12-24",
+        "n_samples": 4790
+      },
+      "test": {
+        "start": "2025-01-02",
+        "end": "2025-12-24",
+        "n_samples": 2380
+      },
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 8,
+        "random_state": 42,
+        "class_weight": "balanced"
+      },
+      "elapsed_seconds": 0.811
+    }
+  }
+}
