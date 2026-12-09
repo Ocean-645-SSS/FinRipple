@@ -1,0 +1,37 @@
+# 模型产物目录
+
+本目录由 `POST /api/ml/train` 在运行时写入，不提交到 Git。
+
+## 产物结构
+
+每次训练生成两个同名文件，`<run_id>` 形如 `classification-20261209164009-85058a`：
+
+| 文件 | 内容 |
+|---|---|
+| `<run_id>.joblib` | 模型本体、缺失值填充器、特征顺序、聚类用的标准化器 |
+| `<run_id>.json` | 训练/测试区间与样本量、模型参数、评估指标、预测序列、混淆矩阵、簇信息、sklearn 版本、训练耗时 |
+| `latest.json` | 各模型类型最近一次训练的 `run_id` 索引，供 `/api/ml/predict` 使用 |
+
+## 为什么不提交
+
+- 随机森林模型约 1.4 MB，且完全可由固定随机种子复现；
+- 产物随训练时间变化，提交后容易与代码版本脱节；
+- 课程验收需要的是「能真实训练并给出指标」，指标已固化在
+  `docs/report/C/V2_report_material.md` 与 `docs/contracts/ml_example.json`。
+
+## 如何重建
+
+```powershell
+cd "D:\SYX\Python与金融数据分析\FinRipple"
+.\.venv\Scripts\Activate.ps1
+python app.py            # 另开一个终端
+# 再调用三个训练接口，或在 Python 里用 test_client 触发：
+python -c "from app import create_app; c=create_app({'DATA_DIR':'data/sample'}).test_client(); print(c.post('/api/ml/train', json={'model_type':'classification'}).json['data']['run_id'])"
+```
+
+模型参数固定为 `random_state=42`，同样的数据与代码会得到同样的指标。
+
+## 安全约束
+
+只有 `run_id` 匹配 `^[a-z]+-\d{14}-[0-9a-f]{6}$` 且解析后仍位于本目录内时才会被加载，
+避免通过构造 `run_id` 读取任意路径下的 joblib 文件。
