@@ -422,7 +422,10 @@ def test_ml_classification_flow(tmp_path, monkeypatch):
 
     evaluation = client.get('/api/ml/evaluation?run_id=' + data['run_id'])
     assert evaluation.status_code == 200
-    assert evaluation.get_json()['data']['confusion_matrix'] is not None
+    evaluation_data = evaluation.get_json()['data']
+    assert evaluation_data['confusion_matrix'] is not None
+    # 序列必须带股票代码，否则前端无法按公司筛选。
+    assert len(evaluation_data['series']['stock_code']) == len(evaluation_data['series']['trade_date'])
 
     assert client.get('/api/ml/evaluation').status_code == 400
     assert client.get('/api/ml/evaluation?run_id=../escape').status_code == 400
@@ -461,6 +464,25 @@ def test_ml_regression_and_clustering_flow(tmp_path, monkeypatch):
     assigned = client.post('/api/ml/predict', json={
         'model_type': 'clustering', 'stock_code': '000001', 'as_of_date': '2024-07-10'})
     assert 'cluster_id' in assigned.get_json()['data']['prediction']
+
+
+def test_ml_endpoints_return_503_without_dependencies(tmp_path, monkeypatch):
+    """缺少 sklearn/joblib 时三个 ML 接口返回 503，且不影响应用启动。"""
+    from analysis import routes as routes_module
+
+    monkeypatch.setattr(routes_module, '_load_ml_modules',
+                        lambda: (None, None, '缺少机器学习依赖（scikit-learn / joblib）'))
+    client = _client(tmp_path)
+
+    assert client.post('/api/ml/train',
+                       json={'model_type': 'classification'}).status_code == 503
+    assert client.post('/api/ml/predict',
+                       json={'model_type': 'classification', 'stock_code': '000001',
+                             'as_of_date': '2024-07-10'}).status_code == 503
+    assert client.get('/api/ml/evaluation?run_id=classification-20260101000000-abcdef'
+                      ).status_code == 503
+    # 依赖缺失不得影响其它接口。
+    assert client.get('/api/indicators?stock_code=000001').status_code in (200, 502)
 
 
 def test_predict_before_training_returns_404(tmp_path, monkeypatch):

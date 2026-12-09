@@ -3,8 +3,9 @@
 模块名称：指标与统计接口
 负责人：TODO（成员C姓名）
 学号：TODO（成员C学号）
-模块功能：对外提供 /api/indicators 与 /api/statistics，返回前端图表所需的指标与统计结果。
-对应实验：实验一
+模块功能：对外提供指标与统计接口（/api/indicators、/api/statistics）以及机器学习接口
+          （/api/ml/train、/api/ml/predict、/api/ml/evaluation）。
+对应实验：实验一、实验二
 
 口径说明：
 1. 收益类指标使用前复权行情（qfq），响应中的 adjust_type 字段标明所用口径；
@@ -16,7 +17,6 @@ from datetime import date, timedelta
 
 from flask import Blueprint, current_app, jsonify, request
 
-from analysis import models, pipeline
 from analysis.errors import RepositoryDataError
 from analysis.features import financial_profiles, load_prices
 from analysis.indicators import (compute_indicators, correlation_matrix,
@@ -209,12 +209,35 @@ def _predictions_repository():
     return FileRepository(current_app.config.get('RUNTIME_DIR', 'data/runtime'))
 
 
+def _load_ml_modules():
+    """惰性导入机器学习模块，避免缺少依赖时整个应用起不来。
+
+    返回：
+        tuple[module | None, module | None, str | None]: (models 模块, pipeline 模块, 错误消息)。
+        依赖缺失时前两项为 None，错误消息由调用方转成 503。
+    """
+    try:
+        from analysis import models as ml_models
+        from analysis import pipeline as ml_pipeline
+    except ModuleNotFoundError as error:
+        # 只把机器学习相关依赖的缺失降级为 503；其他缺失照常抛出，避免掩盖真实问题。
+        if error.name in ('sklearn', 'joblib', 'scipy'):
+            return None, None, ('缺少机器学习依赖（scikit-learn / joblib），'
+                                '请执行 pip install -r requirements.txt 后重试')
+        raise
+    return ml_models, ml_pipeline, None
+
+
 @bp.post('/ml/train')
 def api_ml_train():
     """POST /api/ml/train：训练分类/回归/聚类模型并保存产物。"""
+    ml_models, ml_pipeline, dependency_error = _load_ml_modules()
+    if dependency_error:
+        return _resp(None, dependency_error, 503)
+
     payload = request.get_json(silent=True) or {}
     model_type = str(payload.get('model_type') or '').strip()
-    if model_type not in models.MODEL_TYPES:
+    if model_type not in ml_models.MODEL_TYPES:
         return _resp(None, 'model_type 必须为 classification / regression / clustering', 400)
 
     train_end, error = _parse_date(payload.get('train_end') or '2024-12-31', 'train_end')
@@ -230,9 +253,9 @@ def api_ml_train():
         return _resp(None, '时间划分非法：需满足 train_end < test_start <= test_end', 400)
 
     try:
-        metadata = pipeline.run_training(_get_repository(), model_type, train_end,
-                                         test_start, test_end,
-                                         str(payload.get('feature_set') or 'baseline'))
+        metadata = ml_pipeline.run_training(_get_repository(), model_type, train_end,
+                                            test_start, test_end,
+                                            str(payload.get('feature_set') or 'baseline'))
     except RepositoryDataError as error:
         return _resp(None, str(error), 502)
     except ValueError as error:
@@ -253,9 +276,13 @@ def api_ml_train():
 @bp.post('/ml/predict')
 def api_ml_predict():
     """POST /api/ml/predict：用最近一次训练的模型预测单只股票。"""
+    ml_models, ml_pipeline, dependency_error = _load_ml_modules()
+    if dependency_error:
+        return _resp(None, dependency_error, 503)
+
     payload = request.get_json(silent=True) or {}
     model_type = str(payload.get('model_type') or '').strip()
-    if model_type not in models.MODEL_TYPES:
+    if model_type not in ml_models.MODEL_TYPES:
         return _resp(None, 'model_type 必须为 classification / regression / clustering', 400)
 
     raw_code = str(payload.get('stock_code') or '').strip()
@@ -273,8 +300,8 @@ def api_ml_predict():
         return _resp(None, '缺少参数 as_of_date', 400)
 
     try:
-        result = pipeline.run_prediction(_get_repository(), model_type, code, as_of_date,
-                                         prediction_repository=_predictions_repository())
+        result = ml_pipeline.run_prediction(_get_repository(), model_type, code, as_of_date,
+                                            prediction_repository=_predictions_repository())
     except RepositoryDataError as error:
         return _resp(None, str(error), 502)
     except LookupError as error:
@@ -288,12 +315,16 @@ def api_ml_predict():
 @bp.get('/ml/evaluation')
 def api_ml_evaluation():
     """GET /api/ml/evaluation：按 run_id 返回评估指标、序列与混淆矩阵。"""
+    ml_models, _, dependency_error = _load_ml_modules()
+    if dependency_error:
+        return _resp(None, dependency_error, 503)
+
     run_id = (request.args.get('run_id') or '').strip()
     if not run_id:
         return _resp(None, '缺少参数 run_id', 400)
 
     try:
-        metadata = models.load_metadata(run_id)
+        metadata = ml_models.load_metadata(run_id)
     except ValueError as error:
         return _resp(None, str(error), 400)
     except FileNotFoundError as error:

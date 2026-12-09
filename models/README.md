@@ -2,6 +2,9 @@
 
 本目录由 `POST /api/ml/train` 在运行时写入，不提交到 Git。
 
+目录位置默认是**项目根目录下的 `models/`**（由 `analysis/models.py` 基于文件位置推出，与从哪个工作目录启动无关），
+可用环境变量 `MODEL_DIR` 指向其它持久化目录。
+
 ## 产物结构
 
 每次训练生成两个同名文件，`<run_id>` 形如 `classification-20261209164009-85058a`：

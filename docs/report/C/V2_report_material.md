@@ -96,7 +96,10 @@ ROC-AUC 0.518 接近随机，说明**这 8 个行情特征对“未来 5 日跌�
 4. 财务特征因 `available_from` ≈ 披露日+1 年，训练期几乎不可得，未进入特征；
 5. 前复权价格水平随未来公司行动变化，`ma5_ratio/ma20_ratio` 不是严格 point-in-time；
 6. 未做超参数搜索与多折前推验证，仅使用固定初始参数与单次时间切分；
-7. 聚类簇规模不均衡（88/32），k=2 的轮廓系数虽最高但解释粒度较粗。
+7. 聚类簇规模不均衡（88/32），k=2 的轮廓系数虽最高但解释粒度较粗；
+8. 样本包含每只股票前约 19 个交易日的特征预热空值（`volatility_20d`、`ma20_ratio`、`return_20d` 为 NaN），
+   10 只约 190 条、占 2.6%，这些样本未剔除，而是由训练集中位数填充，此点已在特征工程说明中记录；
+9. `series` 已包含 `stock_code`，前端可按公司筛选；未做按公司分组的指标拆分，整体系数仍为混合池结果。
 
 ## 8. 截图清单（实验二至少 10 张，C 负责其中 4 张）
 
@@ -120,12 +123,22 @@ analysis/evaluation.py      新文件：分类/回归/聚类指标与基线
 analysis/models.py          新文件：产物存取与 latest 索引
 analysis/pipeline.py        新文件：训练/预测编排（防泄漏逻辑集中在此）
 analysis/routes.py          新增 /api/ml/train、/api/ml/predict、/api/ml/evaluation
-tests/test_analysis.py      新增 6 项机器学习测试（共 25 项）
+tests/test_analysis.py      新增 7 项机器学习测试（共 26 项）
 docs/contracts/ml_example.json   真实响应样例
 models/README.md            产物说明（joblib 与 json 不入库）
 ```
 
-## 10. 未执行项
+## 10. 依赖与运行环境
+
+| 项目 | 说明 |
+|---|---|
+| 新增依赖 | `scikit-learn>=1.3,<2`、`joblib>=1.3,<2`，**需由成员 A 加入 `requirements.txt`**（C 不擅自修改公共依赖文件） |
+| 缺失时的行为 | 三个 `/api/ml/*` 接口返回 **503** + 明确提示；`app.py` 与其余接口照常启动（ML 模块改为惰性导入，不再在导入期依赖 sklearn） |
+| 实测版本 | Python 3.14.7、pandas 3.0.6、numpy 2.5.3、scikit-learn 1.9.1、joblib 1.6.0、pytest 9.2.0 |
+| 兼容性验证 | 在 **pandas 2.3.3** 环境下重跑 `tests/test_analysis.py`，同样 **26 passed**，因此 `requirements.txt` 现有的 `pandas>=2.0,<3` 与实测的 3.0.6 都可用；建议 A 放宽到 `<4` 就无需二选一 |
+| 模型目录 | 默认 `项目根目录/models`（由 `analysis/models.py` 的 `BASE_DIR` 推出，与启动工作目录无关），可用环境变量 `MODEL_DIR` 覆盖 |
+
+## 11. 未执行项
 
 - **未执行**：`enhanced` 特征对照实验（依赖成员 A，尚未满足数据条件）；
 - **未执行**：前端联调（D 的模型分析页尚未接接口）；

@@ -1,11 +1,14 @@
 {
-  "_note": "以下是 data/sample 上的真实响应（2026-12-09 16:40 抓取），可直接给成员D当作自洽样例。接口路径与字段依据开发规范第6节；probability_calibrated 表明概率未校准。",
+  "_note": "以下是 data/sample 上的真实响应（2026-12-09 16:49 抓取），可直接给成员D当作自洽样例。",
+  "_structure_note": "train 与 predict 按模型类型分组（三种各一份）；evaluation 是单次完整响应，因为评估只针对一个 run_id。",
+  "_run_id_note": "run_id 每次训练都不同（形如 classification-YYYYmmddHHMMSS-xxxxxx），样例中的 run_id 仅用于说明格式；调用 /api/ml/evaluation 时请使用自己训练返回的 run_id，照抄样例会得到 404。",
+  "_dependency_note": "本样例在安装了 scikit-learn 与 joblib 的环境下生成；未安装时三个 ML 接口返回 503，应用其余接口不受影响。",
   "_generated_by": "analysis/routes.py",
-  "_captured_at": "2026-12-09 16:40",
+  "_captured_at": "2026-12-09 16:49",
   "_semantics": {
     "train": "POST /api/ml/train 触发真实训练并落盘到 models/；返回 run_id 供评估接口使用。",
     "predict": "POST /api/ml/predict 使用该类型最近一次训练的模型；as_of_date 超出数据范围返回 400。",
-    "evaluation": "GET /api/ml/evaluation?run_id=... 返回指标、序列与混淆矩阵/簇信息。",
+    "evaluation": "GET /api/ml/evaluation?run_id=... 返回指标、序列与混淆矩阵/簇信息；series 带 stock_code，前端可按公司筛选。",
     "baseline": "classification 基线为多数类，regression 基线为 t 日的 20 日历史波动率，使用与模型完全相同的测试样本。",
     "feature_set": "当前只支持 baseline（行情特征）；enhanced 依赖成员A事件数据，未实现并明确返回 400。",
     "leakage": "训练集剔除 label_end_date 晚于 train_end 的样本，缺失填充与正则强度选择都只在训练集进行。",
@@ -16,7 +19,7 @@
       "code": 200,
       "message": "success",
       "data": {
-        "run_id": "classification-20261209164009-85058a",
+        "run_id": "classification-20261209164954-64855f",
         "model_version": "classification-1.0.0",
         "metrics": {
           "accuracy": 0.643277,
@@ -95,14 +98,14 @@
           "n_samples": 2380
         },
         "feature_set": "baseline",
-        "elapsed_seconds": 0.794
+        "elapsed_seconds": 0.811
       }
     },
     "regression": {
       "code": 200,
       "message": "success",
       "data": {
-        "run_id": "regression-20261209164010-b27aef",
+        "run_id": "regression-20261209164955-66e1af",
         "model_version": "regression-1.0.0",
         "metrics": {
           "mae": 0.009919,
@@ -139,14 +142,14 @@
           "n_samples": 2380
         },
         "feature_set": "baseline",
-        "elapsed_seconds": 0.234
+        "elapsed_seconds": 0.241
       }
     },
     "clustering": {
       "code": 200,
       "message": "success",
       "data": {
-        "run_id": "clustering-20261209164010-e68059",
+        "run_id": "clustering-20261209164955-89807b",
         "model_version": "clustering-1.0.0",
         "metrics": {
           "silhouette": 0.393903,
@@ -241,7 +244,7 @@
           "n_samples": 2380
         },
         "feature_set": "baseline",
-        "elapsed_seconds": 0.396
+        "elapsed_seconds": 0.37
       }
     }
   },
@@ -258,7 +261,7 @@
         "model_version": "classification-1.0.0",
         "as_of_date": "2025-12-30",
         "requested_as_of_date": "2025-12-30",
-        "run_id": "classification-20261209164009-85058a"
+        "run_id": "classification-20261209164954-64855f"
       }
     },
     "regression": {
@@ -271,7 +274,7 @@
         "model_version": "regression-1.0.0",
         "as_of_date": "2025-12-30",
         "requested_as_of_date": "2025-12-30",
-        "run_id": "regression-20261209164010-b27aef"
+        "run_id": "regression-20261209164955-66e1af"
       }
     },
     "clustering": {
@@ -285,7 +288,7 @@
         "model_version": "clustering-1.0.0",
         "as_of_date": "2025-12-30",
         "requested_as_of_date": "2025-12-30",
-        "run_id": "clustering-20261209164010-e68059"
+        "run_id": "clustering-20261209164955-89807b"
       }
     }
   },
@@ -293,7 +296,7 @@
     "code": 200,
     "message": "success",
     "data": {
-      "run_id": "classification-20261209164009-85058a",
+      "run_id": "classification-20261209164954-64855f",
       "model_type": "classification",
       "model_version": "classification-1.0.0",
       "metrics": {
@@ -357,6 +360,11 @@
         "probability_calibrated": false
       },
       "series": {
+        "stock_code": [
+          "000625.SZ",
+          "000625.SZ",
+          "000625.SZ"
+        ],
         "trade_date": [
           "2025-01-02",
           "2025-01-03",
@@ -405,8 +413,7 @@
         "random_state": 42,
         "class_weight": "balanced"
       },
-      "elapsed_seconds": 0.794,
-      "_note": "series 已截取前 3 条，metrics/confusion_matrix 为完整真实结果"
+      "elapsed_seconds": 0.811
     }
   }
 }

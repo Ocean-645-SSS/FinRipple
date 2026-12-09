@@ -142,6 +142,7 @@ def run_training(repository, model_type, train_end, test_start, test_end,
         metrics['feature_importance'] = classification.feature_importance(model, features)
         metrics['probability_calibrated'] = False
         series = {
+            'stock_code': meta.loc[test_mask, 'stock_code'].astype(str).tolist(),
             'trade_date': meta.loc[test_mask, 'trade_date'].astype(str).tolist(),
             'y_true': truth.tolist(),
             'y_pred': [int(value) for value in predicted],
@@ -161,6 +162,7 @@ def run_training(repository, model_type, train_end, test_start, test_end,
         metrics['baseline'] = evaluation.volatility_baseline(truth, baseline_prediction)
         metrics['target_unit'] = '日波动率(小数)'
         series = {
+            'stock_code': meta.loc[test_mask, 'stock_code'].astype(str).tolist(),
             'trade_date': meta.loc[test_mask, 'trade_date'].astype(str).tolist(),
             'y_true': [round(float(value), 6) for value in truth],
             'y_pred': [round(float(value), 6) for value in predicted],

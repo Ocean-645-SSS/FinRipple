@@ -10,15 +10,16 @@
 避免通过构造 run_id 读取任意路径下的文件（不加载来源不可信的 joblib）。
 """
 import json
+import os
 import re
 from datetime import datetime
 from pathlib import Path
 from uuid import uuid4
 
-import joblib
-
-# 模型目录，可用环境变量 MODEL_DIR 覆盖（部署时指向持久化目录）。
-MODEL_DIR = Path('models')
+# 模型目录：默认是项目根目录下的 models/，与启动时的工作目录无关；
+# 可用环境变量 MODEL_DIR 覆盖，部署时指向持久化目录。
+BASE_DIR = Path(__file__).resolve().parent.parent
+MODEL_DIR = Path(os.environ.get('MODEL_DIR') or (BASE_DIR / 'models'))
 
 # 支持的模型类型。
 MODEL_TYPES = ('classification', 'regression', 'clustering')
@@ -87,6 +88,8 @@ def save_artifact(run_id, artifact, metadata):
     返回值：
         dict: 实际写入的元数据（已补充路径与时间戳）。
     """
+    import joblib  # 惰性导入：未安装 sklearn/joblib 时应用仍可启动，仅 ML 接口返回 503。
+
     model_path, meta_path = _artifact_paths(run_id)
     joblib.dump(artifact, model_path)
 
@@ -112,6 +115,8 @@ def load_artifact(run_id):
         ValueError: run_id 非法。
         FileNotFoundError: 产物不存在。
     """
+    import joblib  # 惰性导入，理由同 save_artifact。
+
     model_path, meta_path = _artifact_paths(run_id)
     if not model_path.exists() or not meta_path.exists():
         raise FileNotFoundError(f'未找到训练产物: {run_id}')
