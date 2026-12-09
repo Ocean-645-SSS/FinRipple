@@ -1,0 +1,83 @@
+{
+  "_note": "成员C接口样例提案，待 A/B/D 确认。items 字段取自 docs/DEV_SPEC.md 第198行规定；total/stock_code/adjust_type/unit 为扩展字段，确认后写入公共契约。",
+  "_generated_by": "analysis/routes.py",
+  "indicators": {
+    "request": "GET /api/indicators?stock_code=300750&start_date=2025-01-02&end_date=2025-01-10",
+    "response": {
+      "code": 200,
+      "message": "success",
+      "data": {
+        "items": [
+          {
+            "stock_code": "300750.SZ",
+            "trade_date": "2025-01-03",
+            "daily_return": -0.0123,
+            "return_5d": 0.0311,
+            "ma5": 251.4,
+            "ma20": 248.9,
+            "volatility_20d": 0.0215,
+            "volume_change": -0.0832
+          }
+        ],
+        "total": 1,
+        "stock_code": "300750.SZ",
+        "adjust_type": "qfq",
+        "unit": {
+          "daily_return": "小数(0.01=1%)",
+          "return_5d": "小数(0.01=1%)",
+          "volatility_20d": "小数(日收益率标准差)",
+          "volume_change": "小数(0.01=1%)"
+        }
+      }
+    }
+  },
+  "statistics": {
+    "request": "GET /api/statistics?stock_codes=300750,002594&start_date=2025-01-02&end_date=2025-12-31",
+    "response": {
+      "code": 200,
+      "message": "success",
+      "data": {
+        "correlation": {
+          "labels": ["002594.SZ", "300750.SZ"],
+          "matrix": [[1.0, 0.4123], [0.4123, 1.0]]
+        },
+        "profiles": [
+          {
+            "stock_code": "002594.SZ",
+            "period_end": "2025-12-31",
+            "metrics": {
+              "debt_ratio": 0.8123,
+              "gross_margin": -0.4512,
+              "net_profit_growth": 0.2201
+            }
+          }
+        ],
+        "distributions": [
+          {
+            "stock_code": "300750.SZ",
+            "values": [-0.0123, 0.0045, 0.0211]
+          }
+        ],
+        "scatter": [
+          {
+            "stock_code": "300750.SZ",
+            "return": 0.0012,
+            "volatility": 0.0187
+          }
+        ],
+        "adjust_type": "qfq",
+        "unit": {
+          "daily_return": "小数(0.01=1%)",
+          "return_5d": "小数(0.01=1%)",
+          "volatility_20d": "小数(日收益率标准差)",
+          "volume_change": "小数(0.01=1%)"
+        }
+      }
+    }
+  },
+  "_semantics": {
+    "adjust_type": "收益类指标一律基于前复权(qfq)行情，依据 docs/data_handoff.md；展示名义价格时使用不复权接口。",
+    "missing": "窗口不足、分母为零或数据缺失时字段返回 null，不使用 0 或前值填充。",
+    "profiles": "标准化 z 值，每家公司取最新报告期，仅用于当期截面画像，不进入历史训练特征（依据 docs/data_dictionary.md 的 available_from 口径）。"
+  }
+}
