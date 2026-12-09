@@ -1,0 +1,38 @@
+{
+  "_title": "成员C 提出的公共数据访问契约变更提案",
+  "_status": "待成员B与组长确认",
+  "_author": "成员C",
+  "_date": "2026-12-09",
+  "proposal": {
+    "target": "FileRepository / MySQLRepository",
+    "method": "get_stock_prices",
+    "current_signature": "get_stock_prices(stock_codes=None, start_date=None, end_date=None)",
+    "proposed_signature": "get_stock_prices(stock_codes=None, start_date=None, end_date=None, adjust_type=None)",
+    "semantics": [
+      "adjust_type=None 保持现状，返回 stock_prices.csv 中的不复权序列，向后兼容；",
+      "adjust_type='qfq' 返回前复权序列；文件模式读取 stock_prices_qfq.csv，MySQL 模式按 adjust_type 列过滤；",
+      "adjust_type='none' 等价于 None；",
+      "两种口径不得在同一响应中混用，返回值须带 adjust_type 字段。"
+    ]
+  },
+  "reason": [
+    "成员C 的收益类计算必须使用前复权序列，否则除权日会产生假的跌幅，直接污染分类标签 close[t+5]/close[t]-1 <= -0.05；",
+    "开发规范第4节要求 A/C 通过数据访问层读数据，禁止直接访问其他成员的私有实现；当前 analysis/features.py 直读 CSV 属临时方案；",
+    "MySQL 模式目前没有前复权数据源，C 只能返回 502；补上该参数后 C05 才能真正从 MySQL 取数。"
+  ],
+  "impact": {
+    "members": ["B（实现）", "C（调用）", "A（组长确认）"],
+    "breaking": false,
+    "note": "默认值为 None，现有调用方行为不变。"
+  },
+  "interim_workaround": {
+    "location": "analysis/features.py::_load_qfq_rows",
+    "description": "在参数落地前，C 集中在一个函数内直读 data/sample/stock_prices_qfq.csv，并校验文件存在与字段完整；参数落地后整体替换该函数实现。",
+    "failure_behavior": "文件缺失或字段不全时抛 RepositoryDataError，路由返回 502。"
+  },
+  "acceptance": [
+    "文件模式下 get_stock_prices(['300750.SZ'], None, None, 'qfq') 返回 727 条 2023-01-03~2025-12-31 的前复权记录；",
+    "不传 adjust_type 时行为与当前完全一致；",
+    "MySQL 模式传入 adjust_type='qfq' 时按列过滤，不与非复权记录混算。"
+  ]
+}

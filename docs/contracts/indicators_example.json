@@ -1,6 +1,15 @@
 {
-  "_note": "成员C接口样例提案，待 A/B/D 确认。items 字段取自 docs/DEV_SPEC.md 第198行规定；total/stock_code/adjust_type/unit 为扩展字段，确认后写入公共契约。",
+  "_note": "成员C接口样例提案，待 A/B/D 确认。items 字段取自开发规范第6节（root FinRipple_DEV_SPEC.md 第198行附近，行号会随文档更新漂移）。total / stock_code / adjust_type / unit / window / profile_warning 为成员C扩展字段，确认后写入公共契约。样例数值只示结构，实际响应统一保留 6 位小数（相关系数 4 位）。",
   "_generated_by": "analysis/routes.py",
+  "_semantics": {
+    "adjust_type": "收益类指标一律基于前复权(qfq)行情，依据 docs/data_handoff.md；展示名义价格时使用不复权接口。",
+    "missing": "窗口不足、分母为零或数据缺失时字段返回 null，不使用 0 或前值填充。",
+    "window": "statistics 的 window 为 correlation/distributions/scatter 实际使用的日期区间；接口内部会向前预热 45 个自然日，但输出已裁剪回该区间。",
+    "profiles": "标准化 z 值，基准固定为全量企业最新一期横截面，因此在任意 stock_codes 子集下同一公司数值一致；values 为未经标准化的原始财务比率。",
+    "profile_warning": "横截面样本不足 2 家或某指标标准差为 0 时为 insufficient_cross_section，此时对应 z 值为 null，不输出 0.0。",
+    "as_of": "statistics 的 end_date 同时作为财务画像的时点（as_of_date），保证不读到该日之后才披露的财报。",
+    "errors": "前复权数据源不可用（MySQL 模式或缺少 stock_prices_qfq.csv）时返回 502 并说明补救办法，不返回 200 + 空数组。"
+  },
   "indicators": {
     "request": "GET /api/indicators?stock_code=300750&start_date=2025-01-02&end_date=2025-01-10",
     "response": {
@@ -23,10 +32,13 @@
         "stock_code": "300750.SZ",
         "adjust_type": "qfq",
         "unit": {
+          "trade_date": "YYYY-MM-DD",
           "daily_return": "小数(0.01=1%)",
           "return_5d": "小数(0.01=1%)",
-          "volatility_20d": "小数(日收益率标准差)",
-          "volume_change": "小数(0.01=1%)"
+          "volatility_20d": "小数(日收益率样本标准差,ddof=1)",
+          "volume_change": "小数(0.01=1%)",
+          "ma5": "元(前复权)",
+          "ma20": "元(前复权)"
         }
       }
     }
@@ -44,11 +56,16 @@
         "profiles": [
           {
             "stock_code": "002594.SZ",
-            "period_end": "2025-12-31",
+            "period_end": "2024-12-31",
             "metrics": {
               "debt_ratio": 0.8123,
               "gross_margin": -0.4512,
               "net_profit_growth": 0.2201
+            },
+            "values": {
+              "debt_ratio": 0.7074,
+              "gross_margin": 0.1774,
+              "net_profit_growth": -0.1897
             }
           }
         ],
@@ -66,18 +83,23 @@
           }
         ],
         "adjust_type": "qfq",
+        "window": {"start": "2025-01-02", "end": "2025-12-31"},
+        "profile_warning": null,
         "unit": {
+          "trade_date": "YYYY-MM-DD",
           "daily_return": "小数(0.01=1%)",
           "return_5d": "小数(0.01=1%)",
-          "volatility_20d": "小数(日收益率标准差)",
-          "volume_change": "小数(0.01=1%)"
+          "volatility_20d": "小数(日收益率样本标准差,ddof=1)",
+          "volume_change": "小数(0.01=1%)",
+          "ma5": "元(前复权)",
+          "ma20": "元(前复权)",
+          "correlation": "皮尔逊相关系数(-1~1)",
+          "distributions": "小数(0.01=1%)",
+          "scatter": "收益为小数，波动为日收益率样本标准差",
+          "profiles": "z值(基准为全量企业最新一期横截面)",
+          "values": "小数(原始财务比率)"
         }
       }
     }
-  },
-  "_semantics": {
-    "adjust_type": "收益类指标一律基于前复权(qfq)行情，依据 docs/data_handoff.md；展示名义价格时使用不复权接口。",
-    "missing": "窗口不足、分母为零或数据缺失时字段返回 null，不使用 0 或前值填充。",
-    "profiles": "标准化 z 值，每家公司取最新报告期，仅用于当期截面画像，不进入历史训练特征（依据 docs/data_dictionary.md 的 available_from 口径）。"
   }
 }

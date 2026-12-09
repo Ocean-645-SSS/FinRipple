@@ -10,7 +10,8 @@
 1. 收益率与标签统一使用前复权（adjust_type=qfq）行情，避免除权日产生假的跌幅；
 2. 前复权基准会随未来公司行动变化，因此均线与价格水平不能当作严格 point-in-time 特征，
    该局限须在实验报告中说明；
-3. 收益率一律使用小数（0.0123 表示 1.23%），缺失值返回 None，不使用 0 或前值填充。
+3. 收益率一律使用小数（0.0123 表示 1.23%），缺失值返回 None，不使用 0 或前值填充；
+4. 统计函数先按完整序列计算收益率，再按请求区间裁剪，既保证首日收益率有前收盘价可依，又不混入区间外数据。
 """
 import math
 
@@ -23,6 +24,20 @@ OUTPUT_FIELDS = ('stock_code', 'trade_date', 'daily_return', 'return_5d',
 
 # 数值列，用于统一转型，避免 CSV 中的字符串价格参与运算。
 PRICE_FIELDS = ('open', 'high', 'low', 'close', 'volume', 'amount')
+
+# 输出精度：统一保留 6 位小数，避免浮点尾差写进响应与契约样例。
+OUTPUT_DIGITS = 6
+
+
+def _round(value):
+    """把浮点数四舍五入到契约约定的精度；无法转换时返回 None。"""
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    if not math.isfinite(number):
+        return None
+    return round(number, OUTPUT_DIGITS)
 
 
 def prepare_frame(rows):
@@ -63,16 +78,19 @@ def _to_records(frame, fields):
         for field, value in zip(fields, row):
             if isinstance(value, str):
                 record[field] = value
-                continue
-            try:
-                number = float(value)
-            except (TypeError, ValueError):
-                record[field] = None
-                continue
-            # 公共契约禁止 NaN/Infinity，非有限值一律视为缺失。
-            record[field] = number if math.isfinite(number) else None
+            else:
+                record[field] = _round(value)
         records.append(record)
     return records
+
+
+def _in_window(values, start_date, end_date):
+    """按日期区间筛选记录，两端包含；区间为空时原样返回。"""
+    if not start_date and not end_date:
+        return values
+    return [value for value in values
+            if (not start_date or str(value) >= start_date)
+            and (not end_date or str(value) <= end_date)]
 
 
 def compute_indicators(rows):
@@ -93,7 +111,8 @@ def compute_indicators(rows):
     for _, group in groups:
         part = group.copy()
         # 收盘价为 0 视为无效，替换为 NaN，避免出现 inf 污染响应。
-        close = part['close'].replace(0, np.nan) if 'close' in part.columns else pd.Series(dtype=float)
+        close = (part['close'].replace(0, np.nan) if 'close' in part.columns
+                 else pd.Series(dtype=float))
 
         daily = close / close.shift(1) - 1
         part['daily_return'] = daily
@@ -114,22 +133,46 @@ def compute_indicators(rows):
     return _to_records(result, fields)
 
 
-def correlation_matrix(rows, min_periods=2):
-    """计算多只股票日收益率的相关系数矩阵。
+def _daily_returns(rows):
+    """按股票计算日收益率矩阵。
 
     参数：
-        rows (list[dict]): 行情记录，至少包含 stock_code、trade_date、close。
-        min_periods (int): 计算相关系数所需的最小重叠样本数，不足则不输出该组合。
+        rows (list[dict]): 行情记录，至少含 stock_code、trade_date、close。
     返回值：
-        dict: {'labels': [代码...], 'matrix': [[系数...]...]}，样本不足时返回空结构。
+        pandas.DataFrame: 索引为交易日期、列为股票代码的日收益率矩阵。
     """
     frame = prepare_frame(rows)
     if frame.empty or 'stock_code' not in frame.columns:
-        return {'labels': [], 'matrix': []}
+        return pd.DataFrame()
 
     pivot = frame.pivot_table(index='trade_date', columns='stock_code',
                               values='close', aggfunc='last')
-    returns = pivot / pivot.shift(1) - 1
+    return pivot / pivot.shift(1) - 1
+
+
+def correlation_matrix(rows, min_periods=2, start_date=None, end_date=None):
+    """计算多只股票日收益率的相关系数矩阵。
+
+    参数：
+        rows (list[dict]): 行情记录，可包含预热期数据。
+        min_periods (int): 计算相关系数所需的最小重叠样本数，不足则不输出该组合。
+        start_date (str | None): 统计区间起点，闭区间；据此裁剪收益率的日期范围。
+        end_date (str | None): 统计区间终点，闭区间。
+    返回值：
+        dict: {'labels': [代码...], 'matrix': [[系数...]...]}，样本不足时返回空结构。
+    """
+    returns = _daily_returns(rows)
+    if returns.empty:
+        return {'labels': [], 'matrix': []}
+
+    # 先按完整序列算收益率（首日需要区间前收盘价），再裁剪到请求区间。
+    if start_date:
+        returns = returns[returns.index >= start_date]
+    if end_date:
+        returns = returns[returns.index <= end_date]
+    if returns.empty:
+        return {'labels': [], 'matrix': []}
+
     correlation = returns.corr(min_periods=min_periods)
     if correlation.empty:
         return {'labels': [], 'matrix': []}
@@ -137,18 +180,19 @@ def correlation_matrix(rows, min_periods=2):
     labels = [str(code) for code in correlation.columns]
     matrix = []
     for code in correlation.columns:
-        # 相关系数保留 4 位小数，缺失（样本不足）输出 None 而不是 NaN。
         matrix.append([None if pd.isna(correlation.loc[code, other])
                        else round(float(correlation.loc[code, other]), 4)
                        for other in correlation.columns])
     return {'labels': labels, 'matrix': matrix}
 
 
-def return_distribution(rows):
+def return_distribution(rows, start_date=None, end_date=None):
     """按股票统计日收益率分布，用于箱线图。
 
     参数：
-        rows (list[dict]): 行情记录。
+        rows (list[dict]): 行情记录，可包含预热期数据。
+        start_date (str | None): 统计区间起点，闭区间。
+        end_date (str | None): 统计区间终点，闭区间。
     返回值：
         list[dict]: [{'stock_code': 代码, 'values': [日收益率...]}]，无有效数据时为空列表。
     """
@@ -159,17 +203,22 @@ def return_distribution(rows):
     result = []
     for code, group in frame.groupby('stock_code', sort=True):
         close = group['close'].replace(0, np.nan)
-        values = (close / close.shift(1) - 1).dropna()
-        result.append({'stock_code': str(code),
-                       'values': [round(float(value), 6) for value in values]})
+        returns = (close / close.shift(1) - 1).dropna()
+        dates = group['trade_date'].astype(str).loc[returns.index]
+        values = [_round(value) for value, day in zip(returns, dates)
+                  if (not start_date or day >= start_date)
+                  and (not end_date or day <= end_date)]
+        result.append({'stock_code': str(code), 'values': values})
     return result
 
 
-def scatter_points(rows):
+def scatter_points(rows, start_date=None, end_date=None):
     """计算各股票的平均日收益率与收益率标准差，用于散点图。
 
     参数：
-        rows (list[dict]): 行情记录。
+        rows (list[dict]): 行情记录，可包含预热期数据。
+        start_date (str | None): 统计区间起点，闭区间。
+        end_date (str | None): 统计区间终点，闭区间。
     返回值：
         list[dict]: [{'stock_code': 代码, 'return': 平均日收益, 'volatility': 标准差}]。
     """
@@ -181,12 +230,17 @@ def scatter_points(rows):
     for code, group in frame.groupby('stock_code', sort=True):
         close = group['close'].replace(0, np.nan)
         returns = (close / close.shift(1) - 1).dropna()
-        if len(returns) < 2:
+        dates = group['trade_date'].astype(str).loc[returns.index]
+        in_window = [value for value, day in zip(returns, dates)
+                     if (not start_date or day >= start_date)
+                     and (not end_date or day <= end_date)]
+        if len(in_window) < 2:
             # 样本不足不输出虚假统计量。
             continue
+        series = pd.Series(in_window, dtype=float)
         result.append({
             'stock_code': str(code),
-            'return': round(float(returns.mean()), 6),
-            'volatility': round(float(returns.std(ddof=1)), 6),
+            'return': _round(series.mean()),
+            'volatility': _round(series.std(ddof=1)),
         })
     return result

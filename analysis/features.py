@@ -1,53 +1,86 @@
 """
 项目名称：FinRipple——产业链金融风险传导分析及预测系统
-模块名称：行情加载与财务画像
+模块名称：行情加载与财务指标
 负责人：TODO（成员C姓名）
 学号：TODO（成员C学号）
-模块功能：按复权口径加载行情，并把最新一期财务指标标准化为公司画像，供图表与后续特征工程使用。
+模块功能：按复权口径加载行情，输出最新可用的财务原始指标，并生成全量企业横截面的标准化画像。
 对应实验：实验一、实验二
 
 口径说明：
 1. 依据 docs/data_handoff.md，收益类计算显式读取 stock_prices_qfq.csv（前复权），
    展示类使用 FileRepository.get_stock_prices（不复权），两者不得在同一序列中混用；
 2. 依据 docs/data_dictionary.md，available_from 是保守可用日，训练期财务特征因此大多不可得，
-   本模块的财务画像只用于当前截面展示，不进入历史训练特征。
+   本模块的财务画像只用于当前截面展示，不进入历史训练特征；
+3. 前复权文件读取失败必须抛 RepositoryDataError，由路由层转成 502，禁止静默返回空数据。
 """
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-# 前复权数据集文件名，与 data/sample 中的快照保持一致。
-QFQ_DATASET = 'stock_prices_qfq'
+from analysis.errors import RepositoryDataError
 
-# 画像使用的财务指标，均已由成员B的数据清洗为小数。
+# 前复权数据集文件名，与 data/sample 中的快照保持一致。
+QFQ_FILENAME = 'stock_prices_qfq.csv'
+
+# 前复权文件必须具备的字段，缺失即视为数据源不可用。
+QFQ_REQUIRED_COLUMNS = ('stock_code', 'trade_date', 'close', 'volume')
+
+# 画像与财务原始指标使用的字段，均已由成员B的数据清洗为小数。
 PROFILE_METRICS = ('debt_ratio', 'gross_margin', 'net_profit_growth')
+
+# 输出精度，与指标模块保持一致。
+OUTPUT_DIGITS = 6
+
+# MySQL 模式缺少前复权数据源时的提示，路由层直接透传给前端。
+MYSQL_QFQ_MESSAGE = ('MySQL 模式暂无前复权数据源：请先由成员 B 导入 adjust_type=qfq 的行情，'
+                     '或改用文件模式（DATA_MODE=file）')
+
+
+def _qfq_path(repository):
+    """定位前复权文件。
+
+    参数：
+        repository: 数据访问对象；文件模式需带 root 属性。
+    返回值：
+        pathlib.Path: 前复权 CSV 路径。
+    异常：
+        RepositoryDataError: 数据源不具备前复权能力（如 MySQL 模式）。
+    """
+    root = getattr(repository, 'root', None)
+    if root is None:
+        # 临时方案：等待成员B的 Repository 支持 adjust_type 参数；提案见 docs/contracts/qfq_query_proposal.json。
+        raise RepositoryDataError(MYSQL_QFQ_MESSAGE)
+    return Path(root) / QFQ_FILENAME
 
 
 def _load_qfq_rows(repository):
-    """读取前复权行情。
+    """读取前复权行情（唯一的临时直读文件入口）。
+
+    依据 docs/data_handoff.md「前复权应显式读取 stock_prices_qfq.csv」，
+    该函数集中承担直读逻辑，后续 Repository 支持 adjust_type 参数后整体替换。
 
     参数：
-        repository: 数据访问对象，文件模式为 FileRepository，兼容 MySQL 模式。
+        repository: 数据访问对象，文件模式需带 root 属性。
     返回值：
-        list[dict]: 前复权行情记录；数据源不具备该数据集时返回空列表。
+        list[dict]: 前复权行情记录。
+    异常：
+        RepositoryDataError: 文件缺失、字段不全或解析失败。
     """
-    loader = getattr(repository, '_load', None)
-    if callable(loader):
-        try:
-            # 与 scripts/collect_qfq.py 一致：前复权是独立数据集，按文件名显式读取。
-            return loader(QFQ_DATASET)
-        except (OSError, ValueError):
-            pass
-
-    root = getattr(repository, 'root', None)
-    if root is None:
-        # MySQL 模式暂无独立前复权表，调用方须退回不复权接口并在报告中说明。
-        return []
-    path = Path(root) / (QFQ_DATASET + '.csv')
+    path = _qfq_path(repository)
     if not path.exists():
-        return []
-    frame = pd.read_csv(path, dtype={'stock_code': str})
+        raise RepositoryDataError(
+            f'前复权数据未就绪：缺少 {QFQ_FILENAME}。请执行 python -m scripts.collect_qfq 生成，'
+            f'或确认 checkout 的是完整快照分支')
+
+    try:
+        frame = pd.read_csv(path, dtype={'stock_code': str})
+    except (OSError, pd.errors.ParserError) as error:
+        raise RepositoryDataError(f'前复权数据读取失败：{error}') from error
+
+    missing = [column for column in QFQ_REQUIRED_COLUMNS if column not in frame.columns]
+    if missing:
+        raise RepositoryDataError('前复权数据字段不全：缺少 ' + ', '.join(missing))
     return frame.to_dict('records')
 
 
@@ -56,13 +89,15 @@ def load_prices(repository, adjust_type='qfq', stock_codes=None,
     """按复权口径加载行情。
 
     参数：
-        repository: 数据访问对象，提供 _load 或 get_stock_prices。
+        repository: 数据访问对象，提供 root 或 get_stock_prices。
         adjust_type (str): 'qfq' 前复权（收益类计算用），'none' 不复权（展示用）。
         stock_codes (list[str] | None): 股票代码列表，None 表示全部。
         start_date (str | None): 起始日期，闭区间，None 表示不限制。
         end_date (str | None): 结束日期，闭区间，None 表示不限制。
     返回值：
         list[dict]: 行情记录，按 stock_code、trade_date 升序。
+    异常：
+        RepositoryDataError: 前复权数据源不可用。
     """
     if str(adjust_type).lower() == 'qfq':
         rows = _load_qfq_rows(repository)
@@ -78,62 +113,128 @@ def load_prices(repository, adjust_type='qfq', stock_codes=None,
                                          str(row.get('trade_date', ''))))
 
 
-def _standardize(values):
-    """把一列数值做 z-score 标准化。
+def _latest_financials(rows):
+    """每家公司取 report_end 最新的一条财务记录。
 
     参数：
-        values (pandas.Series): 待标准化数值，允许缺失。
+        rows (list[dict]): get_financials 返回的记录。
     返回值：
-        pandas.Series: 标准化结果；标准差为 0 或全缺失时返回全 0。
+        pandas.DataFrame: 每家公司一行的最新财务记录。
     """
-    series = pd.to_numeric(values, errors='coerce')
-    if series.notna().sum() < 2:
-        return pd.Series(np.zeros(len(series)), index=series.index)
-    std = series.std(ddof=0)
-    if not std or np.isnan(std) or std == 0:
-        return pd.Series(np.zeros(len(series)), index=series.index)
-    return (series - series.mean()) / std
+    if not rows:
+        return pd.DataFrame()
+    frame = pd.DataFrame(rows)
+    if 'period_end' not in frame.columns or 'stock_code' not in frame.columns:
+        return pd.DataFrame()
+    frame['period_end'] = frame['period_end'].astype(str)
+    frame['stock_code'] = frame['stock_code'].astype(str)
+    return (frame.sort_values(['stock_code', 'period_end'])
+            .groupby('stock_code', as_index=False).tail(1).reset_index(drop=True))
 
 
-def financial_profiles(repository, stock_codes=None):
-    """生成公司财务画像（最新一期，标准化）。
+def _round(value):
+    """把数值转为 6 位小数的 float；缺失或非有限值返回 None。"""
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    if not np.isfinite(number):
+        return None
+    return round(number, OUTPUT_DIGITS)
+
+
+def financial_indicators(repository, stock_codes=None, as_of_date=None):
+    """返回每家公司最近一期可用的财务原始指标（C02 的负债率、利润增长率）。
 
     参数：
         repository: 数据访问对象，需实现 get_financials。
         stock_codes (list[str] | None): 股票代码列表，None 表示全部。
+        as_of_date (str | None): 时点，只取该日已披露且已可用的记录；None 表示取最新快照。
     返回值：
-        list[dict]: [{'stock_code': 代码, 'period_end': 报告期, 'metrics': {指标: z值}}]。
-                    样本不足或指标全缺时不输出该项，避免虚假结果。
+        list[dict]: [{'stock_code', 'period_end', 'values': {指标: 小数}}]。
+                    net_profit_growth 为财报披露的同比增速（小数），非环比。
     """
-    rows = repository.get_financials(stock_codes)
-    if not rows:
+    frame = _latest_financials(repository.get_financials(stock_codes, as_of_date))
+    if frame.empty:
         return []
-
-    frame = pd.DataFrame(rows)
-    if 'period_end' not in frame.columns:
-        return []
-    frame['period_end'] = frame['period_end'].astype(str)
-
-    # 每家公司取报告期最新的一条记录作为当前画像。
-    latest = (frame.sort_values(['stock_code', 'period_end'])
-              .groupby('stock_code', as_index=False).tail(1).reset_index(drop=True))
-    if latest.empty:
-        return []
-
-    standardized = {}
-    for metric in PROFILE_METRICS:
-        if metric in latest.columns:
-            standardized[metric] = _standardize(latest[metric])
 
     result = []
-    for index, row in latest.iterrows():
-        metrics = {}
-        for metric, series in standardized.items():
-            value = series.iloc[index]
-            metrics[metric] = None if pd.isna(value) else round(float(value), 4)
+    for _, row in frame.iterrows():
+        values = {metric: _round(row.get(metric)) for metric in PROFILE_METRICS}
         result.append({
             'stock_code': str(row['stock_code']),
-            'period_end': row['period_end'],
-            'metrics': metrics,
+            'period_end': str(row['period_end']),
+            'values': values,
         })
+    return result
+
+
+def _standardize(series):
+    """把一列数值做 z-score 标准化（总体标准差）。
+
+    参数：
+        series (pandas.Series): 待标准化数值，允许缺失。
+    返回值：
+        pandas.Series: 标准化结果；样本不足 2 或标准差为 0 时返回全 None。
+    """
+    numeric = pd.to_numeric(series, errors='coerce')
+    if numeric.notna().sum() < 2:
+        return pd.Series([None] * len(numeric), index=numeric.index, dtype=object)
+    std = numeric.std(ddof=0)
+    if not std or np.isnan(std) or std == 0:
+        return pd.Series([None] * len(numeric), index=numeric.index, dtype=object)
+    return ((numeric - numeric.mean()) / std).round(OUTPUT_DIGITS)
+
+
+def financial_profiles(repository, stock_codes=None, as_of_date=None):
+    """生成公司财务画像：全量企业横截面 z 值 + 原始值。
+
+    标准化基准固定为「全量企业最新一期」，因此同一公司在任意 stock_codes 子集下结果一致；
+    样本不足 2 或某指标标准差为 0 时该指标返回 None，由路由层给出 profile_warning。
+
+    参数：
+        repository: 数据访问对象，需实现 get_financials。
+        stock_codes (list[str] | None): 需要输出的代码；None 表示全部。
+        as_of_date (str | None): 时点，只使用该日可用的财务记录；None 表示取最新快照。
+    返回值：
+        list[dict]: [{'stock_code', 'period_end', 'metrics': {z值}, 'values': {原始值}}]。
+    """
+    # 基准必须用全量企业，否则同一公司在不同筛选条件下画像不可比。
+    full = _latest_financials(repository.get_financials(None, as_of_date))
+    if full.empty:
+        return []
+
+    standardized = {metric: _standardize(full[metric]) if metric in full.columns else None
+                    for metric in PROFILE_METRICS}
+
+    wanted = {str(code) for code in stock_codes} if stock_codes else None
+    result = []
+    for index, row in full.iterrows():
+        code = str(row['stock_code'])
+        if wanted is not None and code not in wanted:
+            continue
+        values = {metric: _round(row.get(metric)) for metric in PROFILE_METRICS}
+        if all(value is None for value in values.values()):
+            # 三个指标全缺时不输出该公司，避免产生空画像。
+            continue
+        metrics = {}
+        for metric in PROFILE_METRICS:
+            series = standardized.get(metric)
+            value = None if series is None else series.iloc[index]
+            metrics[metric] = None if value is None or pd.isna(value) else round(float(value), OUTPUT_DIGITS)
+        result.append({'stock_code': code, 'period_end': str(row['period_end']),
+                       'metrics': metrics, 'values': values})
     return sorted(result, key=lambda item: item['stock_code'])
+
+
+def has_insufficient_cross_section(profiles):
+    """判断画像是否因横截面样本不足而退化。
+
+    参数：
+        profiles (list[dict]): financial_profiles 的输出。
+    返回值：
+        bool: 存在任一公司指标为 None 时返回 True，路由层据此给出 profile_warning。
+    """
+    return any(value is None
+               for profile in profiles
+               for value in profile.get('metrics', {}).values())
