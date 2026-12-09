@@ -16,6 +16,7 @@ from datetime import date, timedelta
 
 from flask import Blueprint, current_app, jsonify, request
 
+from analysis import models, pipeline
 from analysis.errors import RepositoryDataError
 from analysis.features import financial_profiles, load_prices
 from analysis.indicators import (compute_indicators, correlation_matrix,
@@ -200,4 +201,114 @@ def api_statistics():
         'window': {'start': start_date, 'end': end_date},
         'profile_warning': profile_warning,
         'unit': STATISTICS_UNIT,
+    })
+
+
+def _predictions_repository():
+    """预测结果写入运行时目录，避免污染 data/sample 快照。"""
+    return FileRepository(current_app.config.get('RUNTIME_DIR', 'data/runtime'))
+
+
+@bp.post('/ml/train')
+def api_ml_train():
+    """POST /api/ml/train：训练分类/回归/聚类模型并保存产物。"""
+    payload = request.get_json(silent=True) or {}
+    model_type = str(payload.get('model_type') or '').strip()
+    if model_type not in models.MODEL_TYPES:
+        return _resp(None, 'model_type 必须为 classification / regression / clustering', 400)
+
+    train_end, error = _parse_date(payload.get('train_end') or '2024-12-31', 'train_end')
+    if error:
+        return _resp(None, error, 400)
+    test_start, error = _parse_date(payload.get('test_start') or '2025-01-01', 'test_start')
+    if error:
+        return _resp(None, error, 400)
+    test_end, error = _parse_date(payload.get('test_end') or '2025-12-31', 'test_end')
+    if error:
+        return _resp(None, error, 400)
+    if not (train_end < test_start <= test_end):
+        return _resp(None, '时间划分非法：需满足 train_end < test_start <= test_end', 400)
+
+    try:
+        metadata = pipeline.run_training(_get_repository(), model_type, train_end,
+                                         test_start, test_end,
+                                         str(payload.get('feature_set') or 'baseline'))
+    except RepositoryDataError as error:
+        return _resp(None, str(error), 502)
+    except ValueError as error:
+        return _resp(None, str(error), 400)
+
+    return _resp({
+        'run_id': metadata['run_id'],
+        'model_version': metadata['model_version'],
+        'metrics': metadata['metrics'],
+        'params': metadata['params'],
+        'train': metadata['train'],
+        'test': metadata['test'],
+        'feature_set': metadata['feature_set'],
+        'elapsed_seconds': metadata['elapsed_seconds'],
+    })
+
+
+@bp.post('/ml/predict')
+def api_ml_predict():
+    """POST /api/ml/predict：用最近一次训练的模型预测单只股票。"""
+    payload = request.get_json(silent=True) or {}
+    model_type = str(payload.get('model_type') or '').strip()
+    if model_type not in models.MODEL_TYPES:
+        return _resp(None, 'model_type 必须为 classification / regression / clustering', 400)
+
+    raw_code = str(payload.get('stock_code') or '').strip()
+    if not raw_code:
+        return _resp(None, '缺少参数 stock_code', 400)
+    try:
+        code = _normalize_code(raw_code)
+    except (ValueError, TypeError):
+        return _resp(None, '参数 stock_code 不合法', 400)
+
+    as_of_date, error = _parse_date(payload.get('as_of_date'), 'as_of_date')
+    if error:
+        return _resp(None, error, 400)
+    if not as_of_date:
+        return _resp(None, '缺少参数 as_of_date', 400)
+
+    try:
+        result = pipeline.run_prediction(_get_repository(), model_type, code, as_of_date,
+                                         prediction_repository=_predictions_repository())
+    except RepositoryDataError as error:
+        return _resp(None, str(error), 502)
+    except LookupError as error:
+        return _resp(None, str(error), 404)
+    except ValueError as error:
+        return _resp(None, str(error), 400)
+
+    return _resp(result)
+
+
+@bp.get('/ml/evaluation')
+def api_ml_evaluation():
+    """GET /api/ml/evaluation：按 run_id 返回评估指标、序列与混淆矩阵。"""
+    run_id = (request.args.get('run_id') or '').strip()
+    if not run_id:
+        return _resp(None, '缺少参数 run_id', 400)
+
+    try:
+        metadata = models.load_metadata(run_id)
+    except ValueError as error:
+        return _resp(None, str(error), 400)
+    except FileNotFoundError as error:
+        return _resp(None, str(error), 404)
+
+    return _resp({
+        'run_id': metadata['run_id'],
+        'model_type': metadata['model_type'],
+        'model_version': metadata['model_version'],
+        'metrics': metadata['metrics'],
+        'series': metadata['series'],
+        'confusion_matrix': metadata.get('confusion_matrix'),
+        'clusters': metadata.get('clusters'),
+        'train': metadata['train'],
+        'test': metadata['test'],
+        'params': metadata['params'],
+        'elapsed_seconds': metadata.get('elapsed_seconds'),
     })

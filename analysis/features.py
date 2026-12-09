@@ -20,7 +20,7 @@ import pandas as pd
 
 from analysis.errors import RepositoryDataError
 # 精度与取整规则统一由指标模块提供，避免两处各写一份后失配。
-from analysis.indicators import OUTPUT_DIGITS, _round
+from analysis.indicators import OUTPUT_DIGITS, _round, prepare_frame
 
 # 前复权数据集文件名，与 data/sample 中的快照保持一致。
 QFQ_FILENAME = 'stock_prices_qfq.csv'
@@ -244,3 +244,120 @@ def financial_profiles(repository, stock_codes=None, as_of_date=None):
         result.append({'stock_code': code, 'period_end': str(row['period_end']),
                        'metrics': metrics, 'values': values})
     return sorted(result, key=lambda item: item['stock_code']), warning
+
+
+# ===== V2：监督学习样本（C05、C09 基础） =====
+
+# 基线特征，全部只使用 t 日收盘及之前可获得的信息。
+BASELINE_FEATURES = ('daily_return', 'return_5d', 'return_20d',
+                     'volatility_5d', 'volatility_20d',
+                     'ma5_ratio', 'ma20_ratio', 'volume_change')
+
+# 标签窗口长度与分类阈值，属实验定义，须写入报告。
+LABEL_WINDOW = 5
+CLASS_THRESHOLD = -0.05
+
+# 样本表的基础列，顺序固定。
+META_COLUMNS = ('stock_code', 'trade_date', 'label_end_date', 'close')
+
+
+def _stock_dataset(group):
+    """为单只股票构造特征列、分类/回归标签与标签窗口结束日期。
+
+    参数：
+        group (pandas.DataFrame): 单只股票、按日期升序的行情。
+    返回值：
+        pandas.DataFrame: 含 META_COLUMNS、BASELINE_FEATURES、label_cls、label_reg。
+    """
+    part = group.reset_index(drop=True)
+    close = part['close'].replace(0, np.nan)
+    returns = close / close.shift(1) - 1
+    if 'volume' in part.columns:
+        volume = part['volume'].replace(0, np.nan)
+    else:
+        volume = pd.Series(np.nan, index=part.index)
+
+    data = pd.DataFrame({
+        'stock_code': part['stock_code'].astype(str),
+        'trade_date': part['trade_date'].astype(str),
+        'close': close,
+        'daily_return': returns,
+        'return_5d': close / close.shift(5) - 1,
+        'return_20d': close / close.shift(20) - 1,
+        'volatility_5d': returns.rolling(5, min_periods=5).std(ddof=1),
+        'volatility_20d': returns.rolling(20, min_periods=20).std(ddof=1),
+        'ma5_ratio': close.rolling(5, min_periods=5).mean() / close,
+        'ma20_ratio': close.rolling(20, min_periods=20).mean() / close,
+        'volume_change': volume / volume.shift(1) - 1,
+    })
+
+    # 标签窗口为 t+1..t+5：用未来 5 日累计收益判定分类，用其标准差作为回归目标。
+    data['label_end_date'] = part['trade_date'].astype(str).shift(-LABEL_WINDOW)
+    forward_return = close.shift(-LABEL_WINDOW) / close - 1
+    data['label_cls'] = np.where(forward_return.isna(), np.nan,
+                                 (forward_return <= CLASS_THRESHOLD).astype(float))
+
+    values = returns.to_numpy(dtype=float)
+    forward_volatility = np.full(len(values), np.nan)
+    for index in range(len(values) - LABEL_WINDOW):
+        window = values[index + 1:index + 1 + LABEL_WINDOW]
+        if not np.isnan(window).any():
+            forward_volatility[index] = window.std(ddof=1)
+    data['label_reg'] = forward_volatility
+    return data
+
+
+def build_feature_table(rows):
+    """构造特征与标签表（保留尾部标签未知的行），供训练集构建与在线预测复用。
+
+    参数：
+        rows (list[dict]): 行情记录，可含多只股票。
+    返回值：
+        pandas.DataFrame: 按 stock_code、trade_date 升序的特征与标签表；无数据时返回空表。
+    """
+    frame = prepare_frame(rows)
+    if frame.empty:
+        return pd.DataFrame()
+    parts = [_stock_dataset(group) for _, group in frame.groupby('stock_code', sort=True)]
+    table = pd.concat(parts, ignore_index=True)
+    return table.sort_values(['stock_code', 'trade_date']).reset_index(drop=True)
+
+
+def build_dataset(repository, start_date=None, end_date=None, feature_set='baseline'):
+    """构建「公司—交易日」监督学习样本。
+
+    参数：
+        repository: 数据访问对象。
+        start_date (str | None): 样本起始日期，闭区间；None 表示不限制。
+        end_date (str | None): 样本结束日期，闭区间；None 表示不限制。
+        feature_set (str): 'baseline' 仅行情特征；'enhanced' 需成员A的事件特征，当前未实现。
+    返回值：
+        tuple[DataFrame, Series, Series, DataFrame]: (X, y_cls, y_reg, meta)。
+            X 列为 BASELINE_FEATURES；meta 含 stock_code、trade_date、label_end_date、close。
+    异常：
+        ValueError: feature_set 不受支持，或事件特征未就绪。
+    """
+    if feature_set not in ('baseline', 'enhanced'):
+        raise ValueError(f'不支持的 feature_set: {feature_set}')
+    if feature_set == 'enhanced':
+        # 事件特征依赖成员A的抽取结果；当前覆盖稀疏且未联调，明确不做而不是编造效果。
+        raise ValueError('enhanced 特征依赖成员A的事件数据，当前覆盖不足且接口未联调，'
+                         '本版本只提供 baseline；原因见 docs/report/C/V2_report_material.md')
+
+    data = build_feature_table(load_prices(repository, 'qfq', None, start_date, end_date))
+    if data.empty:
+        return (pd.DataFrame(columns=list(BASELINE_FEATURES)),
+                pd.Series(dtype=int), pd.Series(dtype=float),
+                pd.DataFrame(columns=list(META_COLUMNS)))
+
+    # 标签未知的尾部样本无法监督学习，直接剔除。
+    data = data.dropna(subset=['label_end_date', 'label_cls', 'label_reg']).reset_index(drop=True)
+    if data.empty:
+        return (pd.DataFrame(columns=list(BASELINE_FEATURES)),
+                pd.Series(dtype=int), pd.Series(dtype=float),
+                pd.DataFrame(columns=list(META_COLUMNS)))
+
+    return (data[list(BASELINE_FEATURES)],
+            data['label_cls'].astype(int),
+            data['label_reg'].astype(float),
+            data[list(META_COLUMNS)])

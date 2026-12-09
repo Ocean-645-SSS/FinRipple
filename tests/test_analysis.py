@@ -9,11 +9,15 @@
 说明：本文件所有行情与财务记录均为虚构测试夹具，不代表任何真实企业数据。
 """
 import math
+from datetime import date, timedelta
 
+import numpy as np
 import pytest
 from flask import Flask
 
-from analysis.features import (financial_indicators, financial_profiles,
+from analysis import models
+from analysis.features import (BASELINE_FEATURES, build_dataset,
+                               financial_indicators, financial_profiles,
                                load_prices)
 from analysis.indicators import compute_indicators, correlation_matrix
 from analysis.routes import bp
@@ -60,12 +64,13 @@ def _write_financials(path, rows):
     path.write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 
-def _client(tmp_path, repository=None):
+def _client(tmp_path, repository=None, **extra_config):
     """构造只注册分析蓝图的最小 Flask 应用，使用独立临时目录。"""
     app = Flask(__name__)
     app.config['DATA_DIR'] = str(tmp_path)
     if repository is not None:
         app.config['DATA_REPOSITORY'] = repository
+    app.config.update(extra_config)
     app.register_blueprint(bp)
     return app.test_client()
 
@@ -306,3 +311,164 @@ def test_correlation_insufficient_samples(tmp_path):
     repository = FileRepository(tmp_path)
     assert correlation_matrix([]) == {'labels': [], 'matrix': []}
     assert financial_profiles(repository) == ([], 'no_financials_available_at_as_of')
+
+
+# ===== V2：特征、标签与机器学习接口 =====
+
+TRAIN_END = '2024-05-31'
+TEST_START = '2024-06-01'
+TEST_END = '2024-07-18'
+
+
+def _ml_rows(days=200, codes=('000001.SZ', '300750.SZ', '002594.SZ'), seed=2026):
+    """构造确定性虚构行情：固定随机种子生成收益率，非任何真实数据。"""
+    generator = np.random.default_rng(seed)
+    start = date(2024, 1, 1)
+    rows = []
+    for code in codes:
+        price = 100.0
+        for offset in range(days):
+            price *= 1 + float(generator.normal(0, 0.022))
+            rows.append({'stock_code': code,
+                         'trade_date': (start + timedelta(days=offset)).isoformat(),
+                         'close': round(price, 4),
+                         'volume': 1000 + offset})
+    return rows
+
+
+def _write_ml_data(tmp_path):
+    """写入虚构行情，供特征与模型测试使用。"""
+    _write_prices(tmp_path / 'stock_prices_qfq.csv', _ml_rows())
+
+
+def _train_payload(model_type, **extra):
+    """构造训练请求体。"""
+    payload = {'model_type': model_type, 'train_end': TRAIN_END,
+               'test_start': TEST_START, 'test_end': TEST_END}
+    payload.update(extra)
+    return payload
+
+
+def test_build_dataset_labels_and_tail(tmp_path):
+    """样本表应含基线特征、0/1 标签、非负回归目标，并剔除标签未知的尾部样本。"""
+    _write_ml_data(tmp_path)
+    repository = FileRepository(tmp_path)
+
+    x, y_cls, y_reg, meta = build_dataset(repository)
+    assert list(x.columns) == list(BASELINE_FEATURES)
+    assert len(x) == len(y_cls) == len(y_reg) == len(meta)
+    assert set(np.unique(y_cls)) <= {0, 1}
+    assert (y_reg >= 0).all()
+
+    # 每只股票最后 5 个交易日的标签未知，必须被剔除。
+    last_dates = meta.groupby('stock_code')['trade_date'].max()
+    assert (last_dates < '2024-07-14').all()
+
+    # 标签自洽：用原始行情重算第一行的 5 日累计收益。
+    first = meta.iloc[0]
+    prices = {(row['stock_code'], str(row['trade_date'])): row['close']
+              for row in load_prices(repository, 'qfq')}
+    expected = prices[(first['stock_code'], first['label_end_date'])] / first['close'] - 1
+    assert int(y_cls.iloc[0]) == int(expected <= -0.05)
+
+
+def test_build_dataset_rejects_enhanced(tmp_path):
+    """enhanced 特征未实现时必须明确拒绝，而不是悄悄退回 baseline。"""
+    _write_ml_data(tmp_path)
+    with pytest.raises(ValueError):
+        build_dataset(FileRepository(tmp_path), feature_set='enhanced')
+    with pytest.raises(ValueError):
+        build_dataset(FileRepository(tmp_path), feature_set='unknown')
+
+
+def test_training_split_drops_crossing_labels(tmp_path):
+    """训练集不得包含标签窗口跨入测试期的样本。"""
+    from analysis.pipeline import _split_masks
+
+    _write_ml_data(tmp_path)
+    meta = build_dataset(FileRepository(tmp_path))[3]
+    train_mask, test_mask = _split_masks(meta, TRAIN_END, TEST_START, TEST_END)
+    assert int(train_mask.sum()) > 0 and int(test_mask.sum()) > 0
+    assert (meta.loc[train_mask, 'label_end_date'] <= TRAIN_END).all()
+    naive = meta['trade_date'] <= TRAIN_END
+    assert int(naive.sum()) > int(train_mask.sum())
+
+
+def test_ml_classification_flow(tmp_path, monkeypatch):
+    """分类训练、预测、评估三接口联通，并覆盖 400/404 分支。"""
+    monkeypatch.setattr(models, 'MODEL_DIR', tmp_path / 'models')
+    _write_ml_data(tmp_path)
+    client = _client(tmp_path, RUNTIME_DIR=str(tmp_path / 'runtime'))
+
+    response = client.post('/api/ml/train', json=_train_payload('classification'))
+    assert response.status_code == 200, response.get_json()
+    data = response.get_json()['data']
+    assert data['run_id'].startswith('classification-')
+    assert data['model_version'] == 'classification-1.0.0'
+    assert data['metrics']['n_samples'] > 0
+    assert len(data['metrics']['confusion_matrix']) == 2
+    assert data['metrics']['baseline']['name'] == 'majority_class'
+    assert data['metrics']['probability_calibrated'] is False
+
+    prediction = client.post('/api/ml/predict', json={
+        'model_type': 'classification', 'stock_code': '300750', 'as_of_date': '2024-07-10'})
+    assert prediction.status_code == 200, prediction.get_json()
+    result = prediction.get_json()['data']['prediction']
+    assert result['label'] in (0, 1)
+    assert 0.0 <= result['probability'] <= 1.0
+    assert result['probability_calibrated'] is False
+    # 预测结果必须落到运行时目录，而不是污染 data/sample 快照。
+    assert (tmp_path / 'runtime' / 'predictions.json').exists()
+
+    evaluation = client.get('/api/ml/evaluation?run_id=' + data['run_id'])
+    assert evaluation.status_code == 200
+    assert evaluation.get_json()['data']['confusion_matrix'] is not None
+
+    assert client.get('/api/ml/evaluation').status_code == 400
+    assert client.get('/api/ml/evaluation?run_id=../escape').status_code == 400
+    assert client.get('/api/ml/evaluation?run_id=classification-20260101000000-abcdef').status_code == 404
+    assert client.post('/api/ml/train', json={'model_type': 'unknown'}).status_code == 400
+    assert client.post('/api/ml/train',
+                       json=_train_payload('classification', feature_set='enhanced')).status_code == 400
+    assert client.post('/api/ml/predict', json={
+        'model_type': 'classification', 'stock_code': '300750',
+        'as_of_date': '2025-12-31'}).status_code == 400
+    assert client.post('/api/ml/predict', json={
+        'model_type': 'classification', 'stock_code': '300750'}).status_code == 400
+
+
+def test_ml_regression_and_clustering_flow(tmp_path, monkeypatch):
+    """回归与聚类同样能训练、预测，并返回各自指标。"""
+    monkeypatch.setattr(models, 'MODEL_DIR', tmp_path / 'models')
+    _write_ml_data(tmp_path)
+    client = _client(tmp_path, RUNTIME_DIR=str(tmp_path / 'runtime'))
+
+    regression = client.post('/api/ml/train', json=_train_payload('regression'))
+    assert regression.status_code == 200, regression.get_json()
+    metrics = regression.get_json()['data']['metrics']
+    for key in ('mae', 'rmse', 'r2'):
+        assert key in metrics
+    assert metrics['baseline']['name'] == 'historical_volatility_20d'
+    predicted = client.post('/api/ml/predict', json={
+        'model_type': 'regression', 'stock_code': '000001', 'as_of_date': '2024-07-10'})
+    assert predicted.get_json()['data']['prediction']['volatility'] >= 0
+
+    clustering = client.post('/api/ml/train', json=_train_payload('clustering'))
+    assert clustering.status_code == 200, clustering.get_json()
+    cluster_metrics = clustering.get_json()['data']['metrics']
+    assert cluster_metrics['k'] >= 2
+    assert cluster_metrics['silhouette'] is not None
+    assigned = client.post('/api/ml/predict', json={
+        'model_type': 'clustering', 'stock_code': '000001', 'as_of_date': '2024-07-10'})
+    assert 'cluster_id' in assigned.get_json()['data']['prediction']
+
+
+def test_predict_before_training_returns_404(tmp_path, monkeypatch):
+    """没有任何训练产物时预测返回 404，而不是 500 或空结果。"""
+    monkeypatch.setattr(models, 'MODEL_DIR', tmp_path / 'empty-models')
+    _write_ml_data(tmp_path)
+    client = _client(tmp_path, RUNTIME_DIR=str(tmp_path / 'runtime'))
+    response = client.post('/api/ml/predict', json={
+        'model_type': 'regression', 'stock_code': '300750', 'as_of_date': '2024-07-10'})
+    assert response.status_code == 404
+    assert '尚未训练' in response.get_json()['message']
