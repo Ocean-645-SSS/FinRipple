@@ -4,12 +4,13 @@
 
 原因有两个：
 
-1. Git 不跟踪空目录，若不保留这两个文本文件，队友 clone 下来不会有 `models/` 目录，
+1. Git 不跟踪空目录：若不保留这两个文本文件，队友 clone 下来不会有 `models/` 目录，
    首次训练的目标路径就不存在；
-2. 随机森林模型约 1.4 MB，且可由固定随机种子 `random_state=42` 完整复现，
-   提交二进制既占空间又容易与代码版本脱节。
+2. 随机森林模型约 1.4 MB，且可由固定随机种子 `random_state=42` 完整复现；
+   提交二进制既占空间，又容易与代码版本脱节。课程验收需要的「能真实训练并给出指标」
+   已固化在 `docs/report/C/V2_report_material.md` 与 `docs/contracts/ml_example.json`。
 
-`POST /api/ml/train` 在运行时把模型写到本目录，下次训练覆盖新增文件，不影响已入库的两个文本文件。
+`POST /api/ml/train` 在运行时把模型写到本目录，新增文件不会影响已入库的两个文本文件。
 
 目录位置默认是**项目根目录下的 `models/`**（由 `analysis/models.py` 基于文件位置推出，与从哪个工作目录启动无关），
 可用环境变量 `MODEL_DIR` 指向其它持久化目录。
@@ -24,21 +25,25 @@
 | `<run_id>.json` | 训练/测试区间与样本量、模型参数、评估指标、预测序列、混淆矩阵、簇信息、sklearn 版本、训练耗时 |
 | `latest.json` | 各模型类型最近一次训练的 `run_id` 索引，供 `/api/ml/predict` 使用 |
 
-## 为什么不提交
-
-- 随机森林模型约 1.4 MB，且完全可由固定随机种子复现；
-- 产物随训练时间变化，提交后容易与代码版本脱节；
-- 课程验收需要的是「能真实训练并给出指标」，指标已固化在
-  `docs/report/C/V2_report_material.md` 与 `docs/contracts/ml_example.json`。
-
 ## 如何重建
 
+在仓库根目录执行（路径均为相对路径，任何机器通用）：
+
 ```powershell
-cd "D:\SYX\Python与金融数据分析\FinRipple"
-.\.venv\Scripts\Activate.ps1
-python app.py            # 另开一个终端
-# 再调用三个训练接口，或在 Python 里用 test_client 触发：
+python -m pip install -r requirements.txt
+python app.py
+```
+
+另开一个终端，用 Flask 测试客户端触发一次训练并取回 `run_id`，不需要服务在跑：
+
+```powershell
 python -c "from app import create_app; c=create_app({'DATA_DIR':'data/sample'}).test_client(); print(c.post('/api/ml/train', json={'model_type':'classification'}).json['data']['run_id'])"
+```
+
+或者直接调用运行中的服务：
+
+```powershell
+curl -X POST http://127.0.0.1:5000/api/ml/train -H "Content-Type: application/json" -d "{\"model_type\":\"classification\"}"
 ```
 
 模型参数固定为 `random_state=42`，同样的数据与代码会得到同样的指标。
