@@ -16,6 +16,7 @@ def export_data():
 
     参数：dataset、format，以及可选 stock_code、start_date、end_date、keyword 查询参数。
     返回值：符合契约的 CSV、Excel 或 JSON 附件；参数错误返回统一 JSON 错误。
+    响应头 X-Result-Count 记录导出记录数，便于前端区分空结果与下载失败。
     """
     from web.exporter import build_export
 
@@ -28,7 +29,7 @@ def export_data():
         if repo is None:
             from data_service.repository import FileRepository
             repo = FileRepository(current_app.config.get('DATA_DIR', 'data/sample'))
-        payload, content_type, filename = build_export(
+        payload, content_type, filename, count = build_export(
             repo, dataset, file_format,
             request.args.get('stock_code'), request.args.get('start_date'),
             request.args.get('end_date'), request.args.get('keyword', ''),
@@ -38,5 +39,8 @@ def export_data():
     except Exception:
         current_app.logger.exception('导出数据失败')
         return jsonify({'code': 500, 'message': '导出失败，请检查数据源和服务日志', 'data': None}), 500
-    return send_file(payload, mimetype=content_type, as_attachment=True,
-                     download_name=filename, max_age=0)
+    response = send_file(payload, mimetype=content_type, as_attachment=True,
+                         download_name=filename, max_age=0)
+    # 空数据集仍是合法下载，用响应头显式告知前端记录数，避免被误判为失败。
+    response.headers['X-Result-Count'] = str(count)
+    return response

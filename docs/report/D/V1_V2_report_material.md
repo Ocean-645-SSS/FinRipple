@@ -15,10 +15,10 @@
 - 多公司分析中，统计图按选中公司集合查询；K 线和趋势使用单独选择的代表企业，页面同时显示代表企业名称与代码，避免将一家公司行情误认为汇总行情。
 - 行情分页请求遵守接口 `limit <= 1000`；趋势图将日收益率百分比和前复权价格分置左右坐标轴，避免收益序列被价格尺度压扁。
 - 总览支持企业名称/代码搜索；查询开始时先清空旧图，错误或筛选无记录时保持空态；API 请求显示统一处理中状态，窗口变化时重设 ECharts 尺寸。
-- 数据导出区可选择企业、行情、财务、新闻或文献数据集，再下载 CSV/Excel/JSON；PNG 使用当前页可见图表导出。
+- 数据导出区可选择企业、行情、财务、新闻或文献数据集，再下载 CSV/Excel/JSON；每张图卡右上角均可单独导出 PNG，工具栏“当前图 PNG”优先导出最后点击的图表，避免误导出第一张图。
 - 图谱节点点击详情中的来源地址显示为仅允许 HTTP/HTTPS 的可点击链接，并以新标签页打开。
 - 分类混淆矩阵坐标轴从服务端矩阵维数生成；聚类图按 `series.cluster_id` 显示分组样本数，中心向量保留为服务端原始结果。
-- 新增契约路径 `GET /api/export?dataset=stocks&format=csv`，经当前 Repository 读取 companies、stocks、financials、news、documents，支持 `csv`、`xlsx`、`json` 及股票代码、日期、关键词筛选。附件使用真实下载响应及对应 MIME 类型。
+- 新增契约路径 `GET /api/export?dataset=stocks&format=csv`，经当前 Repository 读取 companies、stocks、financials、news、documents，支持 `csv`、`xlsx`、`json` 及股票代码、日期、关键词筛选。`stock_code` 接受六位数字或带交易所后缀并归一化，日期严格为 `YYYY-MM-DD`（不再接受 `20250101` 这类紧凑格式），非法参数返回 400；合法空结果返回 200 并以 `X-Result-Count: 0` 区分。附件使用真实下载响应及对应 MIME 类型。
 - PDF 上传、采集、模型及事件分析仍依赖上游 API、本地数据或外部服务，页面呈现实际响应/错误，不用前端夹具冒充运行结果。
 
 ## 运行方式和接口样例
@@ -33,7 +33,7 @@ python app.py
 GET /api/export?dataset=stocks&format=xlsx&stock_code=300750.SZ&start_date=2025-01-01&end_date=2025-12-31
 ```
 
-成功时响应为 Excel 附件，文件名形如 `finripple-stocks.xlsx`。可用 `format=csv` 或 `format=json`。缺少参数、数据集或格式不支持、日期不合法、起止日期反向时返回 HTTP 400 和契约错误结构：
+成功时响应为 Excel 附件，文件名形如 `finripple-stocks.xlsx`。可用 `format=csv` 或 `format=json`。缺少参数、数据集或格式不支持、日期不合法（包括 `20250101` 这类紧凑格式）、股票代码不合法、起止日期反向时返回 HTTP 400 和契约错误结构：
 
 ```json
 {"code":400,"message":"format 必须为 csv、xlsx 或 json","data":null}
@@ -43,15 +43,14 @@ GET /api/export?dataset=stocks&format=xlsx&stock_code=300750.SZ&start_date=2025-
 
 ## 测试记录（2026-12-10）
 
-- `python -m pytest tests/test_web.py -q`：**9 passed**。覆盖工作台页面、本地 ECharts 资源、CSV/JSON/Excel 文件内容及 MIME、错误参数响应。Excel 测试使用 openpyxl 重新打开附件验证表头和记录。
-- `python -m pytest -q --basetemp=.pytest-temp-d`：**55 passed, 1 failed**。将 pytest 临时目录放在可写仓库路径后，两项 ML 训练流程通过；唯一失败为真实 PDF 上传，环境中缺少 `pdfplumber`，B 路由将该依赖异常统一报告为“PDF 无法解析”。
-- 单独复跑 `test_ml_classification_flow` 和 `test_ml_regression_and_clustering_flow`（同一仓库内 `--basetemp`）：**2 passed**。默认 pytest 的 `%TEMP%` 位于沙箱不可写目录，模型目录创建/写入失败；可写 basetemp 后测试通过。未改动 C 代码。
-- 页面数据导出浏览器检查：选择“企业”数据集并触发 CSV 下载，生成 `finripple-companies.csv`（1,081 字节）；触发当前图 PNG 下载，生成 `finripple-kline.png`（28,173 字节）。两份 PNG 均已用图像查看器打开检查。
-- `node --check $env:TEMP\finripple-web-check.js`：**通过**。该文件从模板脚本区临时提取，语法检查不修改仓库代码。
-- 当前文件模式冒烟：`GET /api/export?dataset=stocks&format=json&start_date=2025-01-01&end_date=2025-01-10` 返回 **HTTP 200**、`application/json; charset=utf-8`，附件名 `finripple-stocks.json`，响应体 31,541 字节。
-- Chrome 158 headless 浏览器操作：文件模式提示正确；风险模拟实际返回并显示 5 条路径；代表企业总览的行情/指标各 8 条；页面 10 个图表画布均已渲染；企业搜索“比亚迪”筛出 1 项；非法日期查询清空旧图并显示错误；采集/查询中心读取行情第 1 页（100 条/总数 7,270）；新闻查询显示 60 条可选项；图谱点击企业节点显示详情及可点击来源链接。
-- 图表 PNG 验收：浏览器下载的 PNG 文件在成员 D 报告目录中实际存在，大小 28,173 字节，已打开确认可读。
-- Git 核对：`git status --short --branch` 正常返回分支 `main` 与工作区变更；`git log -1 --oneline` 返回 `7482c6b version1`。之前关于“不是 Git 工作区”的描述不准确，已更正。
+- `python -m pytest tests/test_web.py -q`：**20 passed, 1 warning**。新增覆盖 CSV 只声明一次 charset、UTF-8 BOM、Content-Disposition 文件名、`X-Result-Count`、六位代码归一化、企业代码过滤、合法空结果、五个数据集、非法代码/紧凑日期 400，以及页面逐图导出入口。
+- 全量 `python -m pytest -q`：**41 passed, 26 errors**，错误全部发生在使用 `tmp_path` 的测试 setup 阶段，为 Windows 沙箱拒绝扫描 pytest 创建的临时目录（`PermissionError: [WinError 5]`，路径 `%TEMP%\...\pytest-of-...`），不是断言失败；本环境无法完成这些测试。改用 `--basetemp=.pytest-tmp-d2` 后仍为 41 passed/26 errors，并在 pytest 会话结束时扫描 basetemp 触发同样的 `PermissionError`；未修改测试或 B/C 代码来掩盖该环境问题。
+- 本轮导出冒烟：`GET /api/export?dataset=companies&format=csv&stock_code=300750.SZ` 返回 **HTTP 200**、`text/csv; charset=utf-8`、`finripple-companies.csv`、`X-Result-Count: 1`，正文 147 字节；`stock_code=badcode` 与 `start_date=20250101` 均返回 400，错误信息分别为 `stock_code 无效：...` 与 `start_date 必须为 YYYY-MM-DD 日期`。
+- 契约样例已新增 `docs/contracts/export_example.json`，记录成功、空结果、两类 400 响应和计数头。
+- `node --check` 对从 `web/templates/index.html` 提取的内联脚本：**通过**。临时文件不写入仓库。
+- 页面数据导出与截图仍为上一轮浏览器检查结果：生成 `finripple-companies.csv` 和 `finripple-kline.png`（28,173 字节），PNG 已打开确认可读；本轮改动未重新跑 Chrome 逐图导出，PNG 实际点击需在浏览器中复验。
+- 上一轮 Chrome 158 headless 检查（改动前）覆盖：文件模式提示、风险模拟 5 条路径、代表企业行情/指标各 8 条、10 个图表画布、企业搜索“比亚迪”、非法日期空态、采集/查询分页、新闻 60 条、图谱节点详情与来源链接；本轮不再重复声称这些结果。
+- Git 核对：当前仍在 `main` 工作区，`git log -1 --oneline` 为 `86ec6ef version2`。创建 `feature/frontend` 分支和 `git add/commit` 被 `.git/refs/heads` 的 Windows 权限拒绝（`unable to create directory ...` / `Permission denied`），本轮改动**未提交**，需在可写环境的本地 Git 中提交。
 
 ## 未完成项与联调事项
 
