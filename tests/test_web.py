@@ -176,3 +176,69 @@ def test_page_escapes_graph_tooltip_fields(client):
     assert 'esc(item.description' in page
     assert 'esc(item.evidence_url' in page
     assert 'esc(item.data.source' in page
+
+
+def test_export_filters_multiple_companies_by_stock_codes(client):
+    """确认 stock_codes 逗号分隔时按多选企业过滤并返回全部匹配记录。"""
+    response = client.get(
+        '/api/export?dataset=companies&format=csv&stock_codes=000001.SZ,600000.SH')
+    assert response.status_code == 200
+    assert response.headers['X-Result-Count'] == '2'
+    text = response.get_data(as_text=True)
+    assert '测试公司' in text
+    assert '测试银行' in text
+
+
+def test_export_stock_codes_normalizes_and_deduplicates(client):
+    """确认多代码支持六位简写、空项忽略与重复代码去重。"""
+    response = client.get(
+        '/api/export?dataset=companies&format=json&stock_codes=000001,000001.SZ,600000.SH,')
+    assert response.status_code == 200
+    assert response.headers['X-Result-Count'] == '2'
+    rows = response.get_json()
+    assert {row['stock_code'] for row in rows} == {'000001.SZ', '600000.SH'}
+
+
+def test_export_combines_single_and_multiple_stock_codes(client):
+    """确认 stock_code 兼容参数与 stock_codes 同时使用时按并集过滤。"""
+    response = client.get(
+        '/api/export?dataset=companies&format=json'
+        '&stock_code=600000.SH&stock_codes=000001')
+    assert response.status_code == 200
+    assert response.headers['X-Result-Count'] == '2'
+    rows = response.get_json()
+    assert {row['stock_code'] for row in rows} == {'000001.SZ', '600000.SH'}
+
+
+def test_export_rejects_invalid_multi_stock_codes(client):
+    """确认多代码中任一非法代码仍返回契约 400，而不是静默忽略。"""
+    response = client.get(
+        '/api/export?dataset=stocks&format=csv&stock_codes=000001.SZ,badcode')
+    assert response.status_code == 400
+    body = response.get_json()
+    assert body['code'] == 400
+    assert body['data'] is None
+    assert 'stock_codes' in body['message']
+
+
+def test_page_multi_select_export_scope_hint(client):
+    """确认导出区提示已选企业数量，并把全部选中企业以 stock_codes 传给后端。"""
+    page = client.get('/').get_data(as_text=True)
+    assert 'exportSelection' in page
+    assert '已选 0 家' in page
+    assert "params.set('stock_codes',chosen.join(','))" in page
+
+
+def test_page_renders_crawl_and_event_summaries(client):
+    """确认 D08 采集统计块与 D09 事件/证据/核验三块及原始 JSON 折叠入口存在。"""
+    page = client.get('/').get_data(as_text=True)
+    assert 'renderCrawlSummary' in page
+    assert 'crawlSummary' in page and 'crawlRaw' in page
+    assert "['抓取 fetched',result.fetched]" in page
+    assert "['入库 inserted',result.inserted]" in page
+    assert 'renderEventSummary' in page
+    assert 'eventSummary' in page and 'eventResult' in page
+    assert '<h4>事件</h4>' in page
+    assert '<h4>证据</h4>' in page
+    assert '<h4>核验状态</h4>' in page
+    assert page.count('<summary>原始 JSON</summary>') == 2

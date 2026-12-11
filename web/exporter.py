@@ -45,16 +45,42 @@ def _valid_stock_code(value):
         raise ValueError(f'stock_code 无效：{error}') from error
 
 
-def _rows(repository, dataset, stock_code, start_date, end_date, keyword):
+def _valid_stock_codes(value):
+    """验证并标准化逗号分隔的多个股票代码。
+
+    参数：value 为逗号分隔的代码文本、代码序列，None/空串表示不筛选。
+    返回值：去重且保持原顺序的 000001.SZ 形式代码列表或 None；任一代码非法抛出 ValueError。
+    """
+    if value in (None, ''):
+        return None
+    items = value if isinstance(value, (list, tuple)) else str(value).split(',')
+    codes = []
+    for item in items:
+        text = str(item).strip()
+        # 允许多选控件产生空项（例如末尾逗号），但至少保留一个有效代码。
+        if not text:
+            continue
+        try:
+            code = normalize_stock_code(text)
+        except (TypeError, ValueError) as error:
+            raise ValueError(f'stock_codes 无效：{error}') from error
+        # 去重但保留调用方顺序，避免重复代码影响导出条数。
+        if code not in codes:
+            codes.append(code)
+    return codes or None
+
+
+def _rows(repository, dataset, stock_codes, start_date, end_date, keyword):
     """从统一 Repository 查询并筛选指定数据集。
 
-    参数：repository 为公共数据访问对象；dataset 为数据集名；stock_code、start_date、end_date、keyword 为可选筛选条件。
+    参数：repository 为公共数据访问对象；dataset 为数据集名；stock_codes 为规范化代码列表或 None；start_date、end_date、keyword 为可选筛选条件。
     返回值：满足条件的字典记录列表。
     """
-    codes = [stock_code] if stock_code else None
+    # 多选导出时按代码集合过滤，单代码导出复用同一路径，口径与统计接口一致。
+    codes = stock_codes or None
     if dataset == 'companies':
         rows = repository.get_companies()
-        # 单企业筛选时也只导出该企业，避免“选中一家却下载全部企业”的歧义。
+        # 按所选企业代码集合筛选，避免“选中企业却下载全部企业”的歧义。
         if codes:
             rows = [row for row in rows if row.get('stock_code') in codes]
     elif dataset == 'stocks':
@@ -117,21 +143,29 @@ def _serialize(rows, file_format):
 
 
 def build_export(repository, dataset, file_format, stock_code=None,
-                 start_date=None, end_date=None, keyword=''):
+                 start_date=None, end_date=None, keyword='', stock_codes=None):
     """校验筛选参数并生成可下载文件流。
 
-    参数：repository 为公共数据访问对象；dataset 为支持的数据集；file_format 为 csv、xlsx 或 json；其余参数为可选筛选条件。
+    参数：repository 为公共数据访问对象；dataset 为支持的数据集；file_format 为 csv、xlsx 或 json；
+          stock_code 为兼容的单代码筛选；stock_codes 为逗号分隔的多代码筛选（两者可同时使用，取并集）；
+          其余参数为可选筛选条件。
     返回值：(二进制流, MIME 类型, 下载文件名, 记录数)。非法参数、代码或日期抛出 ValueError。
     """
     if dataset not in DATASETS:
         raise ValueError(f'dataset 必须为 {", ".join(sorted(DATASETS))}')
     if file_format not in FORMATS:
         raise ValueError('format 必须为 csv、xlsx 或 json')
-    stock_code = _valid_stock_code(stock_code)
+    single_code = _valid_stock_code(stock_code)
+    multiple_codes = _valid_stock_codes(stock_codes)
+    codes = [single_code] if single_code else []
+    for code in multiple_codes or []:
+        # 兼容旧参数 stock_code 并支持前端多选 stock_codes，重复代码只导出一次。
+        if code not in codes:
+            codes.append(code)
     start_date = _valid_date(start_date, 'start_date')
     end_date = _valid_date(end_date, 'end_date')
     if start_date and end_date and start_date > end_date:
         raise ValueError('start_date 不能晚于 end_date')
-    rows = _rows(repository, dataset, stock_code, start_date, end_date, keyword)
+    rows = _rows(repository, dataset, codes or None, start_date, end_date, keyword)
     stream, content_type, extension = _serialize(rows, file_format)
     return stream, content_type, f'finripple-{dataset}.{extension}', len(rows)

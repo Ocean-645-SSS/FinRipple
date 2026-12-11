@@ -14,7 +14,7 @@ def index():
 def export_data():
     """导出当前 Repository 中的数据集。
 
-    参数：dataset、format，以及可选 stock_code、start_date、end_date、keyword 查询参数。
+    参数：dataset、format，以及可选 stock_code、stock_codes（逗号分隔）、start_date、end_date、keyword 查询参数。
     返回值：符合契约的 CSV、Excel 或 JSON 附件；参数错误返回统一 JSON 错误。
     响应头 X-Result-Count 记录导出记录数，便于前端区分空结果与下载失败。
     """
@@ -33,6 +33,7 @@ def export_data():
             repo, dataset, file_format,
             request.args.get('stock_code'), request.args.get('start_date'),
             request.args.get('end_date'), request.args.get('keyword', ''),
+            stock_codes=request.args.get('stock_codes'),
         )
     except ValueError as error:
         return jsonify({'code': 400, 'message': str(error), 'data': None}), 400
