@@ -1,12 +1,12 @@
 {
-  "_note": "成员 D 导出接口示例，取自本地 FileRepository 实际响应；CSV/XLSX 是文件流，正文示例只展示首行。",
+  "_note": "成员 D 导出接口示例，取自本地 FileRepository 实际响应；CSV/XLSX 是文件流，正文示例只展示首行。多选企业使用 stock_codes（逗号分隔），stock_code 保留单代码兼容；两者同时给出时取并集。",
   "request": {
     "method": "GET",
     "path": "/api/export",
     "query": {
       "dataset": "companies",
       "format": "csv",
-      "stock_code": "300750.SZ"
+      "stock_codes": "300750.SZ"
     }
   },
   "success": {
