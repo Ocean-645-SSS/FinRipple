@@ -286,7 +286,7 @@ node C:\Users\吴优\AppData\Local\Temp\qa-pw\t6-run.js
 2. **MySQL 依赖**：`DATA_MODE=mysql` 需要本机 3306 的 MySQL 服务保持运行（当前已运行，PID 7432）。默认文件模式无需 MySQL；若换机器演示 MySQL，需要先启动数据库并配置 `.env`/DB 连接。
 3. **LLM key**：当前 `.env` 中的 DeepSeek key 有效（长度 35、`sk-` 前缀），D09 已真实调用成功。若 key 被轮换/删除，LLM 模式会失败；不要把 `.env` 提交到仓库。
 4. **D05 上传目录权限**：本轮已成功；若在受限沙箱/其他机器出现 `PermissionError`，需要保证 Flask 临时上传目录可写。
-5. **Git 打包/提交**：当前分支仅 10 个文件被 Git 跟踪，项目其余文件（包括 `docs/report/D/qa-*`）均为未跟踪状态；这是既有工作区状态。提交/打包前需要队长或用户统一 `git add`，本次验收未执行任何提交。
+5. **Git 打包/提交**：历史轮 D 范围文件未跟踪；2026-12-11 已将 D 代码/测试/报告/QA 证据提交到 `feature/frontend`（A/B/C 代码与 `FinRipple_DEV_SPEC.md` 仍为未跟踪状态，未由 D 代提交）。打包前仍需队长统一确认全仓库 `git add` 范围。
 
 ## 10. 改动范围声明
 
@@ -294,7 +294,8 @@ node C:\Users\吴优\AppData\Local\Temp\qa-pw\t6-run.js
 
 - `web/templates/index.html`：D08 分页/页数控件（t6：输入 3 保留原值并报错）、D10 聚类中心表、D05/D08 文案、空态局部渲染、390 网格/表格 `min-width:0` 与内部滚动（t6）、favicon data URI；
 - `web/exporter.py`：空结果按数据集字段契约输出 CSV/XLSX 表头；
-- `tests/test_web.py`：新增 12 条回归测试（40 passed；含 4 条可执行行为测试）；
+- `tests/test_web.py`：新增 13 条回归测试（41 passed；含 4 条可执行行为测试与 1 条 JS 注释规范守卫）；
+- `web/templates/index.html` 补 45 个顶层 JS 函数的中文功能/参数/返回说明与关键分支行内注释（2026-12-11 用户复核项）；
 - `docs/report/D/qa_notes.md`、`docs/report/D/qa-browser-log.json`、`docs/report/D/qa-browser-log-after-fix.json`、`docs/report/D/after-fix-*.png`（9 张）、`docs/report/D/V1_V2_report_material.md`、`FinRipple_DEV_SPEC.md`。
 
 未改动 `app.py`、`analysis/`、`risk/`、`data_service/`、`.env`、数据文件及 A/B/C 所属文件。
@@ -312,9 +313,10 @@ node C:\Users\吴优\AppData\Local\Temp\qa-pw\t6-run.js
 | 离线采集提示（t2 低） | 采集卡直接说明“联网采集依赖外部站点可达性；离线或站点不可达时采集不可用”，file 模式提示同步 | `test_page_crawl_page_limit_matches_backend` 与页面文案 |
 | 总览单接口失败清空全部图表（t1 INFO） | `loadOverview()` 改 `Promise.allSettled` + 分块空态/`部分接口失败` 提示；init 的 companies/health 同样局部降级 | `test_page_overview_uses_allsettled_for_partial_render` |
 | 390 截图仅首屏（t1 低） | 新增 `after-fix-390-*.png` 五页签截图；`.split`/`.overview-layout` 子项补 `min-width:0`，表格改独立横向滚动容器 | 5 页签 `docScrollWidth=390`、表格内部滚动（日志 `mobile_390_all_five_tabs_no_horizontal_overflow`） |
+| 前端 JS 函数无中文说明（用户 2026-12-11 复核） | 45 个顶层函数逐一补“功能/参数与返回”注释；模块注释保留项目/负责人 TODO/用途/实验；请求分发、空态、总览降级、模拟、分页、评估、导出、采集、聚类等关键分支补 `/* 关键逻辑：… */` | `node --check` 通过；`test_frontend_js_functions_have_chinese_documentation` 通过（41 passed） |
 
-**测试口径**：40 条中 4 条为 t6 新增的**可执行行为测试**——Node 直接执行页面 `pageOffsetFor()` 校验分页偏移；stub DOM 执行页数校验并断言输入 3 保持原值、错误 class/文案出现；Flask client 校验空 CSV 的实际字节（BOM 3 + UTF-8 表头 118 字符 = 121 字节）与表头；`/api/data/query` offset 边界返回连续。其余为契约/源码静态断言，浏览器侧的真实 DOM 行为以 `qa-browser-log-after-fix.json` 的 10 项实测为准，二者不互相替代。
+**测试口径**：41 条中 4 条为 t6 新增的**可执行行为测试**——Node 直接执行页面 `pageOffsetFor()` 校验分页偏移；stub DOM 执行页数校验并断言输入 3 保持原值、错误 class/文案出现；Flask client 校验空 CSV 的实际字节（BOM 3 + UTF-8 表头 118 字符 = 121 字节）与表头；`/api/data/query` offset 边界返回连续；另 1 条为 2026-12-11 新增的 JS 注释规范守卫，遍历 45 个顶层函数并检查 `// 功能：`、模块注释和 `/* 关键逻辑：`。其余为契约/源码静态断言，浏览器侧的真实 DOM 行为以 `qa-browser-log-after-fix.json` 的 10 项实测为准，二者不互相替代。
 
-**测试**：`python -m pytest tests/test_web.py -q` → **40 passed**（9.27s）；`python -m pytest -q` → **87 passed, 4 warnings**（25.42s）。
+**测试**：`python -m pytest tests/test_web.py -q` → **41 passed**（9.04s）；`python -m pytest -q` → **88 passed, 4 warnings**（24.57s）。
 
 **未解决/限制**：本机 MySQL 8.0.44 已运行（3306/PID 7432），MySQL 模式查询 `stocks` 总数 7,270（`after-fix-mysql-query.png`）；但当前库缺少 `adjust_type=qfq` 行情，`/api/indicators`、`/api/statistics` 返回 502，总览部分图表呈空态（`after-fix-mysql-overview.png`），需成员 B 导入 qfq 后复验。爬虫联网采集与训练/预测会写库，未重跑（沿用历史 qa-20/24–27 真实证据）；图谱 4/14 节点无 `source_url` 属数据事实，未伪造。

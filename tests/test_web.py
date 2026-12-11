@@ -450,3 +450,22 @@ def test_data_query_pagination_offsets_are_contiguous(client):
     assert first['total'] == 1 and len(first['items']) == 1
     beyond = client.get('/api/data/query?dataset=stocks&limit=100&offset=100').get_json()['data']
     assert beyond['total'] == 1 and beyond['items'] == []
+
+
+def test_frontend_js_functions_have_chinese_documentation(client):
+    """注释规范：模板内每个顶层 JS 函数都有中文功能/参数说明，并保留关键逻辑行注释。"""
+    page = client.get('/').get_data(as_text=True)
+    lines = page.splitlines()
+    missing = []
+    for index, line in enumerate(lines):
+        match = re.match(r'^(?:async\s+)?function\s+([A-Za-z_$][\w$]*)', line)
+        if not match:
+            continue
+        context = '\n'.join(lines[max(0, index - 4):index])
+        if '// 功能：' not in context:
+            missing.append(match.group(1))
+    assert not missing, f'缺少中文函数说明：{missing}'
+    # 模块注释和关键逻辑行注释是 AGENT.md 的硬性要求，不能只靠函数名自解释。
+    assert '项目名称：FinRipple' in page
+    assert '负责人：TODO（姓名/学号）' in page
+    assert '/* 关键逻辑：' in page

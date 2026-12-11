@@ -24,7 +24,8 @@
 - 分类混淆矩阵坐标轴从服务端矩阵维数生成；聚类图按 `series.cluster_id` 显示分组样本数，并新增 2 簇 × 8 维中心表（读取 `metrics.centers`，不自行编造维度），中心值来自服务端真实结果。
 - 新增契约路径 `GET /api/export?dataset=stocks&format=csv`，经当前 Repository 读取 companies、stocks、financials、news、documents，支持 `csv`、`xlsx`、`json` 及股票代码、日期、关键词筛选。`stock_code` 接受六位数字或带交易所后缀并归一化，日期严格为 `YYYY-MM-DD`（不再接受 `20250101` 这类紧凑格式），非法参数返回 400；合法空结果返回 200 并以 `X-Result-Count: 0` 区分。附件使用真实下载响应及对应 MIME 类型。
 - PDF 上传、采集、模型及事件分析仍依赖上游 API、本地数据或外部服务，页面呈现实际响应/错误，不用前端夹具冒充运行结果。
-- 界面改版（用户参考图要求）：保留全部页面 ID、JS 函数、接口和导出能力，按浅蓝灰底、白卡片、森林绿主操作、琥珀提醒重做 5 个页面的信息层级；标题、按钮和配色收敛，增加留白与右侧运行状态/导出栏，图表改为 12 列响应式布局；K 线保留国内红涨绿跌并注明与品牌色无关，风险页继续标注“情景分析·非实际损失”。改版截图见 `redesign-overview-1440.png`、`redesign-overview-full-1440.png`、`redesign-overview-1280.png`、`redesign-overview-1100.png`、`redesign-overview-390.png`、`redesign-risk-1440.png`、`redesign-risk-simulated-1440.png`、`redesign-documents-1440.png`、`redesign-collection-1440.png`、`redesign-collection-query-1440.png`、`redesign-models-1440.png`；本轮 `tests/test_web.py` 40 passed（含 4 条可执行行为测试）。
+- 注释规范（2026-12-11 复核）：`web/templates/index.html` 内联脚本顶部有项目名、模块名、负责人 TODO、用途和对应实验；45 个顶层 JS 函数全部有“功能/参数与返回”中文说明；请求分发、图表空态、总览局部降级、模拟权重、分页边界、评估分流、导出范围、采集统计、聚类中心等关键分支补 `/* 关键逻辑：… */` 行内注释。`web/exporter.py`、`web/routes.py` 的模块/函数 docstring 与关键行注释此前已符合规范。新增 `test_frontend_js_functions_have_chinese_documentation` 作为回归守卫。
+- 界面改版（用户参考图要求）：保留全部页面 ID、JS 函数、接口和导出能力，按浅蓝灰底、白卡片、森林绿主操作、琥珀提醒重做 5 个页面的信息层级；标题、按钮和配色收敛，增加留白与右侧运行状态/导出栏，图表改为 12 列响应式布局；K 线保留国内红涨绿跌并注明与品牌色无关，风险页继续标注“情景分析·非实际损失”。改版截图见 `redesign-overview-1440.png`、`redesign-overview-full-1440.png`、`redesign-overview-1280.png`、`redesign-overview-1100.png`、`redesign-overview-390.png`、`redesign-risk-1440.png`、`redesign-risk-simulated-1440.png`、`redesign-documents-1440.png`、`redesign-collection-1440.png`、`redesign-collection-query-1440.png`、`redesign-models-1440.png`；本轮 `tests/test_web.py` 41 passed（含 4 条可执行行为测试与 1 条 JS 注释规范守卫）。
 
 ## 运行方式和接口样例
 
@@ -56,8 +57,8 @@ GET /api/export?dataset=stocks&format=csv&stock_codes=002460.SZ,002466.SZ,688005
 
 ## 测试记录（2026-12-10～11）
 
-- `python -m pytest tests/test_web.py -q`：**40 passed**（t6 阻断项修复后复跑 9.27s；t3 修复轮为 36 passed/8.40s；`qa_notes.md` 记录的验收基线为 27 passed/8.22s，随后 `c63f33b` 新增 1 条隐藏页 resize 守卫用例）。t1 新增 6 条覆盖：多代码企业过滤、六位简写+空项+去重、`stock_code` 与 `stock_codes` 并集、非法多代码 400、多选导出提示、D08/D09 结构化入口；t3 新增 8 条覆盖空 CSV 表头、分页边界、页数控件、聚类中心、导出范围文案、离线提示、`allSettled` 局部渲染；t6 新增 4 条**可执行行为测试**（Node 执行 `pageOffsetFor()` 分页偏移、stub DOM 执行页数校验确认输入 3 不被静默改为 1、Flask client 空 CSV 字节/表头、`/api/data/query` offset 连续边界），并覆盖 `resizeVisibleCharts()` 与 `offsetParent !== null` 守卫；原有用例覆盖 CSV 只声明一次 charset、UTF-8 BOM、Content-Disposition 文件名、`X-Result-Count`、六位代码归一化、企业代码过滤、合法空结果、五个数据集、非法代码/紧凑日期 400、页面逐图导出入口，以及图谱/桑基图 tooltip 的 `esc()` 转义入口。
-- `python -m pytest -q`：**87 passed, 4 warnings**（修复轮新增 12 条 D 回归/行为用例；`tests/test_web.py` 40 passed）。上一轮记录的 26 个 `tmp_path`/`PermissionError` setup 错误在本轮 `danger-full-access` 环境下未复现；`c63f33b` 修复后全量套件无失败（队长复跑 21.68s，本轮复跑 25.42s）。
+- `python -m pytest tests/test_web.py -q`：**41 passed**（补 JS 注释后复跑 9.04s；t6 阻断项修复后为 40 passed/9.27s；t3 修复轮为 36 passed/8.40s；`qa_notes.md` 记录的验收基线为 27 passed/8.22s，随后 `c63f33b` 新增 1 条隐藏页 resize 守卫用例）。新增 `test_frontend_js_functions_have_chinese_documentation`：遍历模板内 45 个顶层函数，缺 `// 功能：` 即失败，并检查模块注释与 `/* 关键逻辑：` 行内注释；其余 40 条覆盖多代码企业过滤、六位简写+空项+去重、`stock_code` 与 `stock_codes` 并集、非法多代码 400、多选导出提示、D08/D09 结构化入口、空 CSV 表头、分页边界、页数控件、聚类中心、导出范围文案、离线提示、`allSettled` 局部渲染、Node 执行 `pageOffsetFor()`、stub DOM 页数校验、空 CSV 字节/表头、`/api/data/query` offset 边界、`resizeVisibleCharts()` 与 `offsetParent !== null` 守卫等。
+- `python -m pytest -q`：**88 passed, 4 warnings**（补 JS 注释后复跑 24.57s；`tests/test_web.py` 41 passed）。上一轮记录的 26 个 `tmp_path`/`PermissionError` setup 错误在本轮 `danger-full-access` 环境下未复现；`c63f33b` 修复后全量套件无失败（队长复跑 21.68s，本轮复跑 25.42s）。
 - D07 多选导出冒烟：`/api/export?dataset=stocks&format=csv&stock_codes=002460.SZ,002466.SZ,688005.SH` 返回 HTTP 200；`docs/report/D/qa-export-3companies.csv` 共 **2,181 行数据 + 1 行表头**，`stock_code` 仅 3 个值且各 727 行（002460.SZ/002466.SZ/688005.SH），与页面“已选 3 家企业”提示一致。非法多代码返回 400。
 - 单企业导出冒烟（上一轮）：`GET /api/export?dataset=companies&format=csv&stock_code=300750.SZ` 返回 **HTTP 200**、`text/csv; charset=utf-8`、`finripple-companies.csv`、`X-Result-Count: 1`；`stock_code=badcode` 与 `start_date=20250101` 均返回 400。
 - D05 真实 PDF 冒烟（本轮 QA 在 `danger-full-access` 下复验）：对 `data/sample/pdf/e669d99607ed38fc6b48a7c99f381ddcc1f490c2991d0ce35c35ea1a469b84c0.pdf` 上传返回 **HTTP 200**，`pages=2`、`text_chars=1293`，正文首行含“证券代码：300750 证券简称：宁德时代 公告编号：2026-104”，页面渲染成功（qa-21）。此前受限沙箱的 `TemporaryDirectory` `PermissionError`/HTTP 500 本轮未复现。
@@ -74,7 +75,7 @@ GET /api/export?dataset=stocks&format=csv&stock_codes=002460.SZ,002466.SZ,688005
 ## 未完成项与联调事项
 
 - D05、D08、D09、D10、D11 已按 `qa_notes.md` 的真实浏览器/API 结果验证通过，且 `FinRipple_DEV_SPEC.md` 中 D05–D11 已全部勾选（D01–D04、D06、D07 原已勾选），规范与报告一致。
-- ECharts 页签切换空引用异常已由 `c63f33b` + 修复轮 `resizeVisibleCharts`/网格 `min-width:0` 修复并复验：历史 10 条 pageerror，复验 70 次切页/resize 为 0；对应回归用例已纳入 `tests/test_web.py`（40 passed）。
+- ECharts 页签切换空引用异常已由 `c63f33b` + 修复轮 `resizeVisibleCharts`/网格 `min-width:0` 修复并复验：历史 10 条 pageerror，复验 70 次切页/resize 为 0；对应回归用例已纳入 `tests/test_web.py`（41 passed）。
 - D10 指标仅证明流程可运行：分类 f1 0.153、ROC-AUC 0.518，baseline accuracy 0.905 高于模型 accuracy 0.643；回归 R² 0.150。报告正文引用这些数字时应注明“仅流程演示，不代表预测能力”。
 - 聚类中心向量各维对应的特征顺序依赖模型元数据/契约，页面不会自行命名或编造维度；统计 API 未提供的额外指标仍以空态展示。
 - 环境项：本机 MySQL 8.0.44（3306/PID 7432）与 LLM key 已实测通过；换机器后的 MySQL、外部站点、LLM key 仍需复验。当前 MySQL 库缺 `adjust_type=qfq` 行情，`/api/indicators`、`/api/statistics` 返回 502，查询 `stocks` 正常（7,270 条）。
