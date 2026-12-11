@@ -6,7 +6,7 @@
 
 ## 负责范围与实现内容
 
-- 按开发规范第 10 节，成员 D 负责 `web/` 页面、静态资源和模板、D 模块测试及 `docs/report/D/` 报告材料。本轮另按用户明确要求更新了 README 当前状态和规范中的 D 任务复选框；没有调整公共数据字段或 B/C 的业务代码。
+- 按开发规范第 10 节，成员 D 负责 `web/` 页面、静态资源和模板、D 模块测试及 `docs/report/D/` 报告材料。此前轮次按用户明确要求同步了 README 当前状态和规范中的 D 任务复选框；没有调整公共数据字段或 B/C 的业务代码。
 - 工作台通过现有接口展示企业筛选、行业筛选、行情、指标、统计、图谱、风险模拟、PDF 上传、事件分析、数据采集/分页查询及模型训练/预测/评估。
 - 十类图表的数据映射：K 线使用 OHLC；趋势使用指标接口；风险排名使用用户提交模拟的排名；产业环节环图按企业接口返回的 `stage_id` 计数；热力图使用统计接口 `correlation.labels/matrix`；雷达图使用画像 `metrics` 中的横截面 z 值；散点图使用返回的收益/波动；箱线图从返回的收益率分布计算五数概括；关系图使用图谱节点、边、来源与证据字段；桑基图使用模拟边的非负 `abs_contribution`，并在提示中显示贡献正负号。
 - 图谱、桑基图和散点图 tooltip 的文本/链接统一经 `esc()` 做 HTML 转义；总览排名/桑基图在未运行模拟时显示“先在风险传导页运行模拟”的前置提示，不伪造模拟结果。
@@ -17,6 +17,9 @@
 - 行情分页请求遵守接口 `limit <= 1000`；趋势图将日收益率百分比和前复权价格分置左右坐标轴，避免收益序列被价格尺度压扁。
 - 总览支持企业名称/代码搜索；查询开始时先清空旧图，错误或筛选无记录时保持空态；API 请求显示统一处理中状态，窗口变化时重设 ECharts 尺寸。
 - 数据导出区可选择企业、行情、财务、新闻或文献数据集，再下载 CSV/Excel/JSON；每张图卡右上角均可单独导出 PNG，工具栏“当前图 PNG”优先导出最后点击的图表，避免误导出第一张图。
+- D07 支持按总览多选企业导出：页面把 `companies.selectedOptions` 的全部代码以逗号分隔的 `stock_codes` 传给后端，后端新增 `_valid_stock_codes`（六位简写归一化、空项忽略、去重保序），`stock_codes` 与旧 `stock_code` 并存并取并集；数据导出区显示“已选 N 家企业，导出仅含所选企业”/“已选 0 家，导出全部企业”的随选提示。
+- D08 采集响应用 `statgrid` 展示 `fetched`/`inserted`/`duplicates`/`errors` 计数与错误列表，原始 JSON 放入 `details` 折叠，便于核对实际入库结果。
+- D09 事件响应拆为“事件 / 证据 / 核验状态”三块：展示事件类型、来源节点、方向、证据链接（仅允许 HTTP/HTTPS）、核验徽标与 `validation_notes`，原始 JSON 放入 `details` 折叠。
 - 图谱节点点击详情中的来源地址显示为仅允许 HTTP/HTTPS 的可点击链接，并以新标签页打开。
 - 分类混淆矩阵坐标轴从服务端矩阵维数生成；聚类图按 `series.cluster_id` 显示分组样本数，中心向量保留为服务端原始结果。
 - 新增契约路径 `GET /api/export?dataset=stocks&format=csv`，经当前 Repository 读取 companies、stocks、financials、news、documents，支持 `csv`、`xlsx`、`json` 及股票代码、日期、关键词筛选。`stock_code` 接受六位数字或带交易所后缀并归一化，日期严格为 `YYYY-MM-DD`（不再接受 `20250101` 这类紧凑格式），非法参数返回 400；合法空结果返回 200 并以 `X-Result-Count: 0` 区分。附件使用真实下载响应及对应 MIME 类型。
@@ -30,11 +33,19 @@ python app.py
 
 浏览器访问 `http://127.0.0.1:5000/`。静态 ECharts 使用仓库内 `web/static/vendor/echarts.min.js`。
 
+单企业导出：
+
 ```http
 GET /api/export?dataset=stocks&format=xlsx&stock_code=300750.SZ&start_date=2025-01-01&end_date=2025-12-31
 ```
 
-成功时响应为 Excel 附件，文件名形如 `finripple-stocks.xlsx`。可用 `format=csv` 或 `format=json`。缺少参数、数据集或格式不支持、日期不合法（包括 `20250101` 这类紧凑格式）、股票代码不合法、起止日期反向时返回 HTTP 400 和契约错误结构：
+多选企业导出（D07，QA 实际使用）：
+
+```http
+GET /api/export?dataset=stocks&format=csv&stock_codes=002460.SZ,002466.SZ,688005.SH
+```
+
+成功时响应为附件，文件名形如 `finripple-stocks.xlsx`。可用 `format=csv` 或 `format=json`。`stock_codes` 与 `stock_code` 可同时使用，后端取并集；空项被忽略，六位代码按契约归一化，重复代码去重。缺少参数、数据集或格式不支持、日期不合法（包括 `20250101` 这类紧凑格式）、股票代码不合法、起止日期反向时返回 HTTP 400 和契约错误结构：
 
 ```json
 {"code":400,"message":"format 必须为 csv、xlsx 或 json","data":null}
@@ -44,22 +55,34 @@ GET /api/export?dataset=stocks&format=xlsx&stock_code=300750.SZ&start_date=2025-
 
 ## 测试记录（2026-12-10～11）
 
-- `python -m pytest tests/test_web.py -q`：**21 passed, 1 warning**。新增覆盖 CSV 只声明一次 charset、UTF-8 BOM、Content-Disposition 文件名、`X-Result-Count`、六位代码归一化、企业代码过滤、合法空结果、五个数据集、非法代码/紧凑日期 400、页面逐图导出入口，以及图谱/桑基图 tooltip 的 `esc()` 转义入口。
-- 全量 `python -m pytest -q`：**42 passed, 26 errors**，错误全部发生在使用 `tmp_path` 的测试 setup 阶段，为 Windows 沙箱拒绝扫描 pytest 创建的临时目录（`PermissionError: [WinError 5]`，路径 `%TEMP%\...\pytest-of-...`），不是断言失败；本环境无法完成这些测试。新增 tooltip 用例前改用 `--basetemp=.pytest-tmp-d2` 后为 41 passed/26 errors，并在 pytest 会话结束时扫描 basetemp 触发同样的 `PermissionError`；未修改测试或 B/C 代码来掩盖该环境问题。
-- 本轮导出冒烟：`GET /api/export?dataset=companies&format=csv&stock_code=300750.SZ` 返回 **HTTP 200**、`text/csv; charset=utf-8`、`finripple-companies.csv`、`X-Result-Count: 1`，正文 147 字节；`stock_code=badcode` 与 `start_date=20250101` 均返回 400，错误信息分别为 `stock_code 无效：...` 与 `start_date 必须为 YYYY-MM-DD 日期`。
-- 契约样例已新增 `docs/contracts/export_example.json`，记录成功、空结果、两类 400 响应和计数头。
-- `node --check` 对从 `web/templates/index.html` 提取的内联脚本：**通过**。临时文件不写入仓库。
-- 本轮复核修正：图谱、桑基图、散点图 tooltip 均经 `esc()` 转义；总览在未运行模拟时追加“排名/桑基图需先在风险传导页运行模拟”的提示；`python -m pytest tests/test_web.py -q` 为 **21 passed, 1 warning**。
-- 本轮真实 PDF 冒烟：`pdfplumber 0.11.11` 已安装；测试客户端上传 `data/sample/pdf/e669d99607ed38fc6b48a7c99f381ddcc1f490c2991d0ce35c35ea1a469b84c0.pdf` 仍返回 500，堆栈为 `TemporaryDirectory` 下 `upload.pdf` 的 `PermissionError`，属当前 DSH 沙箱限制，不是业务断言；待普通 PowerShell 复验。
-- 页面数据导出与截图仍为上一轮浏览器检查结果：生成 `finripple-companies.csv` 和 `finripple-kline.png`（28,173 字节），PNG 已打开确认可读；本轮改动未重新跑 Chrome 逐图导出，PNG 实际点击需在浏览器中复验。
-- 上一轮 Chrome 158 headless 检查（改动前）覆盖：文件模式提示、风险模拟 5 条路径、代表企业行情/指标各 8 条、10 个图表画布、企业搜索“比亚迪”、非法日期空态、采集/查询分页、新闻 60 条、图谱节点详情与来源链接；本轮不再重复声称这些结果。
-- Git 核对：当前位于 `feature/frontend` 分支；此前 D 代码已提交为 `d1b3304 feat(web): per-chart PNG export and strict export validation`，本轮 tooltip 转义和报告更新尚未提交，待复核后按流程提交；工作区仍有 A/B/C 等未跟踪文件，未由 D 代提交。
+- `python -m pytest tests/test_web.py -q`：**28 passed**（t4 修复后复跑 8.08s；`qa_notes.md` 记录的验收基线为 27 passed/8.22s，随后 `c63f33b` 新增 1 条隐藏页 resize 守卫用例）。t1 新增 6 条覆盖：多代码企业过滤、六位简写+空项+去重、`stock_code` 与 `stock_codes` 并集、非法多代码 400、多选导出提示、D08/D09 结构化入口；t4 新增 1 条覆盖 `resizeVisibleCharts()` 与 `offsetParent !== null` 守卫；原有用例覆盖 CSV 只声明一次 charset、UTF-8 BOM、Content-Disposition 文件名、`X-Result-Count`、六位代码归一化、企业代码过滤、合法空结果、五个数据集、非法代码/紧凑日期 400、页面逐图导出入口，以及图谱/桑基图 tooltip 的 `esc()` 转义入口。
+- `python -m pytest -q`：**75 passed, 4 warnings**。上一轮记录的 26 个 `tmp_path`/`PermissionError` setup 错误在本轮 `danger-full-access` 环境下未复现；`c63f33b` 修复后全量套件无失败（队长复跑 21.68s，本轮复跑 24.50s）。
+- D07 多选导出冒烟：`/api/export?dataset=stocks&format=csv&stock_codes=002460.SZ,002466.SZ,688005.SH` 返回 HTTP 200；`docs/report/D/qa-export-3companies.csv` 共 **2,181 行数据 + 1 行表头**，`stock_code` 仅 3 个值且各 727 行（002460.SZ/002466.SZ/688005.SH），与页面“已选 3 家企业”提示一致。非法多代码返回 400。
+- 单企业导出冒烟（上一轮）：`GET /api/export?dataset=companies&format=csv&stock_code=300750.SZ` 返回 **HTTP 200**、`text/csv; charset=utf-8`、`finripple-companies.csv`、`X-Result-Count: 1`；`stock_code=badcode` 与 `start_date=20250101` 均返回 400。
+- D05 真实 PDF 冒烟（本轮 QA 在 `danger-full-access` 下复验）：对 `data/sample/pdf/e669d99607ed38fc6b48a7c99f381ddcc1f490c2991d0ce35c35ea1a469b84c0.pdf` 上传返回 **HTTP 200**，`pages=2`、`text_chars=1293`，正文首行含“证券代码：300750 证券简称：宁德时代 公告编号：2026-104”，页面渲染成功（qa-21）。此前受限沙箱的 `TemporaryDirectory` `PermissionError`/HTTP 500 本轮未复现。
+- D08 采集冒烟：新闻源首次 `{"fetched":2,"inserted":2,"duplicates":0,"errors":[]}`，重复采集 `{"fetched":0,"inserted":0,"duplicates":2,"errors":[]}`；公告源首次 `fetched=5, inserted=5, duplicates=5, errors=[]`。页面公告采集 statgrid 显示 **5/5/10/0**，错误块显示“本次采集未报告错误”（qa-20）。MySQL 模式另起 `5101`，`/api/health` 返回 `data_mode=mysql`，查询 `stocks` 总数 7,270（qa-28、qa-29）。
+- D09 事件冒烟：规则模式返回 `analysis_mode=rule_based`、`model_version=rule_v1.0`、`event_type=cost_decrease`、`source_node=stage:battery`、`direction=-1`、核验“已核验”，并给出 `validation_notes`（qa-22）；LLM 模式返回 `analysis_mode=llm_api`、`model_version=deepseek-chat`、同类事件字段与证据原文“宁德时代主动降低电芯价格，让出一部分利润”（qa-23）。`/api/health` 在 `5100`/`5101` 均返回 `llm_configured: true`。
+- D10 模型流程：分类/回归/聚类训练与评估、分类预测均返回 200。分类 accuracy 0.643277、f1 0.153539、roc_auc 0.518185（baseline accuracy 0.905462）；回归 mae 0.009919、rmse 0.013679、r2 0.150396；聚类 silhouette 0.393903、k=2；预测 `002460.SZ` @ `2025-12-31` 返回 label 0、probability 0.464084、`model_version=classification-1.0.0`（qa-24～qa-27）。
+- D11 浏览器全流程：总览 3 家企业（行情/指标各 727 条、10 张图）→ 图谱与情景（排名 3、路径 5、桑基图）→ 回总览补全排名/桑基图并导出 2,181 行 CSV → 文献上传/事件规则+LLM → 采集与查询 → 模型训练/评估/预测 → MySQL 模式查询，全部走通。共生成 `qa-00`～`qa-29` **30 张截图**、`qa-browser-log.json` 和 `qa-export-3companies.csv`，满足 D11 的截图数量要求（详见 `docs/report/D/qa_notes.md`）。
+- `node --check` 对从 `web/templates/index.html` 提取的内联脚本：**通过**。`py_compile`：**通过**。临时文件不写入仓库。
+- 浏览器控制台异常（原为非阻断问题，现已修复并复验）：`c63f33b` 在 `web/templates/index.html` 新增 `resizeVisibleCharts()`，只对 `offsetParent !== null` 的图表执行 `resize()`，window resize 与页签切换均接入该守卫；`tests/test_web.py` 增加对应静态回归。修复前 `qa-browser-log.json` 记录 10 条 `TypeError: Cannot read properties of null (reading '0')` pageerror，原文、stack、复现命令与触发源码位置见 `docs/report/D/qa_notes.md` 第 8.1 节；修复后 QA 原 Playwright repro 的切页、全页签切换与窗口 resize pageerror 均为 **0**。
+- favicon 404（无影响）：服务端日志 `GET /favicon.ico HTTP/1.1 404`，页面无 favicon，不影响功能。
+- Git 核对：当前位于 `feature/frontend` 分支；D 代码/契约提交依次为 `d1b3304 feat(web): per-chart PNG export and strict export validation`、`343c1d2 fix(web): escape chart tooltips and sync D report`、`6216aa8 feat(web): support multi-company export and structured D08/D09 results`、`5a6a110 docs(contracts): document multi-company export query`、`c63f33b fix(web): resize only visible charts`。`6216aa8` 是 D10/D11 浏览器验收的代码基线；`5a6a110` 只更新导出契约示例；`c63f33b` 为 ECharts 隐藏页 resize 修复。工作区其余大量文件（含 `docs/report/D/qa-*` 截图）仍为未跟踪状态，需统一 `git add`/提交。
+- 页面数据导出与截图：上一轮生成的 `finripple-companies.csv` 和 `finripple-kline.png` 仍可打开；本轮 30 张 QA 截图均为真实浏览器截图，未用夹具冒充。
 
 ## 未完成项与联调事项
 
-- 当前统计 API 不提供财务绝对值以外的额外指标，页面画像按已有 `metrics` z 值绘制；样本不足时由统计返回字段和空图提示体现，不补造数据。
-- 聚类评估按当前上游载荷的 `series.cluster_id` 绘制测试样本分组数，并在结果文本中展示 `metrics.centers`。中心向量各维对应的特征顺序依赖模型元数据/契约，页面不会自行命名或编造维度。
-- 成员 D 任务状态：D01–D04、D06、D07 已根据本轮代码和浏览器/文件验证在 `FinRipple_DEV_SPEC.md` 勾选；`pdfplumber 0.11.11` 已安装，但沙箱内真实 PDF 上传仍被临时目录权限阻断（HTTP 500，`data_service/routes.py:121-123` 的 `TemporaryDirectory` 写入/清理失败），D05 待普通 PowerShell 复验后再勾选；D08 仅完成本地查询浏览器验证，实际采集和 MySQL 闭环未验，未勾选；D09 事件抽取、D10 页面模型流程及 D11 全链路验收未完成，未勾选。
-- 已验证可打开的截图/导出 PNG：`docs/report/D/risk-paths.png`、`docs/report/D/overview-multi-company.png`、`docs/report/D/finripple-kline.png`、`docs/report/D/finripple-pie.png`，共 4 个；仍少于 D11 的 V1≥8、V2≥10 要求。数据导出文件为 `docs/report/D/finripple-companies.csv`。
-- 尚未完成 MySQL 环境下采集/查询、联网爬取写入、事件抽取和模型训练页面的完整浏览器流程；本轮没有修改 B/C 的代码，也没有用夹具冒充这些联调结果。
-- 成员姓名和学号未在仓库中查到可信记录，故按规范保留 TODO；需成员 D 本人补充，不能代为编造。
+- D05、D08、D09、D10、D11 已按 `qa_notes.md` 的真实浏览器/API 结果验证通过，且 `FinRipple_DEV_SPEC.md` 中 D05–D11 已全部勾选（D01–D04、D06、D07 原已勾选），规范与报告一致。
+- ECharts 页签切换空引用异常已由 `c63f33b` 修复并复验：原 10 条 pageerror，修复后切页、全页签切换与窗口 resize 均为 0；对应回归用例已纳入 `tests/test_web.py`（28 passed）。
+- D10 指标仅证明流程可运行：分类 f1 0.153、ROC-AUC 0.518，baseline accuracy 0.905 高于模型 accuracy 0.643；回归 R² 0.150。报告正文引用这些数字时应注明“仅流程演示，不代表预测能力”。
+- 聚类中心向量各维对应的特征顺序依赖模型元数据/契约，页面不会自行命名或编造维度；统计 API 未提供的额外指标仍以空态展示。
+- 仍未由本报告验证的环境项：换机器后的 MySQL 可用性、外部站点可达性、LLM key 有效性；本机本轮已实测通过，但不作为其他环境的保证。
+
+### 仍需用户/队长处理的事项
+
+1. **5000 端口残留旧服务**：本机 `5000` 仍有 2026-12-10 启动的旧 `app.py`（QA 记录 PID 12312），其 `/api/health` 返回 `llm_configured: false`。打开 `http://127.0.0.1:5000` 会看到旧版本/旧配置；确认不需要后执行 `taskkill /PID 12312 /F`，日常验收统一用 `5100`（文件模式）或 `5101`（MySQL 模式）。检查命令：`netstat -ano | findstr :5000`。
+2. **MySQL 依赖**：`DATA_MODE=mysql` 需要本机 3306 的 MySQL 服务保持运行（QA 时 PID 7432）；默认文件模式不依赖 MySQL，换机器演示 MySQL 前需先启动数据库并配置 `.env`/DB 连接。
+3. **LLM key**：当前 `.env` 中 DeepSeek key 有效（长度 35、`sk-` 前缀），D09 已真实调用成功；若 key 被轮换/删除，LLM 模式会失败。`.env` 已被 `.gitignore` 忽略，不要提交到仓库。
+4. **D05 上传目录权限**：本机本轮上传/解析/入库成功；若在受限沙箱或其他机器出现 `PermissionError`，需保证 Flask 临时上传目录可写。
+5. **Git 提交/打包**：当前仓库只有 10 个文件被跟踪，`docs/report/D/qa-00`～`qa-29` 共 30 张截图、`qa-browser-log.json`、`qa-export-3companies.csv`、`qa_notes.md` 及其他项目文件均为未跟踪状态。提交/打包前需要队长或用户统一 `git add`，并确认不把 `.env` 等敏感文件加入版本库。
+6. **成员姓名/学号**：仓库中未查到可信记录，报告与交付物保留 TODO，需成员 D 本人填写，不能代为编造。
