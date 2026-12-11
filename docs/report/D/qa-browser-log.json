@@ -1,153 +1,500 @@
 {
-  "base": "http://127.0.0.1:5100",
-  "startedAt": "2026-12-11T08:32:30.141Z",
-  "steps": [
+  "title": "FinRipple 历史轮 QA 证据索引（30 张截图 + 导出 CSV + 修复轮复验引用）",
+  "generatedAt": "2026-12-11T21:59:05+08:00",
+  "reconstructionNote": "原 qa-browser-log.json 的 steps.bytes/finishedAt 与磁盘文件不一致（qa-00 记为 6816B 实为 50777B；finishedAt 08:32:56Z 早于 qa-00/19/20/27 的 mtime；steps 29 条缺 qa-28/29），本轮按磁盘事实重建为证据索引：30 张历史截图记录真实 bytes/mtime/sha256/尺寸，未删除也未用夹具替换原文件。t6 修复轮进一步把 after-fix 复验扩展到 5 页签 390 宽度（含 collection 实际查询、models 真实聚类表），并修复本文件中文本字段的乱码；修复轮最新数字以 afterFixRun 引用与 qa-browser-log-after-fix.json 为准。",
+  "historicalRun": {
+    "base": "http://127.0.0.1:5100",
+    "recordedStartedAt": "2026-12-11T08:32:30.141Z",
+    "recordedFinishedAt": "2026-12-11T08:32:56.998Z",
+    "recordedStepCount": 29,
+    "pageErrors": 10,
+    "pageErrorText": "TypeError: Cannot read properties of null (reading '0') @ echarts.min.js",
+    "status": "历史修复前记录：ECharts resize 触发 10 条 pageerror；修复轮 after-fix 复验为 0（见 afterFixRun）",
+    "caveat": "历史截图的 DOM 文本/控制台片段来自旧日志，和磁盘文件不一致；以 artifacts 记录的磁盘事实为准，历史轮未重放截图。"
+  },
+  "artifacts": [
     {
-      "step": "qa-00-offline-mode-notice.png",
-      "bytes": 6816
+      "file": "qa-00-offline-mode-notice.png",
+      "bytes": 50777,
+      "mtime": "2026-12-11T16:37:11+08:00",
+      "sha256": "a13779295cbe61310e49b1d563dc1859820b7c3c359c809f0cf0cf4939570798",
+      "width": 1600,
+      "height": 380,
+      "blank": false,
+      "dataMode": "file",
+      "phase": "离线提示",
+      "regeneratedThisRun": false,
+      "note": "历史轮截图（file/MySQL 模式见 dataMode），本轮未重放；修复轮复验证据见 qa-browser-log-after-fix.json。"
     },
     {
-      "step": "qa-01-overview-multi-company.png",
-      "bytes": 219736
+      "file": "qa-01-overview-multi-company.png",
+      "bytes": 219736,
+      "mtime": "2026-12-11T16:32:36+08:00",
+      "sha256": "7102752eeb9658cd3cee960c0a3fa70c28ff766c0c798f967eab0c7c421acce0",
+      "width": 1600,
+      "height": 2162,
+      "blank": false,
+      "dataMode": "file",
+      "phase": "总览/图表/导出",
+      "regeneratedThisRun": false,
+      "note": "历史轮截图（file/MySQL 模式见 dataMode），本轮未重放；修复轮复验证据见 qa-browser-log-after-fix.json。"
     },
     {
-      "step": "qa-02-export-selection.png",
-      "bytes": 6637
+      "file": "qa-02-export-selection.png",
+      "bytes": 6637,
+      "mtime": "2026-12-11T16:32:36+08:00",
+      "sha256": "d7726bd562f660616b457fe0d9df3ceb74237999332914939b88ffb7bcd87923",
+      "width": 1320,
+      "height": 44,
+      "blank": false,
+      "dataMode": "file",
+      "phase": "导出",
+      "regeneratedThisRun": false,
+      "note": "历史轮截图（file/MySQL 模式见 dataMode），本轮未重放；修复轮复验证据见 qa-browser-log-after-fix.json。"
     },
     {
-      "step": "qa-03-chart-kline.png",
-      "bytes": 13807
+      "file": "qa-03-chart-kline.png",
+      "bytes": 13807,
+      "mtime": "2026-12-11T16:32:36+08:00",
+      "sha256": "8766384291f40c0d5c64b158a1e02d4e32a6360d0dbf462b8f22b156f0d3c555",
+      "width": 431,
+      "height": 467,
+      "blank": false,
+      "dataMode": "file",
+      "phase": "历史轮",
+      "regeneratedThisRun": false,
+      "note": "历史轮截图（file/MySQL 模式见 dataMode），本轮未重放；修复轮复验证据见 qa-browser-log-after-fix.json。"
     },
     {
-      "step": "qa-04-chart-trend.png",
-      "bytes": 25681
+      "file": "qa-04-chart-trend.png",
+      "bytes": 25681,
+      "mtime": "2026-12-11T16:32:36+08:00",
+      "sha256": "4a24d5cf92bc448d070c347f675c9542fee5638fb208b1268096741d249a545d",
+      "width": 432,
+      "height": 467,
+      "blank": false,
+      "dataMode": "file",
+      "phase": "历史轮",
+      "regeneratedThisRun": false,
+      "note": "历史轮截图（file/MySQL 模式见 dataMode），本轮未重放；修复轮复验证据见 qa-browser-log-after-fix.json。"
     },
     {
-      "step": "qa-05-chart-pie.png",
-      "bytes": 11179
+      "file": "qa-05-chart-pie.png",
+      "bytes": 11179,
+      "mtime": "2026-12-11T16:32:36+08:00",
+      "sha256": "36979a6fe194a8649294e74b5b60ee29dc394fbe6d8070a73a555a6f7c81c432",
+      "width": 431,
+      "height": 367,
+      "blank": false,
+      "dataMode": "file",
+      "phase": "历史轮",
+      "regeneratedThisRun": false,
+      "note": "历史轮截图（file/MySQL 模式见 dataMode），本轮未重放；修复轮复验证据见 qa-browser-log-after-fix.json。"
     },
     {
-      "step": "qa-06-chart-heatmap.png",
-      "bytes": 12343
+      "file": "qa-06-chart-heatmap.png",
+      "bytes": 12343,
+      "mtime": "2026-12-11T16:32:36+08:00",
+      "sha256": "1e72957682e6fecca275fa2354d124d70047ba15123ec3763d493221d65c2aab",
+      "width": 432,
+      "height": 367,
+      "blank": false,
+      "dataMode": "file",
+      "phase": "历史轮",
+      "regeneratedThisRun": false,
+      "note": "历史轮截图（file/MySQL 模式见 dataMode），本轮未重放；修复轮复验证据见 qa-browser-log-after-fix.json。"
     },
     {
-      "step": "qa-07-chart-radar.png",
-      "bytes": 17677
+      "file": "qa-07-chart-radar.png",
+      "bytes": 17677,
+      "mtime": "2026-12-11T16:32:36+08:00",
+      "sha256": "edb121da76d6043c9677ec8521fafd12c151aa140ab39ecdc9c2a7f2e41e8a7a",
+      "width": 431,
+      "height": 367,
+      "blank": false,
+      "dataMode": "file",
+      "phase": "历史轮",
+      "regeneratedThisRun": false,
+      "note": "历史轮截图（file/MySQL 模式见 dataMode），本轮未重放；修复轮复验证据见 qa-browser-log-after-fix.json。"
     },
     {
-      "step": "qa-08-chart-scatter.png",
-      "bytes": 12736
+      "file": "qa-08-chart-scatter.png",
+      "bytes": 12736,
+      "mtime": "2026-12-11T16:32:36+08:00",
+      "sha256": "caf679b2c20d8150350fdf8557e933c993e8e279cb13747d4369b2e8f60919c9",
+      "width": 431,
+      "height": 367,
+      "blank": false,
+      "dataMode": "file",
+      "phase": "历史轮",
+      "regeneratedThisRun": false,
+      "note": "历史轮截图（file/MySQL 模式见 dataMode），本轮未重放；修复轮复验证据见 qa-browser-log-after-fix.json。"
     },
     {
-      "step": "qa-09-chart-box.png",
-      "bytes": 11059
+      "file": "qa-09-chart-box.png",
+      "bytes": 11059,
+      "mtime": "2026-12-11T16:32:36+08:00",
+      "sha256": "b15dc2ce46ad7f59e49b3372bcd3f9e222e367d720f8f1d1198419a63f943682",
+      "width": 432,
+      "height": 367,
+      "blank": false,
+      "dataMode": "file",
+      "phase": "历史轮",
+      "regeneratedThisRun": false,
+      "note": "历史轮截图（file/MySQL 模式见 dataMode），本轮未重放；修复轮复验证据见 qa-browser-log-after-fix.json。"
     },
     {
-      "step": "qa-10-chart-relation.png",
-      "bytes": 22494
+      "file": "qa-10-chart-relation.png",
+      "bytes": 22494,
+      "mtime": "2026-12-11T16:32:36+08:00",
+      "sha256": "9a2767c4e5722633b56d00f67bbacf3a203b27a45cc68fc1449eac196ef51285",
+      "width": 431,
+      "height": 367,
+      "blank": false,
+      "dataMode": "file",
+      "phase": "历史轮",
+      "regeneratedThisRun": false,
+      "note": "历史轮截图（file/MySQL 模式见 dataMode），本轮未重放；修复轮复验证据见 qa-browser-log-after-fix.json。"
     },
     {
-      "step": "download-csv",
-      "suggested": "finripple-stocks.csv",
-      "bytes": 458668
+      "file": "qa-11-export-done.png",
+      "bytes": 2628,
+      "mtime": "2026-12-11T16:32:37+08:00",
+      "sha256": "b726a4bf1dae6ff1242ce4ba5ffc2849df2e96f8468814a6e10e297d5653aaba",
+      "width": 1320,
+      "height": 23,
+      "blank": false,
+      "dataMode": "file",
+      "phase": "导出",
+      "regeneratedThisRun": false,
+      "note": "历史轮截图（file/MySQL 模式见 dataMode），本轮未重放；修复轮复验证据见 qa-browser-log-after-fix.json。"
     },
     {
-      "step": "qa-11-export-done.png",
-      "bytes": 2628
+      "file": "qa-12-risk-graph.png",
+      "bytes": 27067,
+      "mtime": "2026-12-11T16:32:39+08:00",
+      "sha256": "1f14033096718d79fff13ee6c2ed228811fde926910aa8f802f9007b72e61b84",
+      "width": 653,
+      "height": 865,
+      "blank": false,
+      "dataMode": "file",
+      "phase": "风险/图谱/情景",
+      "regeneratedThisRun": false,
+      "note": "历史轮截图（file/MySQL 模式见 dataMode），本轮未重放；修复轮复验证据见 qa-browser-log-after-fix.json。"
     },
     {
-      "step": "qa-12-risk-graph.png",
-      "bytes": 27067
+      "file": "qa-13-risk-simulation.png",
+      "bytes": 91404,
+      "mtime": "2026-12-11T16:32:41+08:00",
+      "sha256": "fe318448724e8904b5b54d10c90e49d088169725f9559ea44687f8fae240cd7a",
+      "width": 1320,
+      "height": 1129,
+      "blank": false,
+      "dataMode": "file",
+      "phase": "风险/图谱/情景",
+      "regeneratedThisRun": false,
+      "note": "历史轮截图（file/MySQL 模式见 dataMode），本轮未重放；修复轮复验证据见 qa-browser-log-after-fix.json。"
     },
     {
-      "step": "qa-13-risk-simulation.png",
-      "bytes": 91404
+      "file": "qa-14-risk-paths.png",
+      "bytes": 62130,
+      "mtime": "2026-12-11T16:32:41+08:00",
+      "sha256": "b59c6c02fe8b0d82ffb5b5c80623201d9877908f682292d8b3892dcb7b937543",
+      "width": 653,
+      "height": 1129,
+      "blank": false,
+      "dataMode": "file",
+      "phase": "风险/图谱/情景",
+      "regeneratedThisRun": false,
+      "note": "历史轮截图（file/MySQL 模式见 dataMode），本轮未重放；修复轮复验证据见 qa-browser-log-after-fix.json。"
     },
     {
-      "step": "qa-14-risk-paths.png",
-      "bytes": 62130
+      "file": "qa-15-risk-sankey.png",
+      "bytes": 8630,
+      "mtime": "2026-12-11T16:32:41+08:00",
+      "sha256": "7f8a562d65076959cab23e21cffc50fa4c444153a8ebec77137c2ad591159618",
+      "width": 621,
+      "height": 301,
+      "blank": false,
+      "dataMode": "file",
+      "phase": "风险/图谱/情景",
+      "regeneratedThisRun": false,
+      "note": "历史轮截图（file/MySQL 模式见 dataMode），本轮未重放；修复轮复验证据见 qa-browser-log-after-fix.json。"
     },
     {
-      "step": "qa-15-risk-sankey.png",
-      "bytes": 8630
+      "file": "qa-16-overview-with-simulation.png",
+      "bytes": 221192,
+      "mtime": "2026-12-11T16:32:44+08:00",
+      "sha256": "76d0a8cf783b5d6a7ab12480ac398ced6cec14277f68b2dd4b95e6ec23d0682e",
+      "width": 1600,
+      "height": 1962,
+      "blank": false,
+      "dataMode": "file",
+      "phase": "总览/图表/导出",
+      "regeneratedThisRun": false,
+      "note": "历史轮截图（file/MySQL 模式见 dataMode），本轮未重放；修复轮复验证据见 qa-browser-log-after-fix.json。"
     },
     {
-      "step": "qa-16-overview-with-simulation.png",
-      "bytes": 221192
+      "file": "qa-17-chart-rank.png",
+      "bytes": 11162,
+      "mtime": "2026-12-11T16:32:44+08:00",
+      "sha256": "25fe7cd816a613d7169ff8926d391e236dba3734eecb04a387f45a9c2dc8e0b6",
+      "width": 431,
+      "height": 367,
+      "blank": false,
+      "dataMode": "file",
+      "phase": "历史轮",
+      "regeneratedThisRun": false,
+      "note": "历史轮截图（file/MySQL 模式见 dataMode），本轮未重放；修复轮复验证据见 qa-browser-log-after-fix.json。"
     },
     {
-      "step": "qa-17-chart-rank.png",
-      "bytes": 11162
+      "file": "qa-18-chart-sankey.png",
+      "bytes": 12951,
+      "mtime": "2026-12-11T16:32:44+08:00",
+      "sha256": "55925b81ea43b64886fe7988a1be2c0bf7f81cbe5ee531ec9b6b645942e7b70c",
+      "width": 431,
+      "height": 367,
+      "blank": false,
+      "dataMode": "file",
+      "phase": "历史轮",
+      "regeneratedThisRun": false,
+      "note": "历史轮截图（file/MySQL 模式见 dataMode），本轮未重放；修复轮复验证据见 qa-browser-log-after-fix.json。"
     },
     {
-      "step": "qa-18-chart-sankey.png",
-      "bytes": 12951
+      "file": "qa-19-collection-query.png",
+      "bytes": 115429,
+      "mtime": "2026-12-11T16:36:29+08:00",
+      "sha256": "11604fba0edf1f3c379f9774d3ed8e88a917bc11de36d7e25217392d7c6ccd45",
+      "width": 1600,
+      "height": 1000,
+      "blank": false,
+      "dataMode": "file",
+      "phase": "采集/查询",
+      "regeneratedThisRun": false,
+      "note": "历史轮截图（file/MySQL 模式见 dataMode），本轮未重放；修复轮复验证据见 qa-browser-log-after-fix.json。"
     },
     {
-      "step": "qa-19-collection-query.png",
-      "bytes": 404558
+      "file": "qa-20-collection-crawl.png",
+      "bytes": 19773,
+      "mtime": "2026-12-11T16:36:28+08:00",
+      "sha256": "9cb6ccafd12aa3061c3fe854e756c68baa25628868d413a992fa1cc38c5590ed",
+      "width": 653,
+      "height": 286,
+      "blank": false,
+      "dataMode": "file",
+      "phase": "采集/查询",
+      "regeneratedThisRun": false,
+      "note": "历史轮截图（file/MySQL 模式见 dataMode），本轮未重放；修复轮复验证据见 qa-browser-log-after-fix.json。"
     },
     {
-      "step": "qa-20-collection-crawl.png",
-      "bytes": 38374
+      "file": "qa-21-documents-pdf.png",
+      "bytes": 90215,
+      "mtime": "2026-12-11T16:32:48+08:00",
+      "sha256": "e9e64b87b58d1b0e1aa2eb13b2367488475d471178ea613e9571a47cdc43676f",
+      "width": 653,
+      "height": 601,
+      "blank": false,
+      "dataMode": "file",
+      "phase": "文献/事件",
+      "regeneratedThisRun": false,
+      "note": "历史轮截图（file/MySQL 模式见 dataMode），本轮未重放；修复轮复验证据见 qa-browser-log-after-fix.json。"
     },
     {
-      "step": "qa-21-documents-pdf.png",
-      "bytes": 90215
+      "file": "qa-22-documents-event-rule.png",
+      "bytes": 41748,
+      "mtime": "2026-12-11T16:32:49+08:00",
+      "sha256": "d1d5aa85fb8e828ab08dcbc43a6ed6ea795223bd7bc3f60c2ad2dd281239be28",
+      "width": 653,
+      "height": 693,
+      "blank": false,
+      "dataMode": "file",
+      "phase": "文献/事件",
+      "regeneratedThisRun": false,
+      "note": "历史轮截图（file/MySQL 模式见 dataMode），本轮未重放；修复轮复验证据见 qa-browser-log-after-fix.json。"
     },
     {
-      "step": "qa-22-documents-event-rule.png",
-      "bytes": 41748
+      "file": "qa-23-documents-event-llm.png",
+      "bytes": 37932,
+      "mtime": "2026-12-11T16:32:50+08:00",
+      "sha256": "8029f1f996d9c2fda76edb46aeff11421bcfe1b55588f511ce4ba48411d5fa6b",
+      "width": 653,
+      "height": 686,
+      "blank": false,
+      "dataMode": "file",
+      "phase": "文献/事件",
+      "regeneratedThisRun": false,
+      "note": "历史轮截图（file/MySQL 模式见 dataMode），本轮未重放；修复轮复验证据见 qa-browser-log-after-fix.json。"
     },
     {
-      "step": "qa-23-documents-event-llm.png",
-      "bytes": 37932
+      "file": "qa-24-model-classification.png",
+      "bytes": 53658,
+      "mtime": "2026-12-11T16:32:53+08:00",
+      "sha256": "e85783dded3a73262ac998bc12fe7219992e3971caaf38084c49ec2104c26b3e",
+      "width": 1320,
+      "height": 957,
+      "blank": false,
+      "dataMode": "file",
+      "phase": "模型",
+      "regeneratedThisRun": false,
+      "note": "历史轮截图（file/MySQL 模式见 dataMode），本轮未重放；修复轮复验证据见 qa-browser-log-after-fix.json。"
     },
     {
-      "step": "qa-24-model-classification.png",
-      "bytes": 53658
+      "file": "qa-25-model-regression.png",
+      "bytes": 83551,
+      "mtime": "2026-12-11T16:32:54+08:00",
+      "sha256": "e91743ee01a21ef49d71f39b41b01dd56b233f879ab9a946efdeb3c181a8d9dc",
+      "width": 1320,
+      "height": 957,
+      "blank": false,
+      "dataMode": "file",
+      "phase": "模型",
+      "regeneratedThisRun": false,
+      "note": "历史轮截图（file/MySQL 模式见 dataMode），本轮未重放；修复轮复验证据见 qa-browser-log-after-fix.json。"
     },
     {
-      "step": "qa-25-model-regression.png",
-      "bytes": 83551
+      "file": "qa-26-model-clustering.png",
+      "bytes": 53597,
+      "mtime": "2026-12-11T16:32:56+08:00",
+      "sha256": "9e51d802a2c1f2f658db57b75f1fd10c56c85d2eb4cc3213204c7c3ab354ec4b",
+      "width": 1320,
+      "height": 957,
+      "blank": false,
+      "dataMode": "file",
+      "phase": "模型",
+      "regeneratedThisRun": false,
+      "note": "历史轮截图（file/MySQL 模式见 dataMode），本轮未重放；修复轮复验证据见 qa-browser-log-after-fix.json。"
     },
     {
-      "step": "qa-26-model-clustering.png",
-      "bytes": 53597
+      "file": "qa-27-model-predict.png",
+      "bytes": 45221,
+      "mtime": "2026-12-11T16:38:41+08:00",
+      "sha256": "0636308796bf475b92745758e034c0e01769d6945e3dc3043ba0d86292e08b0a",
+      "width": 1320,
+      "height": 735,
+      "blank": false,
+      "dataMode": "file",
+      "phase": "模型",
+      "regeneratedThisRun": false,
+      "note": "历史轮截图（file/MySQL 模式见 dataMode），本轮未重放；修复轮复验证据见 qa-browser-log-after-fix.json。"
     },
     {
-      "step": "qa-27-model-predict.png",
-      "bytes": 45981
+      "file": "qa-28-mysql-mode.png",
+      "bytes": 48690,
+      "mtime": "2026-12-11T16:37:14+08:00",
+      "sha256": "47f88afacb31e7f0febf008e41519dd64823d9ad481287091349b510065a73e3",
+      "width": 1600,
+      "height": 380,
+      "blank": false,
+      "dataMode": "mysql",
+      "phase": "历史轮",
+      "regeneratedThisRun": false,
+      "note": "历史轮截图（file/MySQL 模式见 dataMode），本轮未重放；修复轮复验证据见 qa-browser-log-after-fix.json。"
+    },
+    {
+      "file": "qa-29-mysql-query.png",
+      "bytes": 93091,
+      "mtime": "2026-12-11T16:37:15+08:00",
+      "sha256": "e293685dae4f7a12f7e7d24566314cef5465856b97d85515d9af9a16bb402618",
+      "width": 1600,
+      "height": 1000,
+      "blank": false,
+      "dataMode": "mysql",
+      "phase": "采集/查询",
+      "regeneratedThisRun": false,
+      "note": "历史轮截图（file/MySQL 模式见 dataMode），本轮未重放；修复轮复验证据见 qa-browser-log-after-fix.json。"
     }
   ],
-  "texts": {
-    "exportSelectionAfterSelect": "已选 3 家企业，导出仅含所选企业",
-    "overviewMsg": "筛选企业 3 家；行情/指标代表企业：赣锋锂业（002460.SZ）；行情 727 条；指标 727 条；收益口径 qfq",
-    "riskMsg": "本结果为基于假设传导系数的情景敞口指数，用于分析潜在传导路径与相对影响排序，不代表实际成本变动幅度、真实股票收益率或违约概率。；排名 3 项",
-    "eventMsg": "已展示事件、原文证据和核验状态",
-    "pdfMsg": "解析完成：e669d99607ed38fc6b48a7c99f381ddcc1f490c2991d0ce35c35ea1a469b84c0，2 页",
-    "crawlMsg": "采集完成：抓取 0 条，入库 0 条，去重 0 条，错误 0 条",
-    "queryMsg": "记录 1–100 / 总数 7270",
-    "modelMsg": "预测接口已返回结果",
-    "modeNotice": "当前为文件模式：本地快照和离线分析可用；MySQL 查询未启用。采集依赖网络和外部数据源，实际可用性以接口返回为准。",
-    "exportSelection": "已选 3 家企业，导出仅含所选企业"
+  "downloads": [
+    {
+      "file": "qa-export-3companies.csv",
+      "bytes": 458668,
+      "mtime": "2026-12-11T16:32:37+08:00",
+      "sha256": "ce52b440c6c25801232785da7c23354e8cd32b01e919830a6f40e3222bac280c",
+      "headerColumns": 13,
+      "stockCodeColumn": "stock_code",
+      "dataRows": 2181,
+      "distinctStockCodes": [
+        "002460.SZ",
+        "002466.SZ",
+        "688005.SH"
+      ],
+      "rowsPerCode": {
+        "002460.SZ": 727,
+        "002466.SZ": 727,
+        "688005.SH": 727
+      },
+      "note": "页面“导出 CSV”真实下载文件：3 家企业，实际日期范围 2023-01-03～2025-12-31（不是 2025 全年区间）",
+      "dateRange": {
+        "first": "2023-01-03",
+        "last": "2025-12-31"
+      }
+    }
+  ],
+  "afterFixRun": {
+    "logFile": "qa-browser-log-after-fix.json",
+    "generatedAt": "2026-12-11T15:15:43.148Z",
+    "baseUrl": "http://127.0.0.1:5110",
+    "dataMode": "file",
+    "checks": {
+      "checks": 10,
+      "passed": 10,
+      "pageErrors": 0,
+      "consoleErrors": 0,
+      "failedRequests": 0,
+      "screenshots": 9
+    },
+    "screenshots": [
+      "after-fix-overview-1440.png",
+      "after-fix-collection-pagination.png",
+      "after-fix-collection-crawl-limit.png",
+      "after-fix-model-clustering-centers.png",
+      "after-fix-390-overview.png",
+      "after-fix-390-risk.png",
+      "after-fix-390-documents.png",
+      "after-fix-390-collection.png",
+      "after-fix-390-models.png"
+    ],
+    "mobile390": [
+      {
+        "tab": "overview",
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "innerWidth": 390
+      },
+      {
+        "tab": "riskpage",
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "innerWidth": 390
+      },
+      {
+        "tab": "documents",
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "innerWidth": 390
+      },
+      {
+        "tab": "collection",
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "innerWidth": 390
+      },
+      {
+        "tab": "models",
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "innerWidth": 390
+      }
+    ]
   },
-  "consoleErrors": [
-    "Failed to load resource: the server responded with a status of 404 (NOT FOUND)"
-  ],
-  "pageErrors": [
-    "TypeError: Cannot read properties of null (reading '0')\n    at Me (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:35:19252)\n    at xP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490612)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490470\n    at gP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490500)\n    at fP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:489854)\n    at ZP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:493547)\n    at coordSysProvider (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:578145)\n    at Wf (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:110657)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:577664\n    at e.<anonymous> (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:128920)",
-    "TypeError: Cannot read properties of null (reading '0')\n    at Me (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:35:19252)\n    at xP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490612)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490470\n    at gP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490500)\n    at fP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:489854)\n    at ZP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:493547)\n    at coordSysProvider (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:578145)\n    at Wf (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:110657)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:577664\n    at e.<anonymous> (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:128920)",
-    "TypeError: Cannot read properties of null (reading '0')\n    at Me (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:35:19252)\n    at xP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490612)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490470\n    at gP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490500)\n    at fP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:489854)\n    at ZP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:493547)\n    at coordSysProvider (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:578145)\n    at Wf (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:110657)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:577664\n    at e.<anonymous> (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:128920)",
-    "TypeError: Cannot read properties of null (reading '0')\n    at Me (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:35:19252)\n    at xP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490612)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490470\n    at gP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490500)\n    at fP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:489854)\n    at ZP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:493547)\n    at coordSysProvider (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:578145)\n    at Wf (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:110657)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:577664\n    at e.<anonymous> (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:128920)",
-    "TypeError: Cannot read properties of null (reading '0')\n    at Me (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:35:19252)\n    at xP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490612)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490470\n    at gP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490500)\n    at fP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:489854)\n    at ZP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:493547)\n    at coordSysProvider (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:578145)\n    at Wf (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:110657)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:577664\n    at e.<anonymous> (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:128920)",
-    "TypeError: Cannot read properties of null (reading '0')\n    at Me (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:35:19252)\n    at xP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490612)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490470\n    at gP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490500)\n    at fP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:489854)\n    at ZP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:493547)\n    at coordSysProvider (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:578145)\n    at Wf (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:110657)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:577664\n    at e.<anonymous> (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:128920)",
-    "TypeError: Cannot read properties of null (reading '0')\n    at Me (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:35:19252)\n    at xP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490612)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490470\n    at gP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490500)\n    at fP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:489854)\n    at ZP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:493547)\n    at coordSysProvider (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:578145)\n    at Wf (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:110657)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:577664\n    at e.<anonymous> (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:128920)",
-    "TypeError: Cannot read properties of null (reading '0')\n    at Me (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:35:19252)\n    at xP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490612)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490470\n    at gP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490500)\n    at fP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:489854)\n    at ZP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:493547)\n    at coordSysProvider (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:578145)\n    at Wf (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:110657)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:577664\n    at e.<anonymous> (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:128920)",
-    "TypeError: Cannot read properties of null (reading '0')\n    at Me (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:35:19252)\n    at xP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490612)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490470\n    at gP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490500)\n    at fP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:489854)\n    at ZP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:493547)\n    at coordSysProvider (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:578145)\n    at Wf (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:110657)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:577664\n    at e.<anonymous> (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:128920)",
-    "TypeError: Cannot read properties of null (reading '0')\n    at Me (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:35:19252)\n    at xP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490612)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490470\n    at gP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490500)\n    at fP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:489854)\n    at ZP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:493547)\n    at coordSysProvider (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:578145)\n    at Wf (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:110657)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:577664\n    at e.<anonymous> (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:128920)"
-  ],
-  "requestFailed": [],
-  "httpErrors": [],
-  "finishedAt": "2026-12-11T08:32:56.998Z"
+  "summary": {
+    "historicalScreenshots": 30,
+    "historicalBlankScreenshots": 0,
+    "downloadFiles": 1,
+    "afterFixChecksPassed": 10,
+    "afterFixChecksTotal": 10,
+    "afterFixPageErrors": 0,
+    "afterFixConsoleErrors": 0,
+    "afterFixScreenshots": 9
+  }
 }

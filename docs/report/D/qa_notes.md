@@ -1,11 +1,11 @@
 # FinRipple D10/D11 浏览器验收与环境阻塞清单
 
-- 验收时间：2026-12-11 16:25–16:38（Asia/Shanghai）
-- 代码版本：`feature/frontend` @ `6216aa8`（feat(web): support multi-company export and structured D08/D09 results）
-- 文件模式服务：`http://127.0.0.1:5100`，`data_mode=file`
-- MySQL 模式服务：`http://127.0.0.1:5101`，`data_mode=mysql`
-- 浏览器：Google Chrome（Playwright 1.66，headless，viewport 1600×1000）
-- 验收范围：只做浏览器/API 验收与记录；未修改任何业务代码，未修改 `docs/report/D/V1_V2_report_material.md`。新增内容仅为 `docs/report/D/qa-*` 截图、`qa-browser-log.json`、`qa-export-3companies.csv` 和本文件。
+- 验收时间：历史轮 2026-12-11 16:25–16:38；t3 复验 21:40–22:05；t6 阻断项复验 22:12–23:16（Asia/Shanghai）
+- 代码版本：历史验收 @ `6216aa8`；修复复验 @ `327c5dc`（style(web): complete page-level workflow and collection query）
+- 文件模式服务：历史轮 `http://127.0.0.1:5100`；修复复验 `http://127.0.0.1:5110`（`data_mode=file`）
+- MySQL 模式服务：历史轮 `http://127.0.0.1:5101`，`data_mode=mysql`（本轮环境无 MySQL 服务，qa-28/29 保留历史截图，未重截）
+- 浏览器：Google Chrome（Playwright 1.66，headless；历史轮 viewport 1600×1000，复验 1440×960/1280×960/390×844）
+- 验收范围：历史轮只做浏览器/API 验收与记录；修复轮按 t1/t2 审计缺口修改 D 所属 `web/`、`tests/test_web.py`、`docs/report/D/`，并用真实 API/浏览器复验。历史 30 张截图未删除，修复轮新增 9 张 `after-fix-*` 截图与 `qa-browser-log-after-fix.json`。
 
 ## 0. 结论摘要
 
@@ -16,9 +16,12 @@
 | 离线/文件模式提示 | 通过 | qa-00；提示“当前为文件模式…” |
 | MySQL 模式（D08） | 通过 | qa-28、qa-29；`/api/health` 返回 `data_mode=mysql` |
 | D05 真实 PDF | 通过 | qa-21；上传真实 PDF 返回 2 页、1,293 字 |
-| D08 联网采集 | 通过 | 新闻 2 条首次入库；公告 5 条入库；statgrid 展示 |
+| D08 联网采集 | 通过（历史轮真实入库） | qa-20；新闻 2 条、公告 5 条；本轮未重跑写库采集 |
 | D09 LLM key | 通过（本机 `.env` 已配置） | qa-23；`analysis_mode=llm_api`、`model_version=deepseek-chat` |
-| 浏览器控制台 | 有 1 类非阻断异常 | ECharts tab 切换 resize 异常，见第 8 节 |
+| D08 查询分页 | 通过（按页大小推进、首/末页禁用、无重复） | `qa-browser-log-after-fix.json`：stocks 73/73 页遍历、news 1/1 页；见第 11 节 |
+| D08 空结果导出 | 通过（CSV/XLSX 仍带 13 列表头） | 浏览器实测 121 字节（BOM 3 + UTF-8 表头 118 字符）、13 列；`tests/test_web.py` 四条空结果导出用例（含字节/表头行为） |
+| D10 聚类中心 | 通过（2 簇 × 8 维中心表 + 簇规模柱状图） | `after-fix-model-clustering-centers.png`；见第 11 节 |
+| 浏览器控制台 | 已修复并复验 0 pageerror / 0 console error | `qa-browser-log-after-fix.json`（10/10 checks）；见 8.1、第 11 节 |
 
 **功能流程没有失败项。** 唯一失败类记录是 ECharts 在切换页签时产生的非阻断 `pageerror`；另有 favicon 404 和一次自动化脚本选择器问题，均在下方给出原文与复现方式。
 
@@ -33,7 +36,19 @@
 - 文献/事件：`qa-21-documents-pdf.png`、`qa-22-documents-event-rule.png`、`qa-23-documents-event-llm.png`
 - 模型：`qa-24-model-classification.png`、`qa-25-model-regression.png`、`qa-26-model-clustering.png`、`qa-27-model-predict.png`
 
-30 张中覆盖了 8 个以上页面/图表，满足 D10/D11 的截图数量要求。`qa-export-3companies.csv` 为页面“导出 CSV”实际下载文件；`qa-browser-log.json` 保存了各步 DOM 文本、控制台错误和失败请求。
+30 张中覆盖了 8 个以上页面/图表，满足 D10/D11 的截图数量要求。`qa-export-3companies.csv` 为页面“导出 CSV”实际下载文件（重算：2,181 行数据、13 列、3 个代码各 727 行）；`qa-browser-log.json` 已按磁盘事实重建为证据索引（30 张 PNG 的 bytes/mtime/sha256/尺寸/非纯色校验，见 8.1）。
+
+修复轮新增 9 张截图（均本轮真实浏览器生成，`viewport` 与全页标记见日志）：
+
+- `after-fix-overview-1440.png`（总览 1440 全页）
+- `after-fix-collection-pagination.png`（stocks 第 73/73 页，上一页可用、下一页禁用）
+- `after-fix-collection-crawl-limit.png`（新闻页数控件 max=1；输入 3 保留原值并显示错误）
+- `after-fix-model-clustering-centers.png`（聚类中心 2×8 表 + 簇规模图）
+- `after-fix-390-overview.png`、`after-fix-390-risk.png`、`after-fix-390-documents.png`、`after-fix-390-collection.png`、`after-fix-390-models.png`（390×844 五页签全页；collection 为查询 100 行后的结果表，models 为真实聚类中心表，均在卡片内横向滚动）
+
+历史 30 张截图保留原文件；`qa-28/29` 为历史 MySQL 模式，本轮无 MySQL 服务未重截，日志中已标注 `regeneratedThisRun=false`。
+
+> 注：390 全页截图由 Playwright `fullPage` 拼接，吸顶导航会出现在其滚动停留的位置（截图工具对 `position:sticky` 的行为），不是布局错位；横向是否溢出以日志 `mobile390` 的 `docScrollWidth/bodyScrollWidth` 为准。
 
 ## 2. 页面逐项检查
 
@@ -222,58 +237,46 @@ curl -sS -X POST http://127.0.0.1:5100/api/events/analyze \
 
 同一条新闻的规则模式返回 `analysis_mode=rule_based`、`model_version=rule_v1.0`，并带 `validation_notes`（qa-22）。因此 D09 的真实 LLM 调用已在本机验证，不是环境阻塞。
 
-## 8. 失败项/异常原文与命令
+## 8. 历史异常与证据一致性核对
 
-### 8.1 ECharts 页签切换 pageerror（非阻断）
+### 8.1 ECharts 页签切换 pageerror（已修复，复验 0）
 
-**现象**：总览图表加载完成后，切换任意页签，浏览器控制台出现：
+**历史现象（2026-12-11 16:32 历史轮）**：总览图表加载完成后切换页签，浏览器控制台出现：
 
 ```text
 TypeError: Cannot read properties of null (reading '0')
     at Me (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:35:19252)
     at xP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490612)
-    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490470
-    at gP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490500)
-    at fP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:489854)
 ```
 
-**定位**：`web/templates/index.html:84` 的页签切换逻辑对 `Object.values(charts)` 全部实例执行 `resize()`（包括 `display:none` 页面内的图表），`:83` 的 window resize 同样如此。隐藏容器 resize 时 ECharts 内部取宽高得到 null，抛出上述异常。
+历史轮 `qa-browser-log.json` 记录到 10 条同文案 `pageErrors`；根因是页签切换/窗口 resize 对 `display:none` 容器内的 ECharts 实例也执行 `resize()`。
 
-**复现命令**：
+**修复**：`c63f33b` 增加 `resizeVisibleCharts()`（`web/templates/index.html:733`），只对 `dom.offsetParent !== null` 的实例执行 `resize()`；页签切换（`:735`，`setTimeout(resizeVisibleCharts,20)`）与 window resize（`:734`）均接入该守卫。修复轮另补 `.chart-grid>*{min-width:0}`，使 390 宽下 canvas 不再撑开网格。
+
+**复验命令（本轮 2026-12-11 21:55 真实执行）**：
 
 ```bash
-node C:\Users\吴优\AppData\Local\Temp\qa-pw\repro-echarts.js
+node C:\Users\吴优\AppData\Local\Temp\qa-pw\t6-run.js
 ```
 
-输出：
+**复验结果**（完整 JSON 见 `docs/report/D/qa-browser-log-after-fix.json`）：
 
-```text
-errors after overview: 0
-errors after tab switch: 1
-Cannot read properties of null (reading '0')
-```
+- 2 轮 × 7 种 viewport（1440/1280/390 交替）× 5 个页签切换，共 70 次切页 + resize，`pageErrors = 0`、`consoleErrors = 0`、`failedRequests = 0`；
+- 10/10 checks 通过：总览 10 canvas、ECharts 切页/缩放序列（70 次）、news 1/1 页按钮禁用、stocks 73/73 页遍历无重复、末页回退到 7101–7200、新闻页数输入 3 保留原值并显示错误（采集请求 0 次）、公告页数 1–5 正常、空 CSV 13 列表头、聚类中心 2×8 表、390×844 五页签实测（overview/risk/documents/collection 查询/models 聚类表）`docScrollWidth=390` 且表格在卡片内滚动。
 
-完整 QA 流程（多次切页签）中 `qa-browser-log.json` 记录到 10 条同文案 `pageErrors`。
+**旧日志修正说明**：旧 `qa-browser-log.json` 的 `steps.bytes` 与磁盘不符（qa-00 记 6816B，实为 50777B）、`finishedAt=08:32:56Z` 早于 qa-00/19/20/27 的 mtime、`steps` 仅 29 条缺 qa-28/29、文本字段乱码。现已重建为**磁盘事实证据索引**：30 张 PNG 的 bytes/mtime/sha256/宽高/非纯色校验全部来自当前文件（0 张空白），下载 CSV 重算 2,181 行/13 列/3 代码，历史轮 10 条 pageerror 与“修复后为 0”的口径分别记录，不再混用。
 
-**影响**：异常发生在 ECharts 内部 resize 调用，图表仍正常渲染；本次 D10/D11 的所有功能流均通过。属于控制台噪声/潜在边界问题，不阻断验收。**修复建议**（本次未改代码）：只 resize 当前可见页签内的图表，或 resize 前判断 `instance.getDom().offsetParent` / 容器宽高为 0 时跳过。
+### 8.2 favicon 404（已消除）
 
-### 8.2 favicon 404（无影响）
-
-服务端日志原文：
-
-```text
-127.0.0.1 - - [11/Dec/2026 16:30:31] "GET /favicon.ico HTTP/1.1" 404 -
-```
-
-浏览器控制台对应 `Failed to load resource: the server responded with a status of 404 (NOT FOUND)`。页面无 favicon，属静态资源缺失，不影响功能；可忽略或补 favicon。
+历史轮服务端日志有 `GET /favicon.ico 404`，浏览器控制台对应一条 `Failed to load resource: ... 404`。本轮在 `web/templates/index.html` `<head>` 增加 `<link rel="icon" href="data:,">`，复验 `consoleErrors=0`，不再发起 favicon 请求。
 
 ### 8.3 自动化脚本选择器问题（已修正，非产品缺陷）
 
-首次运行自动化脚本时，`button:has-text("查询")` 同时匹配导航“采集与查询”、总览“查询并绘图”、数据页“查询”和文献页“查询新闻”，实际点到了导航，`/api/data/query` 未触发，等待 `#queryMsg` 文本超时。改用精确 `button[onclick="queryData(0)"]` 等选择器后全部通过。该问题只存在于 QA 脚本，不影响产品。
+首次运行自动化脚本时，`button:has-text("查询")` 同时匹配导航“采集与查询”、总览“查询并绘图”、数据页“查询”和文献页“查询新闻”，实际点到了导航，`/api/data/query` 未触发，等待 `#queryMsg` 文本超时。改用精确 `button[onclick="queryData(0,true)"]` 等选择器后全部通过。该问题只存在于 QA 脚本，不影响产品。
 
 ## 9. 需要用户处理/注意的环境项
 
-以下均**不阻断**本次 D05/D08/D09/D10/D11 验收；前两项建议用户确认。
+以下均为历史环境说明，不阻断 D05/D08/D09/D10/D11 验收；前两项建议用户确认。
 
 1. **5000 端口残留旧服务**：本机 `5000` 上仍有 2026-12-10 启动的旧 `app.py`（PID 12312），其 `/api/health` 返回 `llm_configured: false`。如果打开 `http://127.0.0.1:5000` 会看到旧版本/旧配置，容易误判 LLM 不可用。
    - 检查：`netstat -ano | findstr :5000`
@@ -285,11 +288,31 @@ Cannot read properties of null (reading '0')
 
 ## 10. 改动范围声明
 
-本次任务新增/覆盖的文件全部在 `docs/report/D/`：
+历史轮只新增 `docs/report/D/qa-*` 证据；修复轮（t3 + t6 阻断项复修）按审计缺口修改以下 D 所属文件：
 
-- `qa-00`～`qa-29` 共 30 张 PNG
-- `qa-browser-log.json`（页面文本、控制台错误、失败请求）
-- `qa-export-3companies.csv`（多选导出样例）
-- `qa_notes.md`（本文件）
+- `web/templates/index.html`：D08 分页/页数控件（t6：输入 3 保留原值并报错）、D10 聚类中心表、D05/D08 文案、空态局部渲染、390 网格/表格 `min-width:0` 与内部滚动（t6）、favicon data URI；
+- `web/exporter.py`：空结果按数据集字段契约输出 CSV/XLSX 表头；
+- `tests/test_web.py`：新增 12 条回归测试（40 passed；含 4 条可执行行为测试）；
+- `docs/report/D/qa_notes.md`、`docs/report/D/qa-browser-log.json`、`docs/report/D/qa-browser-log-after-fix.json`、`docs/report/D/after-fix-*.png`（9 张）、`docs/report/D/V1_V2_report_material.md`、`FinRipple_DEV_SPEC.md`。
 
-未改动 `app.py`、`web/`、`analysis/`、`risk/`、`data_service/`、`tests/` 及 `docs/report/D/V1_V2_report_material.md`；`git status` 中没有任何已跟踪文件的修改。
+未改动 `app.py`、`analysis/`、`risk/`、`data_service/`、`.env`、数据文件及 A/B/C 所属文件。
+
+## 11. 审计缺口修复与复验（t3 + t6 阻断项复修，2026-12-11 21:40–23:20）
+
+| 缺口 | 修复 | 复验证据 |
+| --- | --- | --- |
+| D08 分页 offset 截到 total-1、首末页按钮无 disabled（t2 中） | `PAGE_SIZE`/`pageOffsetFor()` 按页大小推进并收敛到末页；`updatePagination()` 在首/末页禁用按钮；查询按钮 `queryData(0,true)` 重置 offset | 浏览器真实遍历 stocks 73 页：offset 0→7200 无重复，第 73/73 页；上一页回到 7101–7200；news 62 条为 1/1 且按钮禁用（`qa-browser-log-after-fix.json`） |
+| D08 新闻页数静默 cap 为 1、表单允许 1–5（t2 中） | `crawlPageLimit()` 新闻=1、公告=5；`syncCrawlPageLimit()` 只同步 `min/max` 并提示（t6 移除了静默改 `value`）；`validateCrawlPages()` 超限抛中文错误，输入值保持不变 | 新闻 `max=1`；输入 3 时**保留 3** 并显示“新闻来源仅支持 1 页”，采集请求 0 次；公告 1–5 正常（日志 `crawl_pages_news_rejects_3_without_silent_clamp`） |
+| D10 聚类中心只在原始 JSON（t2 中） | `renderClusterCenters()` 读取 `metrics.centers`/`cluster_sizes`，渲染 2 簇 × 8 特征中心表（含轮廓系数/k/样本数说明） | `after-fix-model-clustering-centers.png`；表格 2 行×10 列，中心值 -0.0379～1.0234（日志 `cluster_centers_rendered_as_table`） |
+| D11 证据链不一致（t1 中 / t2 中） | 重跑 ECharts 切页 + 7 种 viewport × 5 页签，0 pageerror；重建 `qa-browser-log.json` 为磁盘事实索引；新增 `qa-browser-log-after-fix.json`；补齐 390 五页签截图与实测数字 | 见 8.1；30 张历史 PNG 全部可打开、非纯色、sha256 记录 |
+| 空 CSV 仅 3 字节 BOM（t2 低） | `DATASET_COLUMNS` + `_columns()`：空结果按数据集 13 列/8 列契约输出表头 | 浏览器实测空 stocks CSV 121 字节（BOM 3 + UTF-8 表头 118 字符）、13 列；xlsx `max_row=1`；4 条 pytest 用例（含字节/表头行为断言） |
+| 导出范围文案不一致（t1 低） | 文案改为“按已选企业导出数据集；未选企业时导出全部企业。”，与 `stock_codes` 实现同口径 | `test_page_export_scope_copy_matches_selected_companies` |
+| 离线采集提示（t2 低） | 采集卡直接说明“联网采集依赖外部站点可达性；离线或站点不可达时采集不可用”，file 模式提示同步 | `test_page_crawl_page_limit_matches_backend` 与页面文案 |
+| 总览单接口失败清空全部图表（t1 INFO） | `loadOverview()` 改 `Promise.allSettled` + 分块空态/`部分接口失败` 提示；init 的 companies/health 同样局部降级 | `test_page_overview_uses_allsettled_for_partial_render` |
+| 390 截图仅首屏（t1 低） | 新增 `after-fix-390-*.png` 五页签截图；`.split`/`.overview-layout` 子项补 `min-width:0`，表格改独立横向滚动容器 | 5 页签 `docScrollWidth=390`、表格内部滚动（日志 `mobile_390_all_five_tabs_no_horizontal_overflow`） |
+
+**测试口径**：40 条中 4 条为 t6 新增的**可执行行为测试**——Node 直接执行页面 `pageOffsetFor()` 校验分页偏移；stub DOM 执行页数校验并断言输入 3 保持原值、错误 class/文案出现；Flask client 校验空 CSV 的实际字节（BOM 3 + UTF-8 表头 118 字符 = 121 字节）与表头；`/api/data/query` offset 边界返回连续。其余为契约/源码静态断言，浏览器侧的真实 DOM 行为以 `qa-browser-log-after-fix.json` 的 10 项实测为准，二者不互相替代。
+
+**测试**：`python -m pytest tests/test_web.py -q` → **40 passed**（9.27s）；`python -m pytest -q` → **87 passed, 4 warnings**（25.42s）。
+
+**未解决/限制**：本轮无 MySQL 服务，`qa-28/29` MySQL 截图未重截（历史文件保留并标注）；爬虫联网采集与训练/预测会写库，未重跑（沿用历史 qa-20/24–27 真实证据）；图谱 4/14 节点无 `source_url` 属数据事实，未伪造。

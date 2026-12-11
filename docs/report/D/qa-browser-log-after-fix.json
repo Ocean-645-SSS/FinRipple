@@ -1,0 +1,990 @@
+{
+  "title": "FinRipple D11 浏览器复验（ECharts resize 修复后，含 5 页签 390 宽度）",
+  "generatedAt": "2026-12-11T15:15:43.148Z",
+  "startedAt": "2026-12-11T15:14:16.164Z",
+  "baseUrl": "http://127.0.0.1:5110",
+  "dataMode": "file",
+  "viewportChecks": [
+    1440,
+    1280,
+    390,
+    1440,
+    1280,
+    390,
+    1440
+  ],
+  "tabRuns": [
+    {
+      "round": 0,
+      "width": 1440,
+      "tab": "overview",
+      "active": "overview",
+      "canvases": 10,
+      "chartInstances": 8
+    },
+    {
+      "round": 0,
+      "width": 1440,
+      "tab": "riskpage",
+      "active": "riskpage",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 0,
+      "width": 1440,
+      "tab": "documents",
+      "active": "documents",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 0,
+      "width": 1440,
+      "tab": "collection",
+      "active": "collection",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 0,
+      "width": 1440,
+      "tab": "models",
+      "active": "models",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 0,
+      "width": 1280,
+      "tab": "overview",
+      "active": "overview",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 0,
+      "width": 1280,
+      "tab": "riskpage",
+      "active": "riskpage",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 0,
+      "width": 1280,
+      "tab": "documents",
+      "active": "documents",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 0,
+      "width": 1280,
+      "tab": "collection",
+      "active": "collection",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 0,
+      "width": 1280,
+      "tab": "models",
+      "active": "models",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 0,
+      "width": 390,
+      "tab": "overview",
+      "active": "overview",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 0,
+      "width": 390,
+      "tab": "riskpage",
+      "active": "riskpage",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 0,
+      "width": 390,
+      "tab": "documents",
+      "active": "documents",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 0,
+      "width": 390,
+      "tab": "collection",
+      "active": "collection",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 0,
+      "width": 390,
+      "tab": "models",
+      "active": "models",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 0,
+      "width": 1440,
+      "tab": "overview",
+      "active": "overview",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 0,
+      "width": 1440,
+      "tab": "riskpage",
+      "active": "riskpage",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 0,
+      "width": 1440,
+      "tab": "documents",
+      "active": "documents",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 0,
+      "width": 1440,
+      "tab": "collection",
+      "active": "collection",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 0,
+      "width": 1440,
+      "tab": "models",
+      "active": "models",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 0,
+      "width": 1280,
+      "tab": "overview",
+      "active": "overview",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 0,
+      "width": 1280,
+      "tab": "riskpage",
+      "active": "riskpage",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 0,
+      "width": 1280,
+      "tab": "documents",
+      "active": "documents",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 0,
+      "width": 1280,
+      "tab": "collection",
+      "active": "collection",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 0,
+      "width": 1280,
+      "tab": "models",
+      "active": "models",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 0,
+      "width": 390,
+      "tab": "overview",
+      "active": "overview",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 0,
+      "width": 390,
+      "tab": "riskpage",
+      "active": "riskpage",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 0,
+      "width": 390,
+      "tab": "documents",
+      "active": "documents",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 0,
+      "width": 390,
+      "tab": "collection",
+      "active": "collection",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 0,
+      "width": 390,
+      "tab": "models",
+      "active": "models",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 0,
+      "width": 1440,
+      "tab": "overview",
+      "active": "overview",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 0,
+      "width": 1440,
+      "tab": "riskpage",
+      "active": "riskpage",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 0,
+      "width": 1440,
+      "tab": "documents",
+      "active": "documents",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 0,
+      "width": 1440,
+      "tab": "collection",
+      "active": "collection",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 0,
+      "width": 1440,
+      "tab": "models",
+      "active": "models",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 1,
+      "width": 1440,
+      "tab": "overview",
+      "active": "overview",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 1,
+      "width": 1440,
+      "tab": "riskpage",
+      "active": "riskpage",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 1,
+      "width": 1440,
+      "tab": "documents",
+      "active": "documents",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 1,
+      "width": 1440,
+      "tab": "collection",
+      "active": "collection",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 1,
+      "width": 1440,
+      "tab": "models",
+      "active": "models",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 1,
+      "width": 1280,
+      "tab": "overview",
+      "active": "overview",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 1,
+      "width": 1280,
+      "tab": "riskpage",
+      "active": "riskpage",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 1,
+      "width": 1280,
+      "tab": "documents",
+      "active": "documents",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 1,
+      "width": 1280,
+      "tab": "collection",
+      "active": "collection",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 1,
+      "width": 1280,
+      "tab": "models",
+      "active": "models",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 1,
+      "width": 390,
+      "tab": "overview",
+      "active": "overview",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 1,
+      "width": 390,
+      "tab": "riskpage",
+      "active": "riskpage",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 1,
+      "width": 390,
+      "tab": "documents",
+      "active": "documents",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 1,
+      "width": 390,
+      "tab": "collection",
+      "active": "collection",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 1,
+      "width": 390,
+      "tab": "models",
+      "active": "models",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 1,
+      "width": 1440,
+      "tab": "overview",
+      "active": "overview",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 1,
+      "width": 1440,
+      "tab": "riskpage",
+      "active": "riskpage",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 1,
+      "width": 1440,
+      "tab": "documents",
+      "active": "documents",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 1,
+      "width": 1440,
+      "tab": "collection",
+      "active": "collection",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 1,
+      "width": 1440,
+      "tab": "models",
+      "active": "models",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 1,
+      "width": 1280,
+      "tab": "overview",
+      "active": "overview",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 1,
+      "width": 1280,
+      "tab": "riskpage",
+      "active": "riskpage",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 1,
+      "width": 1280,
+      "tab": "documents",
+      "active": "documents",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 1,
+      "width": 1280,
+      "tab": "collection",
+      "active": "collection",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 1,
+      "width": 1280,
+      "tab": "models",
+      "active": "models",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 1,
+      "width": 390,
+      "tab": "overview",
+      "active": "overview",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 1,
+      "width": 390,
+      "tab": "riskpage",
+      "active": "riskpage",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 1,
+      "width": 390,
+      "tab": "documents",
+      "active": "documents",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 1,
+      "width": 390,
+      "tab": "collection",
+      "active": "collection",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 1,
+      "width": 390,
+      "tab": "models",
+      "active": "models",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 1,
+      "width": 1440,
+      "tab": "overview",
+      "active": "overview",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 1,
+      "width": 1440,
+      "tab": "riskpage",
+      "active": "riskpage",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 1,
+      "width": 1440,
+      "tab": "documents",
+      "active": "documents",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 1,
+      "width": 1440,
+      "tab": "collection",
+      "active": "collection",
+      "canvases": 11,
+      "chartInstances": 9
+    },
+    {
+      "round": 1,
+      "width": 1440,
+      "tab": "models",
+      "active": "models",
+      "canvases": 11,
+      "chartInstances": 9
+    }
+  ],
+  "checks": [
+    {
+      "name": "overview_loaded",
+      "passed": true,
+      "evidence": {
+        "msg": "筛选 10 家企业 · 代表 赣锋锂业 · 行情 727 条 · 指标 727 条 · 复权 qfq",
+        "charts": 8,
+        "canvases": 10,
+        "companies": 10
+      }
+    },
+    {
+      "name": "echarts_tab_resize_sequence_completed",
+      "passed": true,
+      "evidence": {
+        "iterations": 70,
+        "errors": 0
+      }
+    },
+    {
+      "name": "news_single_page_buttons_disabled",
+      "passed": true,
+      "evidence": {
+        "newsState": {
+          "msg": "记录 1–62 / 总数 62（第 1/1 页）",
+          "prev": true,
+          "next": true,
+          "offset": 0,
+          "total": 62
+        },
+        "newsAfterNext": {
+          "msg": "记录 1–62 / 总数 62（第 1/1 页）",
+          "prev": true,
+          "next": true,
+          "offset": 0
+        }
+      }
+    },
+    {
+      "name": "stocks_pagination_walks_all_pages_without_repeat",
+      "passed": true,
+      "evidence": {
+        "pagesVisited": 73,
+        "first": {
+          "offset": 0,
+          "total": 7270,
+          "msg": "记录 1–100 / 总数 7270（第 1/73 页）",
+          "prev": true,
+          "next": false
+        },
+        "last": {
+          "offset": 7200,
+          "total": 7270,
+          "msg": "记录 7201–7270 / 总数 7270（第 73/73 页）",
+          "prev": false,
+          "next": true
+        },
+        "uniqueOffsets": 73
+      }
+    },
+    {
+      "name": "stocks_prev_is_contiguous_from_last_page",
+      "passed": true,
+      "evidence": {
+        "offset": 7100,
+        "msg": "记录 7101–7200 / 总数 7270（第 72/73 页）",
+        "next": false
+      }
+    },
+    {
+      "name": "crawl_pages_news_rejects_3_without_silent_clamp",
+      "passed": true,
+      "evidence": {
+        "crawlState": {
+          "value": "3",
+          "max": "1",
+          "hint": "新闻来源仅支持 1 页；如需多页请选择公告文献。",
+          "hintClass": "hint error",
+          "hasError": true
+        },
+        "crawlAfter": {
+          "value": "3",
+          "msg": "[23:15:33] 采集失败：新闻来源仅支持 1 页；如需多页请选择公告文献。",
+          "hintClass": "hint error",
+          "hint": "新闻来源仅支持 1 页；如需多页请选择公告文献。"
+        },
+        "crawlRequests": 0
+      }
+    },
+    {
+      "name": "crawl_pages_document_accepts_1_to_5",
+      "passed": true,
+      "evidence": {
+        "max": "5",
+        "error": false,
+        "value": "5"
+      }
+    },
+    {
+      "name": "empty_csv_has_header",
+      "passed": true,
+      "evidence": {
+        "status": 200,
+        "count": "0",
+        "bytes": 121,
+        "chars": 118,
+        "firstLine": "adjust_type,amount,close,fetched_at,high,low,open,outstanding_share,source_url,stock_code,trade_date,turnover,volume\r",
+        "lines": 1,
+        "emptyCsvHeaders": [
+          "adjust_type",
+          "amount",
+          "close",
+          "fetched_at",
+          "high",
+          "low",
+          "open",
+          "outstanding_share",
+          "source_url",
+          "stock_code",
+          "trade_date",
+          "turnover",
+          "volume"
+        ]
+      }
+    },
+    {
+      "name": "cluster_centers_rendered_as_table",
+      "passed": true,
+      "evidence": {
+        "heading": "聚类中心（标准化特征空间）",
+        "hint": "来源：/api/ml/evaluation 的 metrics.centers；轮廓系数 0.393903，k=2，样本 120，列顺序为 baseline 特征组顺序，0 表示该特征均值水平。",
+        "headers": [
+          "簇",
+          "测试样本数",
+          "daily_return",
+          "return_5d",
+          "return_20d",
+          "volatility_5d",
+          "volatility_20d",
+          "ma5_ratio",
+          "ma20_ratio",
+          "volume_change"
+        ],
+        "rows": [
+          [
+            "簇 0",
+            "88",
+            "-0.0019",
+            "-0.0098",
+            "-0.0379",
+            "0.0189",
+            "0.0209",
+            "1.0048",
+            "1.0234",
+            "0.0802"
+          ],
+          [
+            "簇 1",
+            "32",
+            "0.0075",
+            "0.0375",
+            "0.1208",
+            "0.0335",
+            "0.0354",
+            "0.9885",
+            "0.9522",
+            "0.1242"
+          ]
+        ],
+        "raw": "{\n  \"run_id\": \"clustering-20261211163254-af8778\",\n  \"model_type\": \"clustering\",\n"
+      }
+    },
+    {
+      "name": "mobile_390_all_five_tabs_no_horizontal_overflow",
+      "passed": true,
+      "evidence": {
+        "measurements": [
+          {
+            "tab": "overview",
+            "docScrollWidth": 390,
+            "bodyScrollWidth": 390,
+            "innerWidth": 390,
+            "clientWidth": 390,
+            "chartInstances": 10,
+            "tables": []
+          },
+          {
+            "tab": "riskpage",
+            "docScrollWidth": 390,
+            "bodyScrollWidth": 390,
+            "innerWidth": 390,
+            "clientWidth": 390,
+            "chartInstances": 10,
+            "tables": []
+          },
+          {
+            "tab": "documents",
+            "docScrollWidth": 390,
+            "bodyScrollWidth": 390,
+            "innerWidth": 390,
+            "clientWidth": 390,
+            "chartInstances": 10,
+            "tables": []
+          },
+          {
+            "tab": "collection",
+            "docScrollWidth": 390,
+            "bodyScrollWidth": 390,
+            "innerWidth": 390,
+            "clientWidth": 390,
+            "chartInstances": 10,
+            "tables": [
+              {
+                "clientWidth": 310,
+                "scrollWidth": 1540,
+                "internalScroll": true
+              }
+            ]
+          },
+          {
+            "tab": "models",
+            "docScrollWidth": 390,
+            "bodyScrollWidth": 390,
+            "innerWidth": 390,
+            "clientWidth": 390,
+            "chartInstances": 10,
+            "tables": [
+              {
+                "clientWidth": 280,
+                "scrollWidth": 818,
+                "internalScroll": true
+              }
+            ]
+          }
+        ],
+        "collectionTable": {
+          "clientWidth": 310,
+          "scrollWidth": 1540,
+          "internalScroll": true
+        },
+        "modelsTable": {
+          "clientWidth": 280,
+          "scrollWidth": 818,
+          "internalScroll": true
+        }
+      }
+    }
+  ],
+  "clusterRun": "clustering-20261211163254-af8778",
+  "mobile390": [
+    {
+      "tab": "overview",
+      "docScrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "innerWidth": 390,
+      "clientWidth": 390,
+      "chartInstances": 10,
+      "tables": []
+    },
+    {
+      "tab": "riskpage",
+      "docScrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "innerWidth": 390,
+      "clientWidth": 390,
+      "chartInstances": 10,
+      "tables": []
+    },
+    {
+      "tab": "documents",
+      "docScrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "innerWidth": 390,
+      "clientWidth": 390,
+      "chartInstances": 10,
+      "tables": []
+    },
+    {
+      "tab": "collection",
+      "docScrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "innerWidth": 390,
+      "clientWidth": 390,
+      "chartInstances": 10,
+      "tables": [
+        {
+          "clientWidth": 310,
+          "scrollWidth": 1540,
+          "internalScroll": true
+        }
+      ]
+    },
+    {
+      "tab": "models",
+      "docScrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "innerWidth": 390,
+      "clientWidth": 390,
+      "chartInstances": 10,
+      "tables": [
+        {
+          "clientWidth": 280,
+          "scrollWidth": 818,
+          "internalScroll": true
+        }
+      ]
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "httpErrors": [],
+  "failedRequests": [],
+  "screenshots": [
+    {
+      "file": "after-fix-overview-1440.png",
+      "bytes": 322577,
+      "mtime": "2026-12-11T15:15:12.900Z",
+      "fullPage": true,
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      }
+    },
+    {
+      "file": "after-fix-collection-pagination.png",
+      "bytes": 434788,
+      "mtime": "2026-12-11T15:15:32.241Z",
+      "fullPage": true,
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      }
+    },
+    {
+      "file": "after-fix-collection-crawl-limit.png",
+      "bytes": 631881,
+      "mtime": "2026-12-11T15:15:34.904Z",
+      "fullPage": true,
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      }
+    },
+    {
+      "file": "after-fix-model-clustering-centers.png",
+      "bytes": 141842,
+      "mtime": "2026-12-11T15:15:35.960Z",
+      "fullPage": true,
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      }
+    },
+    {
+      "file": "after-fix-390-overview.png",
+      "bytes": 265781,
+      "mtime": "2026-12-11T15:15:37.530Z",
+      "fullPage": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "after-fix-390-risk.png",
+      "bytes": 94236,
+      "mtime": "2026-12-11T15:15:40.375Z",
+      "fullPage": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "after-fix-390-documents.png",
+      "bytes": 84731,
+      "mtime": "2026-12-11T15:15:41.184Z",
+      "fullPage": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "after-fix-390-collection.png",
+      "bytes": 333863,
+      "mtime": "2026-12-11T15:15:42.277Z",
+      "fullPage": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "after-fix-390-models.png",
+      "bytes": 121201,
+      "mtime": "2026-12-11T15:15:43.148Z",
+      "fullPage": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    }
+  ],
+  "totals": {
+    "checks": 10,
+    "passed": 10,
+    "pageErrors": 0,
+    "consoleErrors": 0,
+    "failedRequests": 0,
+    "screenshots": 9
+  }
+}

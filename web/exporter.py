@@ -11,6 +11,24 @@ from data_service.cleaner import stock_code as normalize_stock_code
 DATASETS = {'companies', 'stocks', 'financials', 'news', 'documents'}
 FORMATS = {'csv', 'xlsx', 'json'}
 
+# 数据集字段契约（依据 docs/data_dictionary.md）：仅当筛选结果为空且全量样本也为空时，
+# 用于保证 CSV/Excel 仍输出表头。字段名随数据集契约变化，不在前端硬编码。
+DATASET_COLUMNS = {
+    'companies': ('stock_code', 'company_name', 'stage_id', 'source_url'),
+    'stocks': ('stock_code', 'trade_date', 'open', 'high', 'low', 'close',
+               'volume', 'amount', 'turnover', 'outstanding_share',
+               'adjust_type', 'source_url', 'fetched_at'),
+    'financials': ('stock_code', 'period_end', 'disclosure_date', 'available_from',
+                   'revenue', 'net_profit', 'assets', 'liabilities',
+                   'operating_cash_flow', 'debt_ratio', 'gross_margin',
+                   'net_profit_growth', 'source_url', 'fetched_at'),
+    'news': ('news_id', 'title', 'content', 'published_at', 'source_url',
+             'source', 'fetched_at', 'content_hash'),
+    'documents': ('doc_id', 'stock_code', 'title', 'published_at', 'source_url',
+                  'local_path', 'extracted_text', 'content_hash', 'pages',
+                  'scanned_or_empty', 'fetched_at', 'period_end', 'coverage_type'),
+}
+
 
 def _valid_date(value, name):
     """验证可选日期参数。
@@ -103,18 +121,34 @@ def _rows(repository, dataset, stock_codes, start_date, end_date, keyword):
     return rows
 
 
-def _serialize(rows, file_format):
+def _columns(repository, dataset, rows):
+    """确定导出列顺序；空结果时回退到同数据集全量样本或字段契约。
+
+    参数：repository 为公共数据访问对象；dataset 为数据集名；rows 为当前筛选结果。
+    返回值：列名字符串列表。CSV/Excel 即使 0 条记录也写出表头，避免只下载到 BOM。
+    """
+    if rows:
+        return list(dict.fromkeys(key for row in rows for key in row))
+    # 筛选为空时用同数据集的全量样本推断字段，保持与有记录时完全相同的列顺序。
+    sample = _rows(repository, dataset, None, None, None, '')
+    if sample:
+        return list(dict.fromkeys(key for row in sample for key in row))
+    return list(DATASET_COLUMNS.get(dataset, ()))
+
+
+def _serialize(rows, file_format, columns=None):
     """将字典记录序列化为指定文件格式。
 
-    参数：rows 为 Repository 记录列表；file_format 为 csv、xlsx 或 json。
-    返回值：(二进制流, MIME 类型, 扩展名)。空记录仍写出有效空文件。
+    参数：rows 为 Repository 记录列表；file_format 为 csv、xlsx 或 json；
+          columns 为列顺序（缺省时从记录推断）。
+    返回值：(二进制流, MIME 类型, 扩展名)。空记录仍写出带表头的有效文件。
     """
     if file_format == 'json':
         stream = io.BytesIO(json.dumps(rows, ensure_ascii=False, allow_nan=False,
                                        indent=2).encode('utf-8'))
         return stream, 'application/json; charset=utf-8', 'json'
 
-    columns = list(dict.fromkeys(key for row in rows for key in row))
+    columns = list(columns) if columns else list(dict.fromkeys(key for row in rows for key in row))
     if file_format == 'csv':
         text = io.StringIO(newline='')
         writer = csv.DictWriter(text, fieldnames=columns, extrasaction='ignore')
@@ -167,5 +201,6 @@ def build_export(repository, dataset, file_format, stock_code=None,
     if start_date and end_date and start_date > end_date:
         raise ValueError('start_date 不能晚于 end_date')
     rows = _rows(repository, dataset, codes or None, start_date, end_date, keyword)
-    stream, content_type, extension = _serialize(rows, file_format)
+    columns = _columns(repository, dataset, rows)
+    stream, content_type, extension = _serialize(rows, file_format, columns)
     return stream, content_type, f'finripple-{dataset}.{extension}', len(rows)

@@ -19,13 +19,14 @@
     "csv_body_example": "\ufeffstock_code,company_name,stage_id,source_url\r\n300750.SZ,宁德时代,battery,https://www.cninfo.com.cn/new/snapshot/companyDetailCn?code=300750\r\n"
   },
   "empty_result": {
-    "_note": "合法参数但无匹配记录时返回 200，用 X-Result-Count: 0 与空结果区分；CSV 正文只含 UTF-8 BOM。",
+    "_note": "合法参数但无匹配记录时返回 200，用 X-Result-Count: 0 与空结果区分；CSV/XLSX 仍输出该数据集的字段表头（不伪造记录行）。CSV 正文为 UTF-8 BOM + 13 列表头，XLSX 为首行表头、max_row=1。",
     "status": 200,
     "headers": {
       "Content-Type": "text/csv; charset=utf-8",
       "Content-Disposition": "attachment; filename=finripple-stocks.csv",
       "X-Result-Count": "0"
-    }
+    },
+    "csv_body_example": "\ufeffadjust_type,amount,close,fetched_at,high,low,open,outstanding_share,source_url,stock_code,trade_date,turnover,volume\r\n"
   },
   "errors": [
     {
