@@ -546,6 +546,18 @@
         </div>
       </article>
     </div>
+
+    <article class="card flow-card">
+      <div class="section-head">
+        <div><h2>采集链路</h2><p>抓取结果先进入当前数据源，再由查询区按条件分页读取。</p></div>
+        <span class="subtle-tag">按接口返回为准</span>
+      </div>
+      <div class="flow-grid">
+        <div class="flow-step"><span class="flow-index">01</span><div><h4>抓取</h4><p>按来源、企业和关键词触发采集；网络失败会保留错误信息。</p></div></div>
+        <div class="flow-step"><span class="flow-index">02</span><div><h4>去重入库</h4><p>返回抓取、入库、去重和错误计数，不伪造成功结果。</p></div></div>
+        <div class="flow-step"><span class="flow-index">03</span><div><h4>分页查询</h4><p>按数据集、企业、关键词和日期读取当前数据源。</p></div></div>
+      </div>
+    </article>
   </section>
 
   <section id="models" class="page">
@@ -618,6 +630,18 @@
         <pre id="modelResult"></pre>
       </article>
     </div>
+
+    <article class="card flow-card">
+      <div class="section-head">
+        <div><h2>实验流程</h2><p>训练与评估分离，run_id 可复用；预测只针对指定企业日期。</p></div>
+        <span class="subtle-tag">结果以服务端为准</span>
+      </div>
+      <div class="flow-grid">
+        <div class="flow-step"><span class="flow-index">01</span><div><h4>配置</h4><p>选择模型类型、特征组与训练/测试时间区间。</p></div></div>
+        <div class="flow-step"><span class="flow-index">02</span><div><h4>训练或读取</h4><p>触发训练并自动填入 run_id，或读取已有评估结果。</p></div></div>
+        <div class="flow-step"><span class="flow-index">03</span><div><h4>评估与预测</h4><p>按模型类型切换图表，查看混淆矩阵、曲线或聚类分组。</p></div></div>
+      </div>
+    </article>
   </section>
 </main>
 
@@ -683,7 +707,7 @@ function exportVisibleChart(){const preferred=charts[activeChartId];const visibl
 // 只 resize 当前可见页签中的图表：隐藏页（display:none）的容器宽高为 0，ECharts 内部会读取空引用报错。
 function resizeVisibleCharts(){Object.values(charts).forEach(instance=>{const dom=instance.getDom();if(dom&&dom.offsetParent!==null)instance.resize()})}
 window.addEventListener('resize',resizeVisibleCharts);
-document.querySelectorAll('.tabs button').forEach(button=>button.onclick=()=>{document.querySelectorAll('.tabs button,.page').forEach(item=>item.classList.remove('active'));button.classList.add('active');document.getElementById(button.dataset.page).classList.add('active');setTimeout(resizeVisibleCharts,20);if(button.dataset.page==='riskpage')loadGraphInto('graph')});function openPageFromHash(){const page=location.hash.slice(1);const target=page&&document.querySelector('.tabs button[data-page="'+page+'"]');if(target)target.click()}window.addEventListener('hashchange',openPageFromHash);init().then(openPageFromHash);
+document.querySelectorAll('.tabs button').forEach(button=>button.onclick=()=>{document.querySelectorAll('.tabs button,.page').forEach(item=>item.classList.remove('active'));button.classList.add('active');document.getElementById(button.dataset.page).classList.add('active');setTimeout(resizeVisibleCharts,20);if(button.dataset.page==='riskpage')loadGraphInto('graph');if(button.dataset.page==='collection'&&companyRows.length)queryData(0)});function openPageFromHash(){const page=location.hash.slice(1);const target=page&&document.querySelector('.tabs button[data-page="'+page+'"]');if(target)target.click()}window.addEventListener('hashchange',openPageFromHash);init().then(openPageFromHash);
 </script>
 </body>
 </html>
