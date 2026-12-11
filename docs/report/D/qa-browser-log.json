@@ -1,0 +1,153 @@
+{
+  "base": "http://127.0.0.1:5100",
+  "startedAt": "2026-12-11T08:32:30.141Z",
+  "steps": [
+    {
+      "step": "qa-00-offline-mode-notice.png",
+      "bytes": 6816
+    },
+    {
+      "step": "qa-01-overview-multi-company.png",
+      "bytes": 219736
+    },
+    {
+      "step": "qa-02-export-selection.png",
+      "bytes": 6637
+    },
+    {
+      "step": "qa-03-chart-kline.png",
+      "bytes": 13807
+    },
+    {
+      "step": "qa-04-chart-trend.png",
+      "bytes": 25681
+    },
+    {
+      "step": "qa-05-chart-pie.png",
+      "bytes": 11179
+    },
+    {
+      "step": "qa-06-chart-heatmap.png",
+      "bytes": 12343
+    },
+    {
+      "step": "qa-07-chart-radar.png",
+      "bytes": 17677
+    },
+    {
+      "step": "qa-08-chart-scatter.png",
+      "bytes": 12736
+    },
+    {
+      "step": "qa-09-chart-box.png",
+      "bytes": 11059
+    },
+    {
+      "step": "qa-10-chart-relation.png",
+      "bytes": 22494
+    },
+    {
+      "step": "download-csv",
+      "suggested": "finripple-stocks.csv",
+      "bytes": 458668
+    },
+    {
+      "step": "qa-11-export-done.png",
+      "bytes": 2628
+    },
+    {
+      "step": "qa-12-risk-graph.png",
+      "bytes": 27067
+    },
+    {
+      "step": "qa-13-risk-simulation.png",
+      "bytes": 91404
+    },
+    {
+      "step": "qa-14-risk-paths.png",
+      "bytes": 62130
+    },
+    {
+      "step": "qa-15-risk-sankey.png",
+      "bytes": 8630
+    },
+    {
+      "step": "qa-16-overview-with-simulation.png",
+      "bytes": 221192
+    },
+    {
+      "step": "qa-17-chart-rank.png",
+      "bytes": 11162
+    },
+    {
+      "step": "qa-18-chart-sankey.png",
+      "bytes": 12951
+    },
+    {
+      "step": "qa-19-collection-query.png",
+      "bytes": 404558
+    },
+    {
+      "step": "qa-20-collection-crawl.png",
+      "bytes": 38374
+    },
+    {
+      "step": "qa-21-documents-pdf.png",
+      "bytes": 90215
+    },
+    {
+      "step": "qa-22-documents-event-rule.png",
+      "bytes": 41748
+    },
+    {
+      "step": "qa-23-documents-event-llm.png",
+      "bytes": 37932
+    },
+    {
+      "step": "qa-24-model-classification.png",
+      "bytes": 53658
+    },
+    {
+      "step": "qa-25-model-regression.png",
+      "bytes": 83551
+    },
+    {
+      "step": "qa-26-model-clustering.png",
+      "bytes": 53597
+    },
+    {
+      "step": "qa-27-model-predict.png",
+      "bytes": 45981
+    }
+  ],
+  "texts": {
+    "exportSelectionAfterSelect": "已选 3 家企业，导出仅含所选企业",
+    "overviewMsg": "筛选企业 3 家；行情/指标代表企业：赣锋锂业（002460.SZ）；行情 727 条；指标 727 条；收益口径 qfq",
+    "riskMsg": "本结果为基于假设传导系数的情景敞口指数，用于分析潜在传导路径与相对影响排序，不代表实际成本变动幅度、真实股票收益率或违约概率。；排名 3 项",
+    "eventMsg": "已展示事件、原文证据和核验状态",
+    "pdfMsg": "解析完成：e669d99607ed38fc6b48a7c99f381ddcc1f490c2991d0ce35c35ea1a469b84c0，2 页",
+    "crawlMsg": "采集完成：抓取 0 条，入库 0 条，去重 0 条，错误 0 条",
+    "queryMsg": "记录 1–100 / 总数 7270",
+    "modelMsg": "预测接口已返回结果",
+    "modeNotice": "当前为文件模式：本地快照和离线分析可用；MySQL 查询未启用。采集依赖网络和外部数据源，实际可用性以接口返回为准。",
+    "exportSelection": "已选 3 家企业，导出仅含所选企业"
+  },
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (NOT FOUND)"
+  ],
+  "pageErrors": [
+    "TypeError: Cannot read properties of null (reading '0')\n    at Me (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:35:19252)\n    at xP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490612)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490470\n    at gP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490500)\n    at fP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:489854)\n    at ZP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:493547)\n    at coordSysProvider (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:578145)\n    at Wf (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:110657)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:577664\n    at e.<anonymous> (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:128920)",
+    "TypeError: Cannot read properties of null (reading '0')\n    at Me (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:35:19252)\n    at xP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490612)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490470\n    at gP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490500)\n    at fP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:489854)\n    at ZP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:493547)\n    at coordSysProvider (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:578145)\n    at Wf (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:110657)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:577664\n    at e.<anonymous> (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:128920)",
+    "TypeError: Cannot read properties of null (reading '0')\n    at Me (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:35:19252)\n    at xP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490612)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490470\n    at gP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490500)\n    at fP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:489854)\n    at ZP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:493547)\n    at coordSysProvider (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:578145)\n    at Wf (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:110657)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:577664\n    at e.<anonymous> (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:128920)",
+    "TypeError: Cannot read properties of null (reading '0')\n    at Me (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:35:19252)\n    at xP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490612)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490470\n    at gP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490500)\n    at fP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:489854)\n    at ZP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:493547)\n    at coordSysProvider (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:578145)\n    at Wf (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:110657)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:577664\n    at e.<anonymous> (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:128920)",
+    "TypeError: Cannot read properties of null (reading '0')\n    at Me (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:35:19252)\n    at xP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490612)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490470\n    at gP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490500)\n    at fP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:489854)\n    at ZP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:493547)\n    at coordSysProvider (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:578145)\n    at Wf (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:110657)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:577664\n    at e.<anonymous> (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:128920)",
+    "TypeError: Cannot read properties of null (reading '0')\n    at Me (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:35:19252)\n    at xP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490612)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490470\n    at gP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490500)\n    at fP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:489854)\n    at ZP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:493547)\n    at coordSysProvider (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:578145)\n    at Wf (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:110657)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:577664\n    at e.<anonymous> (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:128920)",
+    "TypeError: Cannot read properties of null (reading '0')\n    at Me (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:35:19252)\n    at xP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490612)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490470\n    at gP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490500)\n    at fP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:489854)\n    at ZP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:493547)\n    at coordSysProvider (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:578145)\n    at Wf (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:110657)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:577664\n    at e.<anonymous> (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:128920)",
+    "TypeError: Cannot read properties of null (reading '0')\n    at Me (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:35:19252)\n    at xP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490612)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490470\n    at gP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490500)\n    at fP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:489854)\n    at ZP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:493547)\n    at coordSysProvider (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:578145)\n    at Wf (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:110657)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:577664\n    at e.<anonymous> (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:128920)",
+    "TypeError: Cannot read properties of null (reading '0')\n    at Me (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:35:19252)\n    at xP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490612)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490470\n    at gP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490500)\n    at fP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:489854)\n    at ZP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:493547)\n    at coordSysProvider (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:578145)\n    at Wf (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:110657)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:577664\n    at e.<anonymous> (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:128920)",
+    "TypeError: Cannot read properties of null (reading '0')\n    at Me (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:35:19252)\n    at xP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490612)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490470\n    at gP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:490500)\n    at fP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:489854)\n    at ZP (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:493547)\n    at coordSysProvider (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:578145)\n    at Wf (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:110657)\n    at http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:577664\n    at e.<anonymous> (http://127.0.0.1:5100/web-assets/vendor/echarts.min.js:45:128920)"
+  ],
+  "requestFailed": [],
+  "httpErrors": [],
+  "finishedAt": "2026-12-11T08:32:56.998Z"
+}

@@ -67,7 +67,7 @@ GET /api/export?dataset=stocks&format=csv&stock_codes=002460.SZ,002466.SZ,688005
 - `node --check` 对从 `web/templates/index.html` 提取的内联脚本：**通过**。`py_compile`：**通过**。临时文件不写入仓库。
 - 浏览器控制台异常（原为非阻断问题，现已修复并复验）：`c63f33b` 在 `web/templates/index.html` 新增 `resizeVisibleCharts()`，只对 `offsetParent !== null` 的图表执行 `resize()`，window resize 与页签切换均接入该守卫；`tests/test_web.py` 增加对应静态回归。修复前 `qa-browser-log.json` 记录 10 条 `TypeError: Cannot read properties of null (reading '0')` pageerror，原文、stack、复现命令与触发源码位置见 `docs/report/D/qa_notes.md` 第 8.1 节；修复后 QA 原 Playwright repro 的切页、全页签切换与窗口 resize pageerror 均为 **0**。
 - favicon 404（无影响）：服务端日志 `GET /favicon.ico HTTP/1.1 404`，页面无 favicon，不影响功能。
-- Git 核对：当前位于 `feature/frontend` 分支；D 代码/契约提交依次为 `d1b3304 feat(web): per-chart PNG export and strict export validation`、`343c1d2 fix(web): escape chart tooltips and sync D report`、`6216aa8 feat(web): support multi-company export and structured D08/D09 results`、`5a6a110 docs(contracts): document multi-company export query`、`c63f33b fix(web): resize only visible charts`。`6216aa8` 是 D10/D11 浏览器验收的代码基线；`5a6a110` 只更新导出契约示例；`c63f33b` 为 ECharts 隐藏页 resize 修复。工作区其余大量文件（含 `docs/report/D/qa-*` 截图）仍为未跟踪状态，需统一 `git add`/提交。
+- Git 核对：当前位于 `feature/frontend` 分支；D 代码/契约/报告提交依次为 `d1b3304 feat(web): per-chart PNG export and strict export validation`、`343c1d2 fix(web): escape chart tooltips and sync D report`、`6216aa8 feat(web): support multi-company export and structured D08/D09 results`、`5a6a110 docs(contracts): document multi-company export query`、`c63f33b fix(web): resize only visible charts`、`8034c12 docs(report): sync D report with D05-D11 QA results`。`6216aa8` 是 D10/D11 浏览器验收的代码基线；`5a6a110` 只更新导出契约示例；`c63f33b` 为 ECharts 隐藏页 resize 修复；`8034c12` 为报告同步。`docs/report/D/qa-*` 截图/日志/CSV 随本次 docs 提交纳入版本库；A/B/C 代码与 `FinRipple_DEV_SPEC.md` 仍为未跟踪状态，未由 D 代提交。
 - 页面数据导出与截图：上一轮生成的 `finripple-companies.csv` 和 `finripple-kline.png` 仍可打开；本轮 30 张 QA 截图均为真实浏览器截图，未用夹具冒充。
 
 ## 未完成项与联调事项
@@ -84,5 +84,5 @@ GET /api/export?dataset=stocks&format=csv&stock_codes=002460.SZ,002466.SZ,688005
 2. **MySQL 依赖**：`DATA_MODE=mysql` 需要本机 3306 的 MySQL 服务保持运行（QA 时 PID 7432）；默认文件模式不依赖 MySQL，换机器演示 MySQL 前需先启动数据库并配置 `.env`/DB 连接。
 3. **LLM key**：当前 `.env` 中 DeepSeek key 有效（长度 35、`sk-` 前缀），D09 已真实调用成功；若 key 被轮换/删除，LLM 模式会失败。`.env` 已被 `.gitignore` 忽略，不要提交到仓库。
 4. **D05 上传目录权限**：本机本轮上传/解析/入库成功；若在受限沙箱或其他机器出现 `PermissionError`，需保证 Flask 临时上传目录可写。
-5. **Git 提交/打包**：当前仓库只有 10 个文件被跟踪，`docs/report/D/qa-00`～`qa-29` 共 30 张截图、`qa-browser-log.json`、`qa-export-3companies.csv`、`qa_notes.md` 及其他项目文件均为未跟踪状态。提交/打包前需要队长或用户统一 `git add`，并确认不把 `.env` 等敏感文件加入版本库。
+5. **Git 提交/打包**：D 报告、QA 截图/日志/CSV 已纳入版本库；A/B/C 代码与 `FinRipple_DEV_SPEC.md` 仍为未跟踪状态（规范中的 D 复选框已在工作区勾选）。提交/打包前需队长确认是否统一纳入其他模块，并确保不把 `.env` 等敏感文件加入版本库。
 6. **成员姓名/学号**：仓库中未查到可信记录，报告与交付物保留 TODO，需成员 D 本人填写，不能代为编造。
