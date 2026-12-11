@@ -109,6 +109,12 @@
     .note-card{background:var(--surface-soft);box-shadow:none}
     .note-card p{margin:0;color:var(--muted);font-size:12.5px}
     .note-card p+p{margin-top:8px}
+    .flow-card{margin-top:18px}
+    .flow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .flow-step{display:flex;gap:11px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface-soft)}
+    .flow-index{flex:none;color:var(--green-dark);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;font-weight:600;letter-spacing:.08em;padding-top:2px}
+    .flow-step h4{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--ink)}
+    .flow-step p{margin:0;color:var(--muted);font-size:12px;line-height:1.65}
     .export-card .field{margin-bottom:10px}
     .export-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
     .export-grid .btn{width:100%}
@@ -169,6 +175,7 @@
       .topbar-meta{margin-left:auto}
       .overview-rail{grid-template-columns:repeat(2,minmax(0,1fr))}
       .split-docs,.split-collection,.split-models{grid-template-columns:1fr}
+      .flow-grid{grid-template-columns:1fr}
     }
     @media(max-width:720px){
       .workspace{padding-top:24px}
@@ -240,6 +247,7 @@
             </label>
             <label class="field span-4">行情/指标代表企业
               <select id="representativeCompany"></select>
+              <span class="hint">K 线与趋势用此企业；统计按已选集合</span>
             </label>
             <label class="field span-6">行业
               <select id="stageFilter">
@@ -446,6 +454,18 @@
         <details><summary>原始 JSON</summary><pre id="eventResult"></pre></details>
       </article>
     </div>
+
+    <article class="card flow-card">
+      <div class="section-head">
+        <div><h2>处理流程</h2><p>从原始材料到可核验事件，页面只呈现服务端实际返回的正文、证据与状态。</p></div>
+        <span class="subtle-tag">服务端执行</span>
+      </div>
+      <div class="flow-grid">
+        <div class="flow-step"><span class="flow-index">01</span><div><h4>上传与解析</h4><p>PDF 提取页数与正文，写入本地文献库并关联企业。</p></div></div>
+        <div class="flow-step"><span class="flow-index">02</span><div><h4>查询与选择</h4><p>按关键词检索候选新闻，保留标题与来源链接。</p></div></div>
+        <div class="flow-step"><span class="flow-index">03</span><div><h4>抽取与核验</h4><p>规则或 LLM 模式返回事件、原文证据和核验状态。</p></div></div>
+      </div>
+    </article>
   </section>
 
   <section id="collection" class="page">
