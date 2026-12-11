@@ -229,6 +229,15 @@ def test_page_multi_select_export_scope_hint(client):
     assert "params.set('stock_codes',chosen.join(','))" in page
 
 
+def test_page_resizes_only_visible_charts(client):
+    """确认 window resize 与页签切换共用可见性守卫，避免隐藏页图表 resize 抛空引用异常。"""
+    page = client.get('/').get_data(as_text=True)
+    assert 'function resizeVisibleCharts(' in page
+    assert "instance.getDom().offsetParent!==null" in page
+    assert "addEventListener('resize',resizeVisibleCharts)" in page
+    assert 'setTimeout(resizeVisibleCharts,20)' in page
+
+
 def test_page_renders_crawl_and_event_summaries(client):
     """确认 D08 采集统计块与 D09 事件/证据/核验三块及原始 JSON 折叠入口存在。"""
     page = client.get('/').get_data(as_text=True)

@@ -80,8 +80,10 @@ async function exportRows(datasetName,fileFormat){try{const params=new URLSearch
 function exportChart(id){const instance=charts[id];if(!instance){show(exportMessageTarget(id),'该图尚未渲染，暂无可导出的 PNG',true);return}activeChartId=id;const link=document.createElement('a');link.href=instance.getDataURL({type:'png',pixelRatio:2,backgroundColor:'#fff'});link.download=`finripple-${id}.png`;link.click();show(exportMessageTarget(id),`已导出 finripple-${id}.png`)}
 function exportMessageTarget(id){if(id==='graph')return 'graphMsg';if(id==='risk'||id==='sankeyRisk')return 'riskMsg';if(id==='mlChart')return 'modelMsg';return 'overviewMsg'}
 function exportVisibleChart(){const preferred=charts[activeChartId];const visible=preferred&&preferred.getDom().offsetParent!==null?preferred:Object.values(charts).find(instance=>instance.getDom().offsetParent!==null&&instance.getDom().id!=='sankeyRisk');if(!visible){show('overviewMsg','当前没有可导出的图表');return}exportChart(visible.getDom().id)}
-window.addEventListener('resize',()=>Object.values(charts).forEach(instance=>instance.resize()));
-document.querySelectorAll('.tabs button').forEach(button=>button.onclick=()=>{document.querySelectorAll('.tabs button,.page').forEach(item=>item.classList.remove('active'));button.classList.add('active');document.getElementById(button.dataset.page).classList.add('active');setTimeout(()=>Object.values(charts).forEach(instance=>instance.resize()),20);if(button.dataset.page==='riskpage')loadGraphInto('graph')});init();
+// 只 resize 当前可见页签中的图表：隐藏页（display:none）的容器宽高为 0，ECharts 内部会读取空引用报错。
+function resizeVisibleCharts(){Object.values(charts).forEach(instance=>{const dom=instance.getDom();if(dom&&dom.offsetParent!==null)instance.resize()})}
+window.addEventListener('resize',resizeVisibleCharts);
+document.querySelectorAll('.tabs button').forEach(button=>button.onclick=()=>{document.querySelectorAll('.tabs button,.page').forEach(item=>item.classList.remove('active'));button.classList.add('active');document.getElementById(button.dataset.page).classList.add('active');setTimeout(resizeVisibleCharts,20);if(button.dataset.page==='riskpage')loadGraphInto('graph')});init();
 </script>
 </body>
 </html>
