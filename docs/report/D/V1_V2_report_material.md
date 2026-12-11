@@ -24,6 +24,7 @@
 - 分类混淆矩阵坐标轴从服务端矩阵维数生成；聚类图按 `series.cluster_id` 显示分组样本数，中心向量保留为服务端原始结果。
 - 新增契约路径 `GET /api/export?dataset=stocks&format=csv`，经当前 Repository 读取 companies、stocks、financials、news、documents，支持 `csv`、`xlsx`、`json` 及股票代码、日期、关键词筛选。`stock_code` 接受六位数字或带交易所后缀并归一化，日期严格为 `YYYY-MM-DD`（不再接受 `20250101` 这类紧凑格式），非法参数返回 400；合法空结果返回 200 并以 `X-Result-Count: 0` 区分。附件使用真实下载响应及对应 MIME 类型。
 - PDF 上传、采集、模型及事件分析仍依赖上游 API、本地数据或外部服务，页面呈现实际响应/错误，不用前端夹具冒充运行结果。
+- 界面改版（用户参考图要求）：保留全部页面 ID、JS 函数、接口和导出能力，按浅蓝灰底、白卡片、森林绿主操作、琥珀提醒重做 5 个页面的信息层级；标题、按钮和配色收敛，增加留白与右侧运行状态/导出栏，图表改为 12 列响应式布局；K 线保留国内红涨绿跌并注明与品牌色无关，风险页继续标注“情景分析·非实际损失”。改版截图见 `redesign-overview-1440.png`、`redesign-overview-full-1440.png`、`redesign-overview-1280.png`、`redesign-overview-1100.png`、`redesign-overview-390.png`、`redesign-risk-1440.png`、`redesign-risk-simulated-1440.png`、`redesign-documents-1440.png`、`redesign-collection-1440.png`、`redesign-collection-query-1440.png`、`redesign-models-1440.png`；本轮 `tests/test_web.py` 28 passed。
 
 ## 运行方式和接口样例
 
