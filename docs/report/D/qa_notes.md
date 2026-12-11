@@ -3,7 +3,7 @@
 - 验收时间：历史轮 2026-12-11 16:25–16:38；t3 复验 21:40–22:05；t6 阻断项复验 22:12–23:16（Asia/Shanghai）
 - 代码版本：历史验收 @ `6216aa8`；修复复验 @ `327c5dc`（style(web): complete page-level workflow and collection query）
 - 文件模式服务：历史轮 `http://127.0.0.1:5100`；修复复验 `http://127.0.0.1:5110`（`data_mode=file`）
-- MySQL 模式服务：历史轮 `http://127.0.0.1:5101`，`data_mode=mysql`（本轮环境无 MySQL 服务，qa-28/29 保留历史截图，未重截）
+- MySQL 模式服务：历史轮 `http://127.0.0.1:5101`，`data_mode=mysql`；2026-12-11 23:40 复核本机 MySQL 8.0.44（3306/PID 7432）可用，新增 `after-fix-mysql-overview.png`、`after-fix-mysql-query.png`；qa-28/29 保留历史截图
 - 浏览器：Google Chrome（Playwright 1.66，headless；历史轮 viewport 1600×1000，复验 1440×960/1280×960/390×844）
 - 验收范围：历史轮只做浏览器/API 验收与记录；修复轮按 t1/t2 审计缺口修改 D 所属 `web/`、`tests/test_web.py`、`docs/report/D/`，并用真实 API/浏览器复验。历史 30 张截图未删除，修复轮新增 9 张 `after-fix-*` 截图与 `qa-browser-log-after-fix.json`。
 
@@ -14,7 +14,7 @@
 | D10 训练/评估/预测 | 通过（三种模型均真实训练成功） | qa-24、qa-25、qa-26、qa-27；`/api/ml/*` 均 200 |
 | D11 全流程 | 通过（总览→图谱→情景→采集→查询→文献/事件→模型） | qa-01～qa-29；页面文本与接口日志 |
 | 离线/文件模式提示 | 通过 | qa-00；提示“当前为文件模式…” |
-| MySQL 模式（D08） | 通过 | qa-28、qa-29；`/api/health` 返回 `data_mode=mysql` |
+| MySQL 模式（D08） | 查询通过；qfq 指标/统计受限 | qa-28、qa-29；`after-fix-mysql-query.png` 总数 7270；`after-fix-mysql-overview.png` 显示 502 空态 |
 | D05 真实 PDF | 通过 | qa-21；上传真实 PDF 返回 2 页、1,293 字 |
 | D08 联网采集 | 通过（历史轮真实入库） | qa-20；新闻 2 条、公告 5 条；本轮未重跑写库采集 |
 | D09 LLM key | 通过（本机 `.env` 已配置） | qa-23；`analysis_mode=llm_api`、`model_version=deepseek-chat` |
@@ -46,7 +46,7 @@
 - `after-fix-model-clustering-centers.png`（聚类中心 2×8 表 + 簇规模图）
 - `after-fix-390-overview.png`、`after-fix-390-risk.png`、`after-fix-390-documents.png`、`after-fix-390-collection.png`、`after-fix-390-models.png`（390×844 五页签全页；collection 为查询 100 行后的结果表，models 为真实聚类中心表，均在卡片内横向滚动）
 
-历史 30 张截图保留原文件；`qa-28/29` 为历史 MySQL 模式，本轮无 MySQL 服务未重截，日志中已标注 `regeneratedThisRun=false`。
+历史 30 张截图保留原文件；`qa-28/29` 为历史 MySQL 模式，保留 `regeneratedThisRun=false`。2026-12-11 23:40 本机 MySQL 8.0.44 复核另截两张，不替换历史图：`after-fix-mysql-overview.png`（MySQL 模式提示与 qfq 502 空态）、`after-fix-mysql-query.png`（`stocks` 总数 7,270，第 1/73 页）。
 
 > 注：390 全页截图由 Playwright `fullPage` 拼接，吸顶导航会出现在其滚动停留的位置（截图工具对 `position:sticky` 的行为），不是布局错位；横向是否溢出以日志 `mobile390` 的 `docScrollWidth/bodyScrollWidth` 为准。
 
@@ -208,6 +208,8 @@ curl -sS 'http://127.0.0.1:5101/api/data/query?dataset=stocks&limit=2'
 
 数据库核对：`companies=10`、`news=60`、`documents=16`，`stock_prices` 可查询（页面 `总数 7270`）。MySQL 模式首页提示与文件模式不同（qa-28），查询页正常（qa-29）。默认文件模式不依赖 MySQL；MySQL 是可选数据源。
 
+2026-12-11 23:40 复核（MySQL 8.0.44）：`/api/health` 返回 200、`data_mode=mysql`；`/api/data/query?dataset=stocks` 返回 `total=7270`；页面 `stocks` 查询显示“记录 1–100 / 总数 7270（第 1/73 页）”（`after-fix-mysql-query.png`）。同时 `/api/indicators`、`/api/statistics` 返回 502，原因是当前库没有 `adjust_type=qfq` 行情；总览中依赖指标的图表显示接口返回的错误空态（`after-fix-mysql-overview.png`）。这不是 D 前端异常，需 B 导入 qfq 数据后复验。
+
 ## 7. D09 LLM key 复现
 
 - `.env` 已配置：`LLM_BASE_URL=https://api.deepseek.com`、`LLM_MODEL=deepseek-chat`、`LLM_API_KEY`（长度 35，前缀 `sk-`，非占位符）；`.env` 被 `.gitignore` 忽略，本文件不记录实际 key。
@@ -315,4 +317,4 @@ node C:\Users\吴优\AppData\Local\Temp\qa-pw\t6-run.js
 
 **测试**：`python -m pytest tests/test_web.py -q` → **40 passed**（9.27s）；`python -m pytest -q` → **87 passed, 4 warnings**（25.42s）。
 
-**未解决/限制**：本轮无 MySQL 服务，`qa-28/29` MySQL 截图未重截（历史文件保留并标注）；爬虫联网采集与训练/预测会写库，未重跑（沿用历史 qa-20/24–27 真实证据）；图谱 4/14 节点无 `source_url` 属数据事实，未伪造。
+**未解决/限制**：本机 MySQL 8.0.44 已运行（3306/PID 7432），MySQL 模式查询 `stocks` 总数 7,270（`after-fix-mysql-query.png`）；但当前库缺少 `adjust_type=qfq` 行情，`/api/indicators`、`/api/statistics` 返回 502，总览部分图表呈空态（`after-fix-mysql-overview.png`），需成员 B 导入 qfq 后复验。爬虫联网采集与训练/预测会写库，未重跑（沿用历史 qa-20/24–27 真实证据）；图谱 4/14 节点无 `source_url` 属数据事实，未伪造。
