@@ -168,3 +168,11 @@ def test_page_has_per_chart_export_controls(client):
     assert page.status_code == 200
     assert b'exportChart' in page.data
     assert b'chart-export' in page.data
+
+
+def test_page_escapes_graph_tooltip_fields(client):
+    """确认图谱、桑基图和散点图 tooltip 对数据文本调用 esc() 转义。"""
+    page = client.get('/').get_data(as_text=True)
+    assert 'esc(item.description' in page
+    assert 'esc(item.evidence_url' in page
+    assert 'esc(item.data.source' in page
