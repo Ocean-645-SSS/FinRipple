@@ -1,7 +1,7 @@
 {
   "title": "FinRipple 历史轮 QA 证据索引（30 张截图 + 导出 CSV + 修复轮复验引用）",
   "generatedAt": "2026-12-11T21:59:05+08:00",
-  "reconstructionNote": "原 qa-browser-log.json 的 steps.bytes/finishedAt 与磁盘文件不一致（qa-00 记为 6816B 实为 50777B；finishedAt 08:32:56Z 早于 qa-00/19/20/27 的 mtime；steps 29 条缺 qa-28/29），本轮按磁盘事实重建为证据索引：30 张历史截图记录真实 bytes/mtime/sha256/尺寸，未删除也未用夹具替换原文件。t6 修复轮进一步把 after-fix 复验扩展到 5 页签 390 宽度（含 collection 实际查询、models 真实聚类表），并修复本文件中文本字段的乱码；修复轮最新数字以 afterFixRun 引用与 qa-browser-log-after-fix.json 为准。",
+  "reconstructionNote": "原 qa-browser-log.json 的 steps.bytes/finishedAt 与磁盘文件不一致（qa-00 记为 6816B 实为 50777B；finishedAt 08:32:56Z 早于 qa-00/19/20/27 的 mtime；steps 29 条缺 qa-28/29），本轮按磁盘事实重建为证据索引：30 张历史截图曾记录真实 bytes/mtime/sha256/尺寸；这些旧系统截图已于 2026-12-13 按要求从仓库移除，本文仅保留历史证据索引，当前界面证据见 redesign-*.png。t6 修复轮进一步把 after-fix 复验扩展到 5 页签 390 宽度（含 collection 实际查询、models 真实聚类表），并修复本文件中文本字段的乱码；修复轮最新数字以 afterFixRun 引用与 qa-browser-log-after-fix.json 为准。",
   "historicalRun": {
     "base": "http://127.0.0.1:5100",
     "recordedStartedAt": "2026-12-11T08:32:30.141Z",
