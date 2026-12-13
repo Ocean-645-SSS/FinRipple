@@ -6,3 +6,8 @@ __pycache__/
 .env.*
 !.env.example
 data/runtime/
+.agent-teams/
+.vscode/
+docs/superpowers/
+.tmp-d05-check*/
+CON
