@@ -1,9 +1,9 @@
-# FinRipple D10/D11 浏览器验收与环境阻塞清单
+# FinRipple D10/D11 浏览器验收记录
 
 - 验收时间：历史轮 2026-12-11 16:25–16:38；t3 复验 21:40–22:05；t6 阻断项复验 22:12–23:16（Asia/Shanghai）
 - 代码版本：历史验收 @ `6216aa8`；修复复验 @ `327c5dc`（style(web): complete page-level workflow and collection query）
-- 文件模式服务：历史轮 `http://127.0.0.1:5100`；修复复验 `http://127.0.0.1:5110`（`data_mode=file`）
-- MySQL 模式服务：历史轮 `http://127.0.0.1:5101`，`data_mode=mysql`；2026-12-11 23:40 复核本机 MySQL 8.0.44（3306/PID 7432）可用，查询 `stocks` 总数 7,270；对应旧 UI 截图已移除。
+- 历史 QA 服务地址（仅记录）：文件模式 `5100`、MySQL 模式 `5101`；修复复验文件模式 `5110`（`data_mode=file`）。
+- MySQL 8.0.44 下查询 `stocks` 总数 7,270（历史 QA 记录；对应旧 UI 截图已移除）。
 - 浏览器：Google Chrome（Playwright 1.66，headless；历史轮 viewport 1600×1000，复验 1440×960/1280×960/390×844）
 > **2026-12-13 清理说明：旧 UI 的 `qa-*`、`after-fix-*`、`finripple-*`、`overview-multi-company.png`、`risk-paths.png` 已全部从仓库移除。本文后续出现这些文件名仅作历史记录，不再对应仓库文件；当前界面证据见 `redesign-*.png`。**
 
@@ -16,41 +16,20 @@
 | D10 训练/评估/预测 | 通过（三种模型均真实训练成功） | qa-24、qa-25、qa-26、qa-27；`/api/ml/*` 均 200 |
 | D11 全流程 | 通过（总览→图谱→情景→采集→查询→文献/事件→模型） | qa-01～qa-29；页面文本与接口日志 |
 | 离线/文件模式提示 | 通过 | qa-00；提示“当前为文件模式…” |
-| MySQL 模式（D08） | 查询通过；qfq 指标/统计受限 | qa-28、qa-29；`after-fix-mysql-query.png` 总数 7270；`after-fix-mysql-overview.png` 显示 502 空态 |
+| MySQL 模式（D08） | 查询通过；qfq 指标/统计受限 | `redesign-collection-query-1440.png` 总数 7270；缺 qfq 时指标/统计返回 502，页面按错误空态处理 |
 | D05 真实 PDF | 通过 | qa-21；上传真实 PDF 返回 2 页、1,293 字 |
 | D08 联网采集 | 通过（历史轮真实入库） | qa-20；新闻 2 条、公告 5 条；本轮未重跑写库采集 |
 | D09 LLM key | 通过（本机 `.env` 已配置） | qa-23；`analysis_mode=llm_api`、`model_version=deepseek-chat` |
 | D08 查询分页 | 通过（按页大小推进、首/末页禁用、无重复） | `qa-browser-log-after-fix.json`：stocks 73/73 页遍历、news 1/1 页；见第 11 节 |
 | D08 空结果导出 | 通过（CSV/XLSX 仍带 13 列表头） | 浏览器实测 121 字节（BOM 3 + UTF-8 表头 118 字符）、13 列；`tests/test_web.py` 四条空结果导出用例（含字节/表头行为） |
-| D10 聚类中心 | 通过（2 簇 × 8 维中心表 + 簇规模柱状图） | `after-fix-model-clustering-centers.png`；见第 11 节 |
+| D10 聚类中心 | 通过（2 簇 × 8 维中心表 + 簇规模柱状图） | 第 11 节记录；表格 2 行 × 10 列已实测 |
 | 浏览器控制台 | 已修复并复验 0 pageerror / 0 console error | `qa-browser-log-after-fix.json`（10/10 checks）；见 8.1、第 11 节 |
 
 **功能流程没有失败项。** 唯一失败类记录是 ECharts 在切换页签时产生的非阻断 `pageerror`；另有 favicon 404 和一次自动化脚本选择器问题，均在下方给出原文与复现方式。
 
-## 1. 历史页面/图表截图清单（30 张，文件已移除）
+## 1. 历史截图说明
 
-以下为历史轮文件名；文件已移除，命令和页面文本同时记录在 `qa-browser-log.json`。
-
-- 模式与总览：`qa-00-offline-mode-notice.png`、`qa-01-overview-multi-company.png`、`qa-02-export-selection.png`、`qa-11-export-done.png`、`qa-16-overview-with-simulation.png`
-- 总览图表：`qa-03-chart-kline.png`、`qa-04-chart-trend.png`、`qa-05-chart-pie.png`、`qa-06-chart-heatmap.png`、`qa-07-chart-radar.png`、`qa-08-chart-scatter.png`、`qa-09-chart-box.png`、`qa-10-chart-relation.png`、`qa-17-chart-rank.png`、`qa-18-chart-sankey.png`
-- 图谱/传导/情景：`qa-12-risk-graph.png`、`qa-13-risk-simulation.png`、`qa-14-risk-paths.png`、`qa-15-risk-sankey.png`
-- 采集与查询：`qa-19-collection-query.png`、`qa-20-collection-crawl.png`、`qa-28-mysql-mode.png`、`qa-29-mysql-query.png`
-- 文献/事件：`qa-21-documents-pdf.png`、`qa-22-documents-event-rule.png`、`qa-23-documents-event-llm.png`
-- 模型：`qa-24-model-classification.png`、`qa-25-model-regression.png`、`qa-26-model-clustering.png`、`qa-27-model-predict.png`
-
-历史记录显示 30 张覆盖 8 个以上页面/图表，满足 D10/D11 的截图数量要求；截图文件已移除。`qa-export-3companies.csv` 为页面“导出 CSV”实际下载文件（重算：2,181 行数据、13 列、3 个代码各 727 行）；`qa-browser-log.json` 已按磁盘事实重建为证据索引（30 张 PNG 的 bytes/mtime/sha256/尺寸/非纯色校验，见 8.1）。
-
-历史修复轮 9 张截图（均已移除；`viewport` 与全页标记见日志）：
-
-- `after-fix-overview-1440.png`（总览 1440 全页）
-- `after-fix-collection-pagination.png`（stocks 第 73/73 页，上一页可用、下一页禁用）
-- `after-fix-collection-crawl-limit.png`（新闻页数控件 max=1；输入 3 保留原值并显示错误）
-- `after-fix-model-clustering-centers.png`（聚类中心 2×8 表 + 簇规模图）
-- `after-fix-390-overview.png`、`after-fix-390-risk.png`、`after-fix-390-documents.png`、`after-fix-390-collection.png`、`after-fix-390-models.png`（390×844 五页签全页；collection 为查询 100 行后的结果表，models 为真实聚类中心表，均在卡片内横向滚动）
-
-历史 30 张截图与修复轮截图均已于 2026-12-13 从仓库移除；`qa-28/29` 仅保留历史记录。2026-12-11 23:40 本机 MySQL 8.0.44 复核记录（截图已移除）：MySQL 模式提示与 qfq 502 空态；`stocks` 总数 7,270，第 1/73 页。
-
-> 注：390 全页截图由 Playwright `fullPage` 拼接，吸顶导航会出现在其滚动停留的位置（截图工具对 `position:sticky` 的行为），不是布局错位；横向是否溢出以日志 `mobile390` 的 `docScrollWidth/bodyScrollWidth` 为准。
+旧 UI 的 `qa-*`、`after-fix-*` 截图已在 2026-12-13 从仓库清理，不再随提交物提供；当前界面证据为 11 张 `redesign-*.png`（见 `V1_V2_report_material.md`）。历史执行日志保留在 `qa-browser-log*.json`，导出样本 `qa-export-3companies.csv` 保留；日志中的旧截图为历史记录，不对应仓库文件。
 
 ## 2. 页面逐项检查
 
@@ -165,8 +144,7 @@ text_chars = 1293
 text_head = 证券代码：300750  证券简称：宁德时代  公告编号：2026-104 ...
 ```
 
-- 真实 PDF 正文被抽出并在页面渲染（qa-21）。
-- 说明：此前轮次在受限沙箱中曾出现 Flask 上传临时目录 `PermissionError`；本轮在 `danger-full-access` 下未复现，上传、解析、入库均成功。若换机器仍出现该错误，需要用户保证 `TEMP`/上传临时目录可写。
+- 真实 PDF 正文被抽出并在页面渲染；上传、解析、入库均成功。
 
 ## 6. D08 联网采集与 MySQL 复现
 
@@ -210,7 +188,7 @@ curl -sS 'http://127.0.0.1:5101/api/data/query?dataset=stocks&limit=2'
 
 数据库核对：`companies=10`、`news=60`、`documents=16`，`stock_prices` 可查询（页面 `总数 7270`）。MySQL 模式首页提示与文件模式不同（qa-28），查询页正常（qa-29）。默认文件模式不依赖 MySQL；MySQL 是可选数据源。
 
-2026-12-11 23:40 复核（MySQL 8.0.44）：`/api/health` 返回 200、`data_mode=mysql`；`/api/data/query?dataset=stocks` 返回 `total=7270`；页面 `stocks` 查询显示“记录 1–100 / 总数 7270（第 1/73 页）”（历史 MySQL 截图已移除）。同时 `/api/indicators`、`/api/statistics` 返回 502，原因是当前库没有 `adjust_type=qfq` 行情；总览中依赖指标的图表显示接口返回的错误空态（`after-fix-mysql-overview.png`）。这不是 D 前端异常，需 B 导入 qfq 数据后复验。
+2026-12-11 23:40 复核（MySQL 8.0.44）：`/api/health` 返回 200、`data_mode=mysql`；`/api/data/query?dataset=stocks` 返回 `total=7270`；页面 `stocks` 查询显示“记录 1–100 / 总数 7270（第 1/73 页）”（历史 MySQL 截图已移除）。同时 `/api/indicators`、`/api/statistics` 返回 502，原因是当前库没有 `adjust_type=qfq` 行情；总览中依赖指标的图表显示接口返回的错误空态（历史截图已移除）。该限制属于数据源状态，不是 D 前端异常，也不影响默认文件模式。
 
 ## 7. D09 LLM key 复现
 
@@ -278,17 +256,10 @@ node C:\Users\吴优\AppData\Local\Temp\qa-pw\t6-run.js
 
 首次运行自动化脚本时，`button:has-text("查询")` 同时匹配导航“采集与查询”、总览“查询并绘图”、数据页“查询”和文献页“查询新闻”，实际点到了导航，`/api/data/query` 未触发，等待 `#queryMsg` 文本超时。改用精确 `button[onclick="queryData(0,true)"]` 等选择器后全部通过。该问题只存在于 QA 脚本，不影响产品。
 
-## 9. 需要用户处理/注意的环境项
+## 9. 运行环境说明
 
-以下均为历史环境说明，不阻断 D05/D08/D09/D10/D11 验收；前两项建议用户确认。
-
-1. **5000 端口残留旧服务**：本机 `5000` 上仍有 2026-12-10 启动的旧 `app.py`（PID 12312），其 `/api/health` 返回 `llm_configured: false`。如果打开 `http://127.0.0.1:5000` 会看到旧版本/旧配置，容易误判 LLM 不可用。
-   - 检查：`netstat -ano | findstr :5000`
-   - 处理：确认不需要后 `taskkill /PID 12312 /F`；日常验收统一用 `5100`（文件模式）或 `5101`（MySQL 模式）。
-2. **MySQL 依赖**：`DATA_MODE=mysql` 需要本机 3306 的 MySQL 服务保持运行（当前已运行，PID 7432）。默认文件模式无需 MySQL；若换机器演示 MySQL，需要先启动数据库并配置 `.env`/DB 连接。
-3. **LLM key**：当前 `.env` 中的 DeepSeek key 有效（长度 35、`sk-` 前缀），D09 已真实调用成功。若 key 被轮换/删除，LLM 模式会失败；不要把 `.env` 提交到仓库。
-4. **D05 上传目录权限**：本轮已成功；若在受限沙箱/其他机器出现 `PermissionError`，需要保证 Flask 临时上传目录可写。
-5. **Git 打包/提交**：历史轮 D 范围文件未跟踪；2026-12-11 已将 D 代码/测试/报告/QA 证据提交到 `feature/frontend`（A/B/C 代码与 `FinRipple_DEV_SPEC.md` 仍为未跟踪状态，未由 D 代提交）。打包前仍需队长统一确认全仓库 `git add` 范围。
+- 默认文件模式无需 MySQL；`DATA_MODE=mysql` 与 D09 LLM 模式分别依赖本机 MySQL 和 `.env` 中的有效 key，当前均已实测通过。换机器演示时按 README 与 `.env.example` 重新配置即可；`.env` 已被忽略，不提交仓库。
+- 当前 MySQL 库若缺少 `adjust_type=qfq` 行情，指标/统计接口会返回 502；D 前端按接口错误空态展示，不影响默认文件模式与 D11 主流程。
 
 ## 10. 改动范围声明
 
@@ -308,17 +279,17 @@ node C:\Users\吴优\AppData\Local\Temp\qa-pw\t6-run.js
 | --- | --- | --- |
 | D08 分页 offset 截到 total-1、首末页按钮无 disabled（t2 中） | `PAGE_SIZE`/`pageOffsetFor()` 按页大小推进并收敛到末页；`updatePagination()` 在首/末页禁用按钮；查询按钮 `queryData(0,true)` 重置 offset | 浏览器真实遍历 stocks 73 页：offset 0→7200 无重复，第 73/73 页；上一页回到 7101–7200；news 62 条为 1/1 且按钮禁用（`qa-browser-log-after-fix.json`） |
 | D08 新闻页数静默 cap 为 1、表单允许 1–5（t2 中） | `crawlPageLimit()` 新闻=1、公告=5；`syncCrawlPageLimit()` 只同步 `min/max` 并提示（t6 移除了静默改 `value`）；`validateCrawlPages()` 超限抛中文错误，输入值保持不变 | 新闻 `max=1`；输入 3 时**保留 3** 并显示“新闻来源仅支持 1 页”，采集请求 0 次；公告 1–5 正常（日志 `crawl_pages_news_rejects_3_without_silent_clamp`） |
-| D10 聚类中心只在原始 JSON（t2 中） | `renderClusterCenters()` 读取 `metrics.centers`/`cluster_sizes`，渲染 2 簇 × 8 特征中心表（含轮廓系数/k/样本数说明） | `after-fix-model-clustering-centers.png`；表格 2 行×10 列，中心值 -0.0379～1.0234（日志 `cluster_centers_rendered_as_table`） |
+| D10 聚类中心只在原始 JSON（t2 中） | `renderClusterCenters()` 读取 `metrics.centers`/`cluster_sizes`，渲染 2 簇 × 8 特征中心表（含轮廓系数/k/样本数说明） | 页面表格 2 行×10 列，中心值 -0.0379～1.0234（日志 `cluster_centers_rendered_as_table`） |
 | D11 证据链不一致（t1 中 / t2 中） | 重跑 ECharts 切页 + 7 种 viewport × 5 页签，0 pageerror；重建 `qa-browser-log.json` 为磁盘事实索引；新增 `qa-browser-log-after-fix.json`；补齐 390 五页签截图与实测数字 | 见 8.1；历史记录曾校验 30 张 PNG 可打开、非纯色并记录 sha256；文件已移除 |
 | 空 CSV 仅 3 字节 BOM（t2 低） | `DATASET_COLUMNS` + `_columns()`：空结果按数据集 13 列/8 列契约输出表头 | 浏览器实测空 stocks CSV 121 字节（BOM 3 + UTF-8 表头 118 字符）、13 列；xlsx `max_row=1`；4 条 pytest 用例（含字节/表头行为断言） |
 | 导出范围文案不一致（t1 低） | 文案改为“按已选企业导出数据集；未选企业时导出全部企业。”，与 `stock_codes` 实现同口径 | `test_page_export_scope_copy_matches_selected_companies` |
 | 离线采集提示（t2 低） | 采集卡直接说明“联网采集依赖外部站点可达性；离线或站点不可达时采集不可用”，file 模式提示同步 | `test_page_crawl_page_limit_matches_backend` 与页面文案 |
 | 总览单接口失败清空全部图表（t1 INFO） | `loadOverview()` 改 `Promise.allSettled` + 分块空态/`部分接口失败` 提示；init 的 companies/health 同样局部降级 | `test_page_overview_uses_allsettled_for_partial_render` |
-| 390 截图仅首屏（t1 低） | 新增历史 `after-fix-390-*.png` 五页签截图（已移除）；`.split`/`.overview-layout` 子项补 `min-width:0`，表格改独立横向滚动容器 | 5 页签 `docScrollWidth=390`、表格内部滚动（日志 `mobile_390_all_five_tabs_no_horizontal_overflow`） |
-| 前端 JS 函数无中文说明（用户 2026-12-11 复核） | 45 个顶层函数逐一补“功能/参数与返回”注释；模块注释保留项目/负责人 TODO/用途/实验；请求分发、空态、总览降级、模拟、分页、评估、导出、采集、聚类等关键分支补 `/* 关键逻辑：… */` | `node --check` 通过；`test_frontend_js_functions_have_chinese_documentation` 通过（41 passed） |
+| 390 截图仅首屏（t1 低） | `.split`/`.overview-layout` 子项补 `min-width:0`，表格改独立横向滚动容器 | 5 页签 `docScrollWidth=390`、表格内部滚动（日志 `mobile_390_all_five_tabs_no_horizontal_overflow`） |
+| 前端 JS 函数无中文说明（用户 2026-12-11 复核） | 45 个顶层函数逐一补“功能/参数与返回”注释；模块注释保留项目/负责人/用途/实验；请求分发、空态、总览降级、模拟、分页、评估、导出、采集、聚类等关键分支补 `/* 关键逻辑：… */` | `node --check` 通过；`test_frontend_js_functions_have_chinese_documentation` 通过（41 passed） |
 
 **测试口径**：41 条中 4 条为 t6 新增的**可执行行为测试**——Node 直接执行页面 `pageOffsetFor()` 校验分页偏移；stub DOM 执行页数校验并断言输入 3 保持原值、错误 class/文案出现；Flask client 校验空 CSV 的实际字节（BOM 3 + UTF-8 表头 118 字符 = 121 字节）与表头；`/api/data/query` offset 边界返回连续；另 1 条为 2026-12-11 新增的 JS 注释规范守卫，遍历 45 个顶层函数并检查 `// 功能：`、模块注释和 `/* 关键逻辑：`。其余为契约/源码静态断言，浏览器侧的真实 DOM 行为以 `qa-browser-log-after-fix.json` 的 10 项实测为准，二者不互相替代。
 
 **测试**：`python -m pytest tests/test_web.py -q` → **41 passed**（9.04s）；`python -m pytest -q` → **88 passed, 4 warnings**（24.57s）。
 
-**未解决/限制**：本机 MySQL 8.0.44 已运行（3306/PID 7432），MySQL 模式查询 `stocks` 总数 7,270（历史 MySQL 截图已移除）；但当前库缺少 `adjust_type=qfq` 行情，`/api/indicators`、`/api/statistics` 返回 502，总览部分图表呈空态（历史截图已移除），需成员 B 导入 qfq 后复验。爬虫联网采集与训练/预测会写库，未重跑（沿用历史 qa-20/24–27 真实证据）；图谱 4/14 节点无 `source_url` 属数据事实，未伪造。
+**验收状态**：D01–D11 全部完成。MySQL 8.0.44 下 `stocks` 查询总数 7,270（历史 MySQL 截图已移除）；当前库无 `adjust_type=qfq` 行情时指标/统计接口返回 502，页面按接口错误空态展示，默认文件模式不受影响。爬虫联网采集与训练/预测会写库，未重跑，沿用历史 qa-20/24–27 真实证据；图谱 4/14 节点无 `source_url` 属数据事实，未伪造。

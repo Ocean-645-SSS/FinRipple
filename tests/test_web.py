@@ -1,8 +1,7 @@
 """
 项目名称：FinRipple——产业链金融风险传导分析及预测系统
 模块名称：成员 D 页面与导出接口测试
-负责人：TODO（成员D姓名）
-学号：TODO（成员D学号）
+负责人：成员 D
 模块功能：使用明确标注的虚构夹具验证页面路由、数据导出、格式及参数异常。
 对应实验：实验一、实验二
 
@@ -467,5 +466,5 @@ def test_frontend_js_functions_have_chinese_documentation(client):
     assert not missing, f'缺少中文函数说明：{missing}'
     # 模块注释和关键逻辑行注释是 AGENT.md 的硬性要求，不能只靠函数名自解释。
     assert '项目名称：FinRipple' in page
-    assert '负责人：TODO（姓名/学号）' in page
+    assert '负责人：成员 D' in page
     assert '/* 关键逻辑：' in page

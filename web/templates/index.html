@@ -656,7 +656,7 @@
 </footer>
 
 <script>
-/* 项目名称：FinRipple；模块名称：成员 D 前端工作台；负责人：TODO（姓名/学号）；用途：调用公共 API 展示真实记录与明确的情景模拟；对应实验：实验一、实验二。 */
+/* 项目名称：FinRipple；模块名称：成员 D 前端工作台；负责人：成员 D；用途：调用公共 API 展示真实记录与明确的情景模拟；对应实验：实验一、实验二。 */
 const charts={};let companyRows=[];let selectedRows=[];let lastStocks=[];let queryOffset=0;let queryTotal=0;let lastSimulation=null;let pendingRequests=0;let activeChartId='';const chartPalette=['#287A5A','#C88735','#5B7C8D','#8A6F4D','#6F8F7B','#A96B5E'];const stageLabels={lithium:'锂矿/锂盐',battery_material:'电池材料',battery:'动力电池',vehicle:'整车制造'};
 const chartTitles=['K线图','收益率与移动平均','模拟风险敞口排名','企业所属产业环节占比','企业收益率相关矩阵','财务指标画像（横截面 z 值）','收益与波动关系','企业收益率分布','产业链关系图','传播贡献桑基图'];
 // 功能：统一封装 fetch 请求，维护并发计数并抛出可读错误。
