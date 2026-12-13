@@ -1,0 +1,34 @@
+{
+  "code": 200,
+  "message": "success",
+  "data": {
+    "event": {
+      "event_id": "evt_44ed7553a76396b6",
+      "news_id": "675141e7dc90d89408036ce7452f7f9739dcaa4bc8efb2888974ad73666c5f93",
+      "published_at": "2023-01-10T11:34:00+08:00",
+      "event_type": "cost_decrease",
+      "source_node": "stage:lithium",
+      "direction": -1,
+      "shock_magnitude": null,
+      "magnitude_type": "none",
+      "evidence_text": "碳酸锂价格跌破50万元大关 促进动力电池、储能等生产成本降低",
+      "evidence_url": "https://www.chinanews.com.cn/cj/2023/01-10/9931627.shtml",
+      "review_status": "verified",
+      "analysis_mode": "rule_based",
+      "model_version": "rule_v1.0",
+      "matched_keywords": [
+        "跌破",
+        "价格下跌"
+      ],
+      "validation_notes": [
+        "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+      ]
+    },
+    "evidence": {
+      "text": "碳酸锂价格跌破50万元大关 促进动力电池、储能等生产成本降低",
+      "url": "https://www.chinanews.com.cn/cj/2023/01-10/9931627.shtml"
+    },
+    "review_status": "verified",
+    "cached": true
+  }
+}

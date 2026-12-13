@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.env
+.env.*
+!.env.example
+data/runtime/
+.agent-teams/
+.vscode/
+docs/superpowers/
+.tmp-d05-check*/
+CON

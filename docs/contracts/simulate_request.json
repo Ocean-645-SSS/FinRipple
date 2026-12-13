@@ -1,0 +1,6 @@
+{
+  "source_node": "stage:lithium",
+  "shock_pct": 20,
+  "scenario": "cost_increase",
+  "weights": {}
+}

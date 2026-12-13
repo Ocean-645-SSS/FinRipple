@@ -1,0 +1,168 @@
+{
+  "_note": "以下是 data/sample 上的真实响应（2026-12-09 抓取），可直接给成员D当作自洽样例。items 字段取自开发规范第6节；total/stock_code/adjust_type/unit/window/profile_warning 为成员C扩展字段，待 A/B/D 确认后写入公共契约。",
+  "_generated_by": "analysis/routes.py",
+  "_captured_at": "2026-12-09",
+  "_semantics": {
+    "adjust_type": "收益类指标一律基于前复权(qfq)行情，依据 docs/data_handoff.md；展示名义价格时使用不复权接口。",
+    "missing": "窗口不足、分母为零或数据缺失时字段返回 null，不使用 0 或前值填充。",
+    "precision": "指标与统计数值统一保留 6 位小数，相关系数保留 4 位。",
+    "window": "statistics 的 window 为 correlation/distributions/scatter 实际使用的日期区间；接口内部向前预热 45 个自然日，但输出已裁剪回该区间。不传日期时为 null。",
+    "as_of": "statistics 的 end_date 同时作为财务画像时点。不传 end_date 时取最新快照，其 period_end 可能晚于行情区间（例如财报 available_from 在行情结束之后），因此同一页面是否传日期会得到不同画像，成员D须在界面上标明当前口径。",
+    "profiles": "z 值基准固定为全量企业最新一期横截面，因此同一公司在任意 stock_codes 子集下数值一致；values 为未标准化的原始财务比率。",
+    "profile_warning": "取值：no_financials_available_at_as_of（该时点没有任何可用财报）、insufficient_cross_section（横截面少于 2 家或某指标整列不可用，对应 z 值为 null）、partial_metrics（个别公司缺个别指标）。为 null 表示画像完整。",
+    "response_shape": "无论是否有数据，/api/statistics 的 data 始终包含 correlation、profiles、distributions、scatter、adjust_type、window、profile_warning、unit 八个 key。",
+    "errors": "前复权数据源不可用（MySQL 模式或缺少 stock_prices_qfq.csv）时返回 502 并说明补救办法，不返回 200 + 空数组。"
+  },
+  "indicators": {
+    "request": "GET /api/indicators?stock_code=300750&start_date=2025-12-22&end_date=2025-12-31",
+    "response": {
+      "code": 200,
+      "message": "success",
+      "data": {
+        "items": [
+          {
+            "stock_code": "300750.SZ",
+            "trade_date": "2025-12-22",
+            "daily_return": -0.005778,
+            "return_5d": -0.035433,
+            "ma5": 368.798,
+            "ma20": 373.2545,
+            "volatility_20d": 0.014525,
+            "volume_change": 0.451801
+          },
+          {
+            "stock_code": "300750.SZ",
+            "trade_date": "2025-12-23",
+            "daily_return": 0.016832,
+            "return_5d": -0.000835,
+            "ma5": 368.736,
+            "ma20": 373.536,
+            "volatility_20d": 0.014963,
+            "volume_change": -0.074115
+          }
+        ],
+        "total": 8,
+        "stock_code": "300750.SZ",
+        "adjust_type": "qfq",
+        "unit": {
+          "trade_date": "YYYY-MM-DD",
+          "daily_return": "小数(0.01=1%)",
+          "return_5d": "小数(0.01=1%)",
+          "volatility_20d": "小数(日收益率样本标准差,ddof=1)",
+          "volume_change": "小数(0.01=1%)",
+          "ma5": "元(前复权)",
+          "ma20": "元(前复权)"
+        },
+        "_note": "items 已截取前 2 条，total 为真实返回条数"
+      }
+    }
+  },
+  "statistics": {
+    "request": "GET /api/statistics?stock_codes=300750,002594&start_date=2025-12-22&end_date=2025-12-31",
+    "response": {
+      "code": 200,
+      "message": "success",
+      "data": {
+        "correlation": {
+          "labels": [
+            "002594.SZ",
+            "300750.SZ"
+          ],
+          "matrix": [
+            [
+              1.0,
+              0.3136
+            ],
+            [
+              0.3136,
+              1.0
+            ]
+          ]
+        },
+        "profiles": [
+          {
+            "stock_code": "002594.SZ",
+            "period_end": "2024-09-30",
+            "metrics": {
+              "debt_ratio": 1.489508,
+              "gross_margin": 0.186078,
+              "net_profit_growth": 1.394972
+            },
+            "values": {
+              "debt_ratio": 0.779129,
+              "gross_margin": 0.193169,
+              "net_profit_growth": 0.1812
+            }
+          },
+          {
+            "stock_code": "300750.SZ",
+            "period_end": "2024-09-30",
+            "metrics": {
+              "debt_ratio": 0.687616,
+              "gross_margin": 0.658146,
+              "net_profit_growth": 1.350069
+            },
+            "values": {
+              "debt_ratio": 0.643338,
+              "gross_margin": 0.249734,
+              "net_profit_growth": 0.1559
+            }
+          }
+        ],
+        "distributions": [
+          {
+            "stock_code": "002594.SZ",
+            "values": [
+              0.001491,
+              0.00468,
+              -0.004129,
+              0.004465,
+              0.054503,
+              0.002007,
+              -0.004607,
+              -0.020326
+            ]
+          },
+          {
+            "stock_code": "300750.SZ",
+            "values": [
+              -0.005778,
+              0.016832,
+              -0.006605,
+              -0.006893,
+              0.003799,
+              -0.013667,
+              -0.000304,
+              -0.005246
+            ]
+          }
+        ],
+        "scatter": [
+          {
+            "stock_code": "002594.SZ",
+            "return": 0.004761,
+            "volatility": 0.021676
+          },
+          {
+            "stock_code": "300750.SZ",
+            "return": -0.002233,
+            "volatility": 0.009233
+          }
+        ],
+        "adjust_type": "qfq",
+        "window": {
+          "start": "2025-12-22",
+          "end": "2025-12-31"
+        },
+        "profile_warning": null,
+        "unit": {
+          "correlation": "皮尔逊相关系数(-1~1)",
+          "distributions": "小数(0.01=1%)",
+          "scatter": "收益为小数，波动为日收益率样本标准差",
+          "profiles": "z值(基准为全量企业最新一期横截面)",
+          "values": "小数(原始财务比率)"
+        }
+      }
+    }
+  }
+}

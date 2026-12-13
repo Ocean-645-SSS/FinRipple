@@ -1,0 +1,1254 @@
+[
+  {
+    "event_id": "evt_44ed7553a76396b6",
+    "news_id": "675141e7dc90d89408036ce7452f7f9739dcaa4bc8efb2888974ad73666c5f93",
+    "published_at": "2023-01-10T11:34:00+08:00",
+    "event_type": "cost_decrease",
+    "source_node": "stage:lithium",
+    "direction": -1,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "碳酸锂价格跌破50万元大关 促进动力电池、储能等生产成本降低",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2023/01-10/9931627.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "跌破",
+      "价格下跌"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_9704c7a63f1af21d",
+    "news_id": "1dfa096b0f7a9eb8f1a1906c319f187325182fdee5a720821909c33911564fd8",
+    "published_at": "2023-01-16T15:18:00+08:00",
+    "event_type": "cost_decrease",
+    "source_node": "stage:lithium",
+    "direction": -1,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "专家：降价是长期趋势 碳酸锂价格下跌，买新能源汽车会不会更便宜",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2023/01-16/9936577.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "跌破",
+      "价格下跌",
+      "降价"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_6dbca925e907552f",
+    "news_id": "efd97259bc88f41a33d589fe9cc37f63be40883f5ddc3aa0665c2d22ccf285b4",
+    "published_at": "2023-02-22T16:05:00+08:00",
+    "event_type": "cost_decrease",
+    "source_node": "stage:battery",
+    "direction": -1,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "宁德时代对“锂矿返利”缄默不言 变相促销还是看空锂价",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2023/02-22/9958434.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "降价",
+      "看空锂价"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_92f58b1a77c756b2",
+    "news_id": "0441689d8d0d022d91002708d04d0daaa7480f972f4c55dcd9e8eb8a3e2708c3",
+    "published_at": "2023-03-01T00:04:00+08:00",
+    "event_type": "cost_decrease",
+    "source_node": "stage:vehicle",
+    "direction": -1,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "据媒体报道，比亚迪于近日启动了年内首次降价",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2023/03-01/9962515.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "跌破",
+      "降价"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_97ddbc3f5de01cc5",
+    "news_id": "bfe47e5f7183b2c6cda8d667204f3e15648ba0224a96f46fe9543cf864f24c89",
+    "published_at": "2023-03-01T12:10:00+08:00",
+    "event_type": "policy_change",
+    "source_node": "stage:vehicle",
+    "direction": 0,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "财政部门将全面落实扩大内需战略，围绕更好发挥消费基础性作用，积极完善政策措施，主要从以下三个方面入手，激发消费潜力，进一步支持促进消费市场回暖升级",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2023/03-01/9962751.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "政策",
+      "关税"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_e596ff891bf4039e",
+    "news_id": "efbd2b7df9a16c1a121f29e67ff3e3895b9046551e3e573df915d4ef8177cde2",
+    "published_at": "2023-03-01T14:27:00+08:00",
+    "event_type": "policy_change",
+    "source_node": "stage:vehicle",
+    "direction": 0,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "同时，过去五年总体赤字率控制在3%以内，为应对新的困难挑战预留政策空间",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2023/03-01/9962842.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "政策",
+      "标准"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_58bd30a4236e76d9",
+    "news_id": "1ef95b7d3ed70aa4097c9117686faaba431771210e3c346db6603683dea3fc49",
+    "published_at": "2023-03-06T14:41:00+08:00",
+    "event_type": "supply_expansion",
+    "source_node": "stage:battery",
+    "direction": -1,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "对于行业疯狂扩产能的现象，业内早就有结构性产能过剩的担忧",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2023/03-06/9966294.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "产能过剩",
+      "扩产"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_5058ca6af9ddab09",
+    "news_id": "108c99f97c168809c0cda9df4f9050f4fd113bf39ac9b37b3daccbcfb4d62a12",
+    "published_at": "2023-03-15T06:42:00+08:00",
+    "event_type": "demand_increase",
+    "source_node": "stage:vehicle",
+    "direction": 1,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "新能源汽车召回数量创历史新高，全年共实施新能源汽车召回47次，涉及车辆121.2万辆",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2023/03-15/9971684.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "创历史新高"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_b20ad2c42a3aba74",
+    "news_id": "e60578e19d4f8157aef8cf7d341e41487358ce71cf523b723756ac7a403b1f0b",
+    "published_at": "2023-03-17T10:09:00+08:00",
+    "event_type": "supply_expansion",
+    "source_node": "stage:lithium",
+    "direction": -1,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "曾经“狂飙”的碳酸锂大跌，锂业产能过剩问题如何化解",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2023/03-17/9973397.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "产能过剩",
+      "产能扩张"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_ded25552f83290ab",
+    "news_id": "d0b1ccd9e90d67e6d5d994e4192550ab66872e1bd721250ac165c11c84313e22",
+    "published_at": "2023-04-06T10:19:00+08:00",
+    "event_type": "cost_increase",
+    "source_node": "stage:battery",
+    "direction": 1,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "” 然而，“去年碳酸锂的涨价打破了我们所有的理想和愿望，一年内从5万-6万元涨了约10倍，整车厂和电动汽车厂为锂产业贡献了接近1000亿的利润",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2023/04-06/9984989.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "涨价"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_848acb0fd33433c1",
+    "news_id": "4eabef6789efdcea628f7b55c028be613add31342cd9cc29e4d8f0243eb75d44",
+    "published_at": "2023-04-26T05:32:00+08:00",
+    "event_type": "policy_change",
+    "source_node": "stage:vehicle",
+    "direction": 0,
+    "shock_magnitude": 17.5,
+    "magnitude_type": "reported_pct",
+    "evidence_text": "本报北京4月25日电 (记者周怿)国家税务总局数据显示，今年一季度，全国共有125.7万辆新能源汽车享受政策优惠，同比增长17.5%",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2023/04-26/9996959.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "政策"
+    ],
+    "validation_notes": []
+  },
+  {
+    "event_id": "evt_0194d3450346854b",
+    "news_id": "d8270c865d23a1c8ff38ddd7aeecbd5d9c8b5de106573de55e0316f14758dab6",
+    "published_at": "2023-05-11T11:08:00+08:00",
+    "event_type": "demand_drop",
+    "source_node": "stage:battery",
+    "direction": -1,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "供需失衡使得2023年动力电池去库存的压力大增",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2023/05-11/10005252.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "去库存",
+      "洗牌加剧"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_13f8d8e995489b04",
+    "news_id": "789d5c89c853eb2492599ab9d00ede0c6c7a28d7e586a972d2987f2871beb576",
+    "published_at": "2023-06-21T10:08:00+08:00",
+    "event_type": "policy_change",
+    "source_node": "stage:vehicle",
+    "direction": 0,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "中新网 6月21日电 据财政部网站21日消息，财政部、税务总局、工业和信息化部近日联合发布《关于延续和优化新能源汽车车辆购置税减免政策的公告》",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2023/06-21/10028852.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "政策",
+      "关税",
+      "工业和信息化部",
+      "标准"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_4e58e0c88515e507",
+    "news_id": "2eb170dc4aace0c8ff7d6e351185ba9031cc83961836569c7d19f11ec8304606",
+    "published_at": "2023-06-28T04:52:00+08:00",
+    "event_type": "policy_change",
+    "source_node": "stage:vehicle",
+    "direction": 0,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "近日，财政部、国家税务总局、工业和信息化部联合发布《关于延续和优化新能源汽车车辆购置税减免政策》公告，将新能源汽车购置税减免政策延续到2027年，同时增加额度“封顶”",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2023/06-28/10032590.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "政策",
+      "补贴",
+      "工信部",
+      "工业和信息化部",
+      "标准"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_97537320016f25d2",
+    "news_id": "81fb34665157cb982b81e7e38aef9c593456b26a78da847cd86204de70188c3c",
+    "published_at": "2023-07-07T15:28:00+08:00",
+    "event_type": "market_competition",
+    "source_node": "stage:vehicle",
+    "direction": -1,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "16家知名车企，为何宣布不再打“价格战”",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2023/07-07/10038579.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "价格战",
+      "竞争加剧"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_1b561eca56242854",
+    "news_id": "cf073a4c4ee9d639668a903d65add2ab13c7080747b84086aa2ce97d325e8570",
+    "published_at": "2023-08-30T16:42:00+08:00",
+    "event_type": "policy_change",
+    "source_node": "stage:vehicle",
+    "direction": 0,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "强化粮食和重要农产品稳产保供，支持新建和改造提升高标准农田，向实际种粮农民发放一次性补贴100亿元，完善玉米和大豆生产者补贴政策，稳定实施稻谷补贴政策，加大产粮大县奖励力度，扩大三大粮食作物完全成本保险和种植收入保险实施范围至全国所有产粮大县",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2023/08-30/10069511.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "政策",
+      "补贴",
+      "关税",
+      "标准"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_67fa513d819b96ad",
+    "news_id": "63568a5aee51121aaca1e490ee5d89ebb0dc41e1bdf05dae09b2363db0e02caf",
+    "published_at": "2023-09-26T05:41:00+08:00",
+    "event_type": "policy_change",
+    "source_node": "stage:vehicle",
+    "direction": 0,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "居民实实在在受益 提升个税专项附加扣除标准、全年一次性奖金单独计税、延续实施远洋船员个税政策、新能源汽车车购税继续减免、换购住房个人所得税退税……税惠“红包”直达普通居民，增强获得感",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2023/09-26/10084435.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "政策",
+      "关税",
+      "标准"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_3ea24516a1d447bf",
+    "news_id": "d106cab459f7216fb3c79f1d96285cddf53656eb256254aee877cbb9e32bfa69",
+    "published_at": "2023-11-02T16:41:00+08:00",
+    "event_type": "supply_expansion",
+    "source_node": "stage:battery",
+    "direction": -1,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "” 今年以来，随着企业持续扩产，动力电池行业市场竞争越发激烈，产品价格内卷严重，关键材料阶段性、结构性产能过剩难题逐渐浮现",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2023/11-02/10105007.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "产能过剩",
+      "扩产"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_ea1d80a21dcd10e8",
+    "news_id": "5ece1b225ea008cc09d723e6d8b6aa23af54387fa08e70403fc39f87b446faf1",
+    "published_at": "2024-01-03T03:56:00+08:00",
+    "event_type": "policy_change",
+    "source_node": "stage:vehicle",
+    "direction": 0,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "税费优惠政策助力经济回升向好(锐财经)",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2024/01-03/10139647.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "政策"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_2b85f04d903aa937",
+    "news_id": "6e0b631af10ff8306e3dbe4ffaa69bc9724d68893f8330ec2d815fadf7e8f4f8",
+    "published_at": "2024-01-12T15:51:00+08:00",
+    "event_type": "policy_change",
+    "source_node": "stage:vehicle",
+    "direction": 0,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "近日，国家发展改革委、国家能源局、工业和信息化部、市场监管总局四部委联合印发《关于加强新能源汽车与电网融合互动的实施意见》",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2024/01-12/10145026.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "工业和信息化部"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_20d947afbcd8fbf4",
+    "news_id": "d222e1af1cdebfc1f5dee918c13c0eec9ecccd3e7351f64b6c0157694e8e3b26",
+    "published_at": "2024-01-16T09:54:00+08:00",
+    "event_type": "policy_change",
+    "source_node": "stage:battery",
+    "direction": 0,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "补贴标准过于严苛必然影响产能落地，一些企业希望以组件厂试水，但是如果只有组件产能落地又难以获得补贴，最终因为没有成本优势变成‘纸上规划’”",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2024/01-16/10146805.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "政策",
+      "补贴",
+      "关税",
+      "标准"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_7b628a8e440eedd2",
+    "news_id": "195087c13bf0413803ed074ebbffcebfa1f2e71c124555a110346e4519b621d3",
+    "published_at": "2024-01-17T09:03:00+08:00",
+    "event_type": "cost_decrease",
+    "source_node": "stage:vehicle",
+    "direction": -1,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "羊城晚报记者 潘亮 实习生 隆侍佚 去年贯穿全年的“价格战”余波未去之际，特斯拉再度吹响降价号角",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2024/01-17/10147470.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "降价"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_c07b06198ea2d8a7",
+    "news_id": "aef5e081920549bb76d11c198a68e20265e53ec824a394140328c2601c823f91",
+    "published_at": "2024-01-22T19:42:00+08:00",
+    "event_type": "policy_change",
+    "source_node": "stage:vehicle",
+    "direction": 0,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "税务工作人员在汽车销售中心向消费者和销售人员宣讲新能源汽车购置税优惠政策",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2024/01-22/10150741.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "政策"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_8676eabc76dccf68",
+    "news_id": "2fac30d716ac486fb49cb8d2ceb59a416e493529347df9316a0dd00832ba2ccd",
+    "published_at": "2024-01-30T10:06:00+08:00",
+    "event_type": "other",
+    "source_node": "stage:battery",
+    "direction": 0,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "太阳能电池、锂电池成为2023年青海外贸“新两样”",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2024/01-30/10155245.shtml",
+    "review_status": "pending_review",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [],
+    "validation_notes": [
+      "规则模式未命中高置信度产业链风险事件关键词，标记为待审核。"
+    ]
+  },
+  {
+    "event_id": "evt_5fc102630ad6e867",
+    "news_id": "90b909c86798ffd4daeffb6b453aeb93eb5cc37fed05072645f208f5bcbea220",
+    "published_at": "2024-01-31T06:14:00+08:00",
+    "event_type": "market_competition",
+    "source_node": "stage:vehicle",
+    "direction": -1,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "新能源汽车赛道竞争愈加激烈 市场淘汰赛再提速",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2024/01-31/10155802.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "价格战",
+      "淘汰赛",
+      "内卷",
+      "竞争加剧",
+      "竞争愈加激烈"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_f7f8c0a333a48962",
+    "news_id": "00313635d7d872d0dd540a14971778d16d50d9e018ae31567e50d3ab92f97236",
+    "published_at": "2024-02-28T02:34:00+08:00",
+    "event_type": "market_competition",
+    "source_node": "stage:vehicle",
+    "direction": -1,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "在皆大欢喜的1月过后，仍沉浸在春节氛围中的2月车市就迎来了一轮激烈的价格战，上演了一场颇具戏剧性的车市大戏",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2024/02-28/10170917.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "价格战"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_4b597f0c7fa9c77e",
+    "news_id": "bf92eddf37ac6cd17210fd314250a2221aff8684eec2f8ede3ca640d75617a58",
+    "published_at": "2024-03-01T21:25:00+08:00",
+    "event_type": "policy_change",
+    "source_node": "stage:battery",
+    "direction": 0,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "工信部：2023年中国锂电池行业总产值超1.4万亿元",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2024/03-01/10172898.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "工信部",
+      "工业和信息化部"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_58f40124562c2d5f",
+    "news_id": "f0c5ea624a2560275d9fe43e7810bda6d39d1e2536d6f77bc229400f6441d852",
+    "published_at": "2024-03-15T00:22:00+08:00",
+    "event_type": "market_competition",
+    "source_node": "stage:vehicle",
+    "direction": -1,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "有业内人士认为，与去年有所不同，今年车市“价格战”引发的淘汰赛将进一步加速，可谓“既分高下、也决生死”",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2024/03-15/10180451.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "价格战",
+      "淘汰赛"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_2c6db5a61950cfc5",
+    "news_id": "c285e5d7a0cd5d94063e14463485789122e8038fbf59f09cfdc06fb83b46930d",
+    "published_at": "2024-03-20T07:11:00+08:00",
+    "event_type": "market_competition",
+    "source_node": "stage:vehicle",
+    "direction": -1,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "多家车企加入降价大潮 价格“内卷”原因何在",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2024/03-20/10183177.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "价格战",
+      "内卷"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_9e86d4345d94744d",
+    "news_id": "49cd7a600140bbfd6032913731ea02be29a65e758746781328f84b70577817f4",
+    "published_at": "2024-04-02T15:38:00+08:00",
+    "event_type": "policy_change",
+    "source_node": "stage:vehicle",
+    "direction": 0,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "而奇瑞汽车称，4月1日起，奇瑞百亿补贴置换季政策更新，限时指定车型购置税全免，以旧换新至高抵30000元，还可抽49999元大额购车券",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2024/04-02/10191876.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "政策",
+      "补贴",
+      "标准"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_7a42fba0d30a5cfc",
+    "news_id": "6596de0522e424ea012a507c6a90e50443db5f4ff805d6b08cc7c290d358dac0",
+    "published_at": "2024-04-26T10:34:00+08:00",
+    "event_type": "cost_decrease",
+    "source_node": "stage:battery",
+    "direction": -1,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "持续加大研发投入 在各家企业产能释放以及供需变化的背景下，2023年，锂电池降价成为主流趋势",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2024/04-26/10206450.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "降价"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_1ee476312c2c6125",
+    "news_id": "710f2ee28b9c2f7813bae6a42c2fb40439d8da87be0b78bfe7bc4bbdac577dab",
+    "published_at": "2024-05-08T20:10:00+08:00",
+    "event_type": "policy_change",
+    "source_node": "stage:battery",
+    "direction": 0,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "中新社 北京5月8日电 (记者 刘育英)中国工信部8日公开征求对锂电池行业规范条件及公告管理办法(征求意见稿)的意见，拟引导锂电池企业减少单纯扩大产能的制造项目，加强技术创新、提高产品质量、降低生产成本",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2024/05-08/10213308.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "管理办法",
+      "政策",
+      "工信部",
+      "标准"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_feb8ad0a34d48168",
+    "news_id": "65880b69b2b82e8dcfe30f82194897c47c423a246139f90d6e36cc23f822db24",
+    "published_at": "2024-05-09T08:53:00+08:00",
+    "event_type": "market_competition",
+    "source_node": "stage:vehicle",
+    "direction": -1,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "如何突破价格战陷阱",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2024/05-09/10213490.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "价格战"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_385df7ef3cad3b21",
+    "news_id": "b981b3bfdcd52cc4af247dde674ee84b08174792302c70e73534c7ec3c8b2cdf",
+    "published_at": "2024-05-09T10:37:00+08:00",
+    "event_type": "cost_decrease",
+    "source_node": "stage:lithium",
+    "direction": -1,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "但在刚刚过去的2024年一季度，锂业企业也纷纷受到终端锂价下跌的影响",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2024/05-09/10213588.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "锂价下跌"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_865d0e8ca8d82b70",
+    "news_id": "d073dbee23dbbe1c71ec73cfbe473fc8e93a64a5975686353ed5261295a091f7",
+    "published_at": "2024-06-07T15:48:00+08:00",
+    "event_type": "policy_change",
+    "source_node": "stage:battery",
+    "direction": 0,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "工信部：今年前4月我国锂离子电池产业保持增长态势",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2024/06-07/10230279.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "工信部"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_ec8b8e3a1de93412",
+    "news_id": "3dcfb2fc9ff1d2750f3c20799a4ee1f3c52ed7cc744ac9f0cbc4c876629b3ab3",
+    "published_at": "2024-07-18T13:37:00+08:00",
+    "event_type": "cost_decrease",
+    "source_node": "stage:vehicle",
+    "direction": -1,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "事实上，车企降价和消费升级并不矛盾，“越降价越贵”恰恰说明了中国汽车的竞争力正在快速提升",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2024/07-18/10253214.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "降价"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_21fe561000375982",
+    "news_id": "6811788513369d0749bf5b154cbc9c770f1abe955542dc111037fa9819638d20",
+    "published_at": "2024-10-24T10:41:00+08:00",
+    "event_type": "policy_change",
+    "source_node": "stage:vehicle",
+    "direction": 0,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "今年，各地置换补贴政策给车市再添一把火",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2024/10-24/10306938.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "政策",
+      "补贴",
+      "标准"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_3e976899e1555001",
+    "news_id": "82c458636d406fd2ac7dbb6a28101996c078294492715e67fae0243b134ce65f",
+    "published_at": "2024-12-02T11:13:00+08:00",
+    "event_type": "policy_change",
+    "source_node": "stage:battery",
+    "direction": 0,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "未来，评审工作可能也会从政府科技和工信部门转移到专业的行业中介机构，以便筛选出真正具备技术实力和研发能力的主体，避免企业因标准化要求或复杂的申报程序而错失申报机会",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2024/12-02/10328979.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "政策",
+      "补贴",
+      "工信部",
+      "标准"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_cdb93f7c268e89c9",
+    "news_id": "4547788de364c43de4585bf12dc1bee4354ee4637c93ac6c604d33d2a254e11b",
+    "published_at": "2024-12-06T16:27:00+08:00",
+    "event_type": "other",
+    "source_node": "stage:lithium",
+    "direction": 0,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "全球单线产能最大的锂辉石提锂生产线在四川建成投产",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2024/12-06/10331914.shtml",
+    "review_status": "pending_review",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [],
+    "validation_notes": [
+      "规则模式未命中高置信度产业链风险事件关键词，标记为待审核。"
+    ]
+  },
+  {
+    "event_id": "evt_e1506ca6b115acf0",
+    "news_id": "eb017516b3e8b6686fffdeddd81acb9420080474be99f33a7a3e306e1fe9161c",
+    "published_at": "2025-01-16T11:35:00+08:00",
+    "event_type": "policy_change",
+    "source_node": "stage:vehicle",
+    "direction": 0,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "目前，广西新能源汽车实验室已组建起由八大院士带头，共计1031人的科研团队，联合一流高校、科研机构、上下游产业链企业超50家，建立了22个子实验室，承担国家及省部级课题84项，参与国内和东盟标准制定157项，专利6000多件",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2025/01-16/10354331.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "标准"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_802d6115ee79307d",
+    "news_id": "d01044cede003d0702572404af4985b1d542370c2515e259584497bcc8cb37ba",
+    "published_at": "2025-02-27T20:50:00+08:00",
+    "event_type": "cost_decrease",
+    "source_node": "stage:battery",
+    "direction": -1,
+    "shock_magnitude": -5.0,
+    "magnitude_type": "reported_pct",
+    "evidence_text": "受锂电池产品价格下跌影响，去年全国锂电池出口总额为4348亿元，同比下降5%，较2024年上半年降幅收窄七个百分点",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2025/02-27/10375274.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "价格下跌"
+    ],
+    "validation_notes": []
+  },
+  {
+    "event_id": "evt_39c0104a526c62a5",
+    "news_id": "a224a1385b42a8e957a028883ff1cebcb17881b5449b6aca490d934fdc91544b",
+    "published_at": "2025-02-28T23:20:00+08:00",
+    "event_type": "other",
+    "source_node": "stage:lithium",
+    "direction": 0,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "“新能源科技城”江西新余：大力引进储能电池等产业链企业",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2025/02-28/10375952.shtml",
+    "review_status": "pending_review",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [],
+    "validation_notes": [
+      "规则模式未命中高置信度产业链风险事件关键词，标记为待审核。"
+    ]
+  },
+  {
+    "event_id": "evt_aa0f1d3881e4a6e5",
+    "news_id": "b12dba820492c9af91d6a2d77ae33c56835085f537a7f657669f733233620556",
+    "published_at": "2025-03-14T21:59:00+08:00",
+    "event_type": "demand_increase",
+    "source_node": "stage:battery",
+    "direction": 1,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "以动力电池为例，全球新能源车销量增长带动动力电池需求持续增长",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2025/03-14/10383446.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "销量增长"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_458e11d3b235d6b1",
+    "news_id": "e0a9cbae325ddbd231d879a67596f5f12cf7332c790609b747cd39d1aa9255c3",
+    "published_at": "2025-05-31T09:03:00+08:00",
+    "event_type": "market_competition",
+    "source_node": "stage:vehicle",
+    "direction": -1,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "关于汽车行业“价格战”等“内卷式”竞争，工业和信息化部作出回应",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2025/05-31/10425209.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "价格战",
+      "内卷"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_fa8190ea4e012d52",
+    "news_id": "a70646706168001e00b0b78cc78523517e46363dfe944590266c9a170279acb8",
+    "published_at": "2025-06-03T07:25:00+08:00",
+    "event_type": "market_competition",
+    "source_node": "stage:vehicle",
+    "direction": -1,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "汽车行业的“价格战” 该“刹车”了",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2025/06-03/10426202.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "价格战"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_a0e3d77a506ede9b",
+    "news_id": "4f984fdd6fdb05ab7115ca7900033ce039a4d384c66cd5a794c6e42be9e0bde6",
+    "published_at": "2025-06-03T19:50:00+08:00",
+    "event_type": "market_competition",
+    "source_node": "stage:vehicle",
+    "direction": -1,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "专家解读汽车行业“反内卷”：“价格战”没有赢家，更没有未来",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2025/06-03/10426479.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "价格战",
+      "内卷"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_d61ef44904bd6aa5",
+    "news_id": "a1c5edebacd5725dd10869473ff67c036746cc4340a77d521047eebd2fecbc94",
+    "published_at": "2025-06-11T12:26:00+08:00",
+    "event_type": "market_competition",
+    "source_node": "stage:vehicle",
+    "direction": -1,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "业内人士分析，车企此番动作，既能缓解汽车产业链上的中小企业资金压力，提升产业链稳定性与韧性，又能直击行业“内卷式”竞争痛点，遏制车企以延长账期方式打“价格战”的恶性竞争行为，有助于推动中国汽车产业高质量发展",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2025/06-11/10430165.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "价格战",
+      "内卷"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_c014fbdd1a93b619",
+    "news_id": "9e92479ab389d8537618616a9b4db7bd4d61bc2752aaea803089ddb07f75fabd",
+    "published_at": "2025-06-30T21:19:00+08:00",
+    "event_type": "other",
+    "source_node": "stage:battery",
+    "direction": 0,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "亿纬锂能沈阳基地投产运营 将研发耐严寒新能源电池",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2025/06-30/10440529.shtml",
+    "review_status": "pending_review",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [],
+    "validation_notes": [
+      "规则模式未命中高置信度产业链风险事件关键词，标记为待审核。"
+    ]
+  },
+  {
+    "event_id": "evt_86deed3b76152cd4",
+    "news_id": "f358bae22d32c26469f52e842391a87ad5298c3a8bd102f7ed4396cb61bd803d",
+    "published_at": "2025-09-11T14:52:00+08:00",
+    "event_type": "policy_change",
+    "source_node": "stage:vehicle",
+    "direction": 0,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "近些年随着新能源汽车产业发展壮大，相应财政补贴和税收优惠政策陆续退出，以促进企业自身发展，尽早实行市场化运行",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2025/09-11/10480553.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "政策",
+      "补贴"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_6dd48436b37573ac",
+    "news_id": "07a51c6cedc3d9e1529790b0ee2da804624a1dc050b369d4d610708028e498ad",
+    "published_at": "2025-11-10T17:13:00+08:00",
+    "event_type": "other",
+    "source_node": "stage:lithium",
+    "direction": 0,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "中国官方附条件批准智利铜业与智利化工新设合营企业案",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2025/11-10/10513211.shtml",
+    "review_status": "pending_review",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [],
+    "validation_notes": [
+      "规则模式未命中高置信度产业链风险事件关键词，标记为待审核。"
+    ]
+  },
+  {
+    "event_id": "evt_417ba745419048ee",
+    "news_id": "8587b408ba2151c242980937055b1a46799b0eefcbb64d66ec8b5b03004b66ca",
+    "published_at": "2025-11-11T10:38:00+08:00",
+    "event_type": "other",
+    "source_node": "stage:vehicle",
+    "direction": 0,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "“王牌组合”共赴十年之约",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2025/11-11/10513559.shtml",
+    "review_status": "pending_review",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [],
+    "validation_notes": [
+      "规则模式未命中高置信度产业链风险事件关键词，标记为待审核。"
+    ]
+  },
+  {
+    "event_id": "evt_875bd9a17898c071",
+    "news_id": "7ac14cf2be7ac91c1881c93670797f4f6000ec228c6b929e816bd6c241fcde52",
+    "published_at": "2025-11-20T17:10:00+08:00",
+    "event_type": "policy_change",
+    "source_node": "stage:vehicle",
+    "direction": 0,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "中国新能源汽车市场延续高速增长态势，成为汽车产业发展核心动力，政策支持、产品创新和出口增长共同推动市场向高质量方向发展",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2025/11-20/10519032.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "政策"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_f2872f47f7f2ade4",
+    "news_id": "fd0801f5e9c5df176859933cd55c9fa38dc535f561642aed56baa76f0bd4834f",
+    "published_at": "2025-11-25T19:20:00+08:00",
+    "event_type": "cost_increase",
+    "source_node": "stage:lithium",
+    "direction": 1,
+    "shock_magnitude": 4.47,
+    "magnitude_type": "reported_pct",
+    "evidence_text": "根据金融数据服务商东方财富的统计，当天碳酸锂期货主力合约价格上涨4.47%，领涨当天所有商品期货主力合约，收盘报每吨95400元(人民币，下同)",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2025/11-25/10521317.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "价格上涨"
+    ],
+    "validation_notes": []
+  },
+  {
+    "event_id": "evt_057d0c43bd69dd40",
+    "news_id": "6584858e62d6df894d85b32d12bdbf3523d9987cacfd38257a3dcdea7a2231e5",
+    "published_at": "2025-12-15T09:14:00+08:00",
+    "event_type": "market_competition",
+    "source_node": "stage:vehicle",
+    "direction": -1,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "此前，中汽协发文称，一段时间以来，行业盈利水平下降，以无序“价格战”为主要表现形式的“内卷式”竞争，是行业效益下降的重要因素",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2025/12-15/10533485.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "价格战",
+      "内卷"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_cc60759155e19fe0",
+    "news_id": "8c7fd15702300025ea2664e76a3a8556470177b6abe9f246fd0dcabb9e9a6e07",
+    "published_at": "2025-12-18T15:04:00+08:00",
+    "event_type": "market_competition",
+    "source_node": "stage:vehicle",
+    "direction": -1,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "媒体谈汽车“价格战”：竞争不应是让赔钱成常态",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2025/12-18/10535943.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "价格战",
+      "内卷"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_a1aa06ade910d0ef",
+    "news_id": "62825786b6ba60003474083584e1432b23577fbfa7498c308aa1ded993427951",
+    "published_at": "2025-12-25T07:31:00+08:00",
+    "event_type": "market_competition",
+    "source_node": "stage:vehicle",
+    "direction": -1,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "价格战“紧箍咒”来了 汽车行业能跳出内卷吗",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2025/12-25/10539824.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "价格战",
+      "内卷"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_8961ef6ba0327bde",
+    "news_id": "3d4f5c635b6fe4e37195757735cb2936cf027087ee4c80a41ba92e7400d88f5a",
+    "published_at": "2025-12-28T19:34:00+08:00",
+    "event_type": "policy_change",
+    "source_node": "stage:battery",
+    "direction": 0,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "推介会上，古田县县长吴新情、福安市市长黄其山、东侨开发区管委会主任陈贵裕，分别介绍了本地区产业发展规划、园区载体建设情况及产业政策",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2025/12-28/10541865.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "政策"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  },
+  {
+    "event_id": "evt_78e8a4fb8682ebdb",
+    "news_id": "138999cef388c7179ae57dfae9e803d9609be81191ae3251e8b67e5aaa8bf358",
+    "published_at": "2025-12-29T14:35:00+08:00",
+    "event_type": "market_competition",
+    "source_node": "stage:vehicle",
+    "direction": -1,
+    "shock_magnitude": null,
+    "magnitude_type": "none",
+    "evidence_text": "“价格战”硝烟渐散 自年初以来，行业“内卷”焦虑蔓延，经过一年的政策引导与企业调整，“反内卷”取得阶段性成效，行业竞争逻辑也从“拼价格”向“拼品质”深刻转变",
+    "evidence_url": "https://www.chinanews.com.cn/cj/2025/12-29/10542257.shtml",
+    "review_status": "verified",
+    "analysis_mode": "rule_based",
+    "model_version": "rule_v1.0",
+    "matched_keywords": [
+      "价格战",
+      "内卷"
+    ],
+    "validation_notes": [
+      "原文未给出可直接核验的变动百分比，shock_magnitude 按契约置为 null。"
+    ]
+  }
+]

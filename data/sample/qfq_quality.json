@@ -1,0 +1,312 @@
+{
+  "002460.SZ": {
+    "raw_count": 727,
+    "clean_count": 727,
+    "duplicates": 0,
+    "invalid": 0,
+    "missing": {
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 0,
+      "volume": 0
+    },
+    "missing_ratio": {
+      "open": 0.0,
+      "high": 0.0,
+      "low": 0.0,
+      "close": 0.0,
+      "volume": 0.0
+    },
+    "coverage": {
+      "002460.SZ": {
+        "start": "2023-01-03",
+        "end": "2025-12-31",
+        "count": 727
+      }
+    },
+    "source_records": 727,
+    "normalized_records": 727,
+    "missing_dates": [],
+    "volume_mismatches": 0
+  },
+  "002466.SZ": {
+    "raw_count": 727,
+    "clean_count": 727,
+    "duplicates": 0,
+    "invalid": 0,
+    "missing": {
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 0,
+      "volume": 0
+    },
+    "missing_ratio": {
+      "open": 0.0,
+      "high": 0.0,
+      "low": 0.0,
+      "close": 0.0,
+      "volume": 0.0
+    },
+    "coverage": {
+      "002466.SZ": {
+        "start": "2023-01-03",
+        "end": "2025-12-31",
+        "count": 727
+      }
+    },
+    "source_records": 727,
+    "normalized_records": 727,
+    "missing_dates": [],
+    "volume_mismatches": 0
+  },
+  "688005.SH": {
+    "raw_count": 727,
+    "clean_count": 727,
+    "duplicates": 0,
+    "invalid": 0,
+    "missing": {
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 0,
+      "volume": 0
+    },
+    "missing_ratio": {
+      "open": 0.0,
+      "high": 0.0,
+      "low": 0.0,
+      "close": 0.0,
+      "volume": 0.0
+    },
+    "coverage": {
+      "688005.SH": {
+        "start": "2023-01-03",
+        "end": "2025-12-31",
+        "count": 727
+      }
+    },
+    "source_records": 727,
+    "normalized_records": 727,
+    "missing_dates": [],
+    "volume_mismatches": 0
+  },
+  "300073.SZ": {
+    "raw_count": 727,
+    "clean_count": 727,
+    "duplicates": 0,
+    "invalid": 0,
+    "missing": {
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 0,
+      "volume": 0
+    },
+    "missing_ratio": {
+      "open": 0.0,
+      "high": 0.0,
+      "low": 0.0,
+      "close": 0.0,
+      "volume": 0.0
+    },
+    "coverage": {
+      "300073.SZ": {
+        "start": "2023-01-03",
+        "end": "2025-12-31",
+        "count": 727
+      }
+    },
+    "source_records": 727,
+    "normalized_records": 727,
+    "missing_dates": [],
+    "volume_mismatches": 0
+  },
+  "300750.SZ": {
+    "raw_count": 727,
+    "clean_count": 727,
+    "duplicates": 0,
+    "invalid": 0,
+    "missing": {
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 0,
+      "volume": 0
+    },
+    "missing_ratio": {
+      "open": 0.0,
+      "high": 0.0,
+      "low": 0.0,
+      "close": 0.0,
+      "volume": 0.0
+    },
+    "coverage": {
+      "300750.SZ": {
+        "start": "2023-01-03",
+        "end": "2025-12-31",
+        "count": 727
+      }
+    },
+    "source_records": 727,
+    "normalized_records": 727,
+    "missing_dates": [],
+    "volume_mismatches": 0
+  },
+  "300014.SZ": {
+    "raw_count": 727,
+    "clean_count": 727,
+    "duplicates": 0,
+    "invalid": 0,
+    "missing": {
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 0,
+      "volume": 0
+    },
+    "missing_ratio": {
+      "open": 0.0,
+      "high": 0.0,
+      "low": 0.0,
+      "close": 0.0,
+      "volume": 0.0
+    },
+    "coverage": {
+      "300014.SZ": {
+        "start": "2023-01-03",
+        "end": "2025-12-31",
+        "count": 727
+      }
+    },
+    "source_records": 727,
+    "normalized_records": 727,
+    "missing_dates": [],
+    "volume_mismatches": 0
+  },
+  "002594.SZ": {
+    "raw_count": 727,
+    "clean_count": 727,
+    "duplicates": 0,
+    "invalid": 0,
+    "missing": {
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 0,
+      "volume": 0
+    },
+    "missing_ratio": {
+      "open": 0.0,
+      "high": 0.0,
+      "low": 0.0,
+      "close": 0.0,
+      "volume": 0.0
+    },
+    "coverage": {
+      "002594.SZ": {
+        "start": "2023-01-03",
+        "end": "2025-12-31",
+        "count": 727
+      }
+    },
+    "source_records": 727,
+    "normalized_records": 727,
+    "missing_dates": [],
+    "volume_mismatches": 0
+  },
+  "000625.SZ": {
+    "raw_count": 727,
+    "clean_count": 727,
+    "duplicates": 0,
+    "invalid": 0,
+    "missing": {
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 0,
+      "volume": 0
+    },
+    "missing_ratio": {
+      "open": 0.0,
+      "high": 0.0,
+      "low": 0.0,
+      "close": 0.0,
+      "volume": 0.0
+    },
+    "coverage": {
+      "000625.SZ": {
+        "start": "2023-01-03",
+        "end": "2025-12-31",
+        "count": 727
+      }
+    },
+    "source_records": 727,
+    "normalized_records": 727,
+    "missing_dates": [],
+    "volume_mismatches": 0
+  },
+  "600104.SH": {
+    "raw_count": 727,
+    "clean_count": 727,
+    "duplicates": 0,
+    "invalid": 0,
+    "missing": {
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 0,
+      "volume": 0
+    },
+    "missing_ratio": {
+      "open": 0.0,
+      "high": 0.0,
+      "low": 0.0,
+      "close": 0.0,
+      "volume": 0.0
+    },
+    "coverage": {
+      "600104.SH": {
+        "start": "2023-01-03",
+        "end": "2025-12-31",
+        "count": 727
+      }
+    },
+    "source_records": 727,
+    "normalized_records": 727,
+    "missing_dates": [],
+    "volume_mismatches": 0
+  },
+  "601238.SH": {
+    "raw_count": 727,
+    "clean_count": 727,
+    "duplicates": 0,
+    "invalid": 0,
+    "missing": {
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 0,
+      "volume": 0
+    },
+    "missing_ratio": {
+      "open": 0.0,
+      "high": 0.0,
+      "low": 0.0,
+      "close": 0.0,
+      "volume": 0.0
+    },
+    "coverage": {
+      "601238.SH": {
+        "start": "2023-01-03",
+        "end": "2025-12-31",
+        "count": 727
+      }
+    },
+    "source_records": 727,
+    "normalized_records": 727,
+    "missing_dates": [],
+    "volume_mismatches": 0
+  }
+}
